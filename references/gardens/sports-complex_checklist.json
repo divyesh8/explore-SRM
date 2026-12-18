@@ -1,0 +1,34 @@
+{
+  "id": "sports-complex",
+  "folder": "gardens",
+  "officialName": "SRM Main Sports Ground & Athletic Arena",
+  "gps": {
+    "lat": 12.8229,
+    "lon": 80.0463
+  },
+  "campusCoords": {
+    "x": 215,
+    "z": 8,
+    "width": 84,
+    "depth": 64,
+    "facing": "West toward Auditorium & Hostel Road"
+  },
+  "floors": 1,
+  "floorLabel": "Open Turf Pitch, 400m-style Running Track & Spectator Bleachers",
+  "heightMeters": 7.5,
+  "proportions": "84m x 64m multi-sport turf field with synthetic terracotta track apron, football goalposts, floodlight masts, and covered spectator stand",
+  "exteriorColors": [
+    "Lush Turf Green (#4e7c34)",
+    "Terracotta Track Apron (#b3563d)",
+    "White Spectator Canopy (#eef1f5)"
+  ],
+  "windowArrangement": "Open-air stadium bleachers",
+  "entranceStructure": "Player tunnel gate & spectator stair stands along west touchline",
+  "architecturalStyle": "University Athletic Ground",
+  "roofDetails": "Cantilevered tensile-style steel canopy over West VIP bleachers + 4 tall floodlight towers",
+  "surroundingEnvironment": "Between Dr. T. P. Ganesan Auditorium, Engineering Cluster, and Student Hostels",
+  "sources": [
+    "SRMIST Sports Infrastructure \u2014 Outdoor athletic/football/cricket ground between academic & hostel zones"
+  ],
+  "confidence": "High"
+}

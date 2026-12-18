@@ -1,0 +1,35 @@
+{
+  "id": "hostel-towers",
+  "folder": "hostels",
+  "officialName": "Student Hostel Towers (Paari, Kaari, Oori & Nelson Mandela Zone)",
+  "gps": {
+    "lat": 12.8216,
+    "lon": 80.0466,
+    "note": "South-Eastern Residential Zone"
+  },
+  "campusCoords": {
+    "x": 225,
+    "z": 102,
+    "width": 78,
+    "depth": 48,
+    "facing": "North-West toward Hostel Road & Sports Ground"
+  },
+  "floors": 10,
+  "floorLabel": "Ground + 9 Floors (G+9)",
+  "heightMeters": 34.5,
+  "proportions": "Twin G+9 residential towers (Paari & Kaari / Nelson Mandela representative cluster) flanking a shared courtyard & mess pavilion",
+  "exteriorColors": [
+    "Warm Cream & Ochre Plaster (#ebd9bc / #c9925b)",
+    "Recessed Balcony Shadow Bays (#5a534c)",
+    "White Balcony Railings (#f0ece4)"
+  ],
+  "windowArrangement": "Grid of residential room windows and recessed drying/ventilation balconies across 10 levels",
+  "entranceStructure": "Warden/security entry porch, bicycle racks, and common room ground lobby",
+  "architecturalStyle": "High-Density Indian University Residential Towers",
+  "roofDetails": "Solar water-heater arrays and twin overhead water tanks",
+  "surroundingEnvironment": "Hostel Road, bicycle parking stands, outdoor basketball court, and SRM Main Sports Ground nearby",
+  "sources": [
+    "SRMIST Hostels Portal \u2014 Paari, Kaari, Oori, Adhiyaman & Nelson Mandela all verified at Ground + 9 Floors (srmist.edu.in)"
+  ],
+  "confidence": "Verified (G+9 floor count & residential zone verified; grouped as representative twin-tower cluster for browser performance)"
+}

@@ -1,54 +1,72 @@
 import * as THREE from 'three';
 
 /**
- * Mutable runtime state shared between game systems (player, camera, HUD,
- * minimap, interactions). Lives outside React state on purpose: it changes
- * every frame and must never trigger React renders.
+ * Mutable per-frame runtime state (kept outside React to guarantee 60 FPS).
  */
-export type AnimState = 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit';
+export type AnimState =
+  | 'idle'
+  | 'walk'
+  | 'run'
+  | 'sprint'
+  | 'jump'
+  | 'fall'
+  | 'land'
+  | 'turn'
+  | 'sit'
+  | 'standup'
+  | 'talk'
+  | 'wave';
 
-export const SPAWN_POSITION = new THREE.Vector3(0, 1.2, 128);
-export const SPAWN_YAW = 0; // facing -Z (north, into campus)
+/** Spawn on GST Road / Potheri approach facing East (+X) through SRM Main Arch Gate! */
+export const SPAWN_POSITION = new THREE.Vector3(-206, 0.8, 18);
+export const SPAWN_YAW = -Math.PI / 2; // Facing +X (East, straight into Main Arch Gate & Clock Tower)
 
 export const playerState = {
   position: SPAWN_POSITION.clone(),
   velocity: new THREE.Vector3(),
-  /** Horizontal speed in m/s (for animation blending). */
   speed: 0,
-  /** Direction the character model faces (radians, 0 = -Z). */
   facing: SPAWN_YAW,
+  turnRate: 0,
   grounded: true,
   anim: 'idle' as AnimState,
-  /** Seat target when sitting. */
+  emoteTimer: 0,
+  emoteKind: 'wave' as 'wave' | 'talk',
   seat: null as null | { position: THREE.Vector3; facing: number },
-  /** Teleport request handled by the player controller next frame. */
   teleport: null as null | { position: THREE.Vector3; facing?: number },
-  /** Set false while the game is paused / UI open. */
   controlsEnabled: true,
 };
 
 export const cameraState = {
   yaw: SPAWN_YAW,
-  pitch: -0.18,
-  distance: 5.5,
-  targetDistance: 5.5,
-  minDistance: 1.8,
-  maxDistance: 12,
+  pitch: -0.15,
+  distance: 5.4,
+  targetDistance: 5.4,
+  minDistance: 1.7,
+  maxDistance: 13.5,
 };
+
+export function triggerWaveEmote() {
+  if (!playerState.seat && playerState.grounded) {
+    playerState.emoteKind = 'wave';
+    playerState.emoteTimer = 1.6;
+  }
+}
 
 export function resetRuntimeState() {
   playerState.position.copy(SPAWN_POSITION);
   playerState.velocity.set(0, 0, 0);
   playerState.speed = 0;
   playerState.facing = SPAWN_YAW;
+  playerState.turnRate = 0;
   playerState.grounded = true;
   playerState.anim = 'idle';
+  playerState.emoteTimer = 0;
   playerState.seat = null;
   playerState.teleport = null;
   playerState.controlsEnabled = true;
   cameraState.yaw = SPAWN_YAW;
-  cameraState.pitch = -0.18;
-  cameraState.distance = cameraState.targetDistance = 5.5;
+  cameraState.pitch = -0.15;
+  cameraState.distance = cameraState.targetDistance = 5.4;
 }
 
 /* ------------------------------------------------------------------ */
@@ -60,7 +78,6 @@ export interface Interactable {
   position: THREE.Vector3;
   radius: number;
   label: string;
-  /** Optional: only interactable when the player is roughly facing it. */
   onInteract: () => void;
   enabled?: () => boolean;
 }
@@ -82,7 +99,7 @@ export function findNearestInteractable(pos: THREE.Vector3): Interactable | null
     const dx = i.position.x - pos.x;
     const dz = i.position.z - pos.z;
     const dy = Math.abs(i.position.y - pos.y);
-    if (dy > 2.2) continue;
+    if (dy > 2.8) continue;
     const d = Math.hypot(dx, dz);
     if (d < i.radius && d < bestD) {
       best = i;

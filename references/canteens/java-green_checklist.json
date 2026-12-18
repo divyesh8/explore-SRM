@@ -1,0 +1,36 @@
+{
+  "id": "java-green",
+  "folder": "canteens",
+  "officialName": "Java Green Food Court",
+  "gps": {
+    "lat": 12.8233,
+    "lon": 80.04335,
+    "note": "Central campus hub between Clock Tower/UB and Auditorium/Tech Park"
+  },
+  "campusCoords": {
+    "x": 16,
+    "z": -18,
+    "width": 32,
+    "depth": 26,
+    "facing": "South & West toward Central Avenue & Clock Tower"
+  },
+  "floors": 1,
+  "floorLabel": "Ground Floor Open-Air Multi-Counter Pavilion",
+  "heightMeters": 6.2,
+  "proportions": "32m x 26m breezy tropical food-court canopy with perimeter food stalls and shaded central dining tables",
+  "exteriorColors": [
+    "Signature Forest Green Roof Canopy (#1f5c3a)",
+    "Warm Terracotta Tile Floor (#b06449)",
+    "Cream Stall Counters (#efe5d4)",
+    "Warm Timber & Steel Seating (#8c5b37)"
+  ],
+  "windowArrangement": "Open-sided tropical pavilion for cross-ventilation with service hatches across 5 food counters",
+  "entranceStructure": "Wide step-free & low-step pedestrian entries on all sides under signature green pitched canopy roofs",
+  "architecturalStyle": "Open-Air Tropical Campus Food Court Pavilion",
+  "roofDetails": "Multi-bay pitched green metal-sheet roof trusses with clerestory ventilation gap and ceiling fans",
+  "surroundingEnvironment": "Shaded rain trees, student benches, bustled pathways connecting University Building, Clock Tower, and Tech Park Avenue",
+  "sources": [
+    "SRMIST Student Life / Campus Walkthroughs \u2014 Java Green open-air multi-cuisine food court near Clock Tower"
+  ],
+  "confidence": "High (central location, open-air green-canopy multi-stall character verified)"
+}

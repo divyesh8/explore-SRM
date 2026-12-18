@@ -1,0 +1,34 @@
+{
+  "id": "vendhar-square-clock-tower",
+  "folder": "gardens",
+  "officialName": "SRM Clock Tower, Vendhar Square & Potheri Lake Vista Garden",
+  "gps": {
+    "lat": 12.82275,
+    "lon": 80.0413
+  },
+  "campusCoords": {
+    "x": -115,
+    "z": 16,
+    "width": 36,
+    "depth": 36,
+    "facing": "360-degree central roundabout landmark in front of University Building"
+  },
+  "floors": 1,
+  "floorLabel": "Monumental 4-Face Campus Clock Tower & Landscaped Plaza",
+  "heightMeters": 17.5,
+  "proportions": "Slender 17.5m four-sided neo-classical/modern institutional clock spire set in a landscaped circular fountain/garden roundabout",
+  "exteriorColors": [
+    "Crisp Stone Cream (#f2ece0)",
+    "SRM Navy & Gold Clock Faces (#102d63 / #f5c542)",
+    "Red Granite Base (#87433a)"
+  ],
+  "windowArrangement": "Four illuminated circular clock dials near summit",
+  "entranceStructure": "Landscaped pedestrian roundabout plaza with benches, flowering shrubs, and directional signposts",
+  "architecturalStyle": "Iconic Campus Clock Spire & Ceremonial Square",
+  "roofDetails": "Stepped pyramidal spire finial",
+  "surroundingEnvironment": "Primary campus junction linking Main Arch Gate, University Building, Dental College road, and Java Green avenue",
+  "sources": [
+    "SRMIST Campus Walkthroughs & Walk SRM Landmark List \u2014 Clock Tower & Vendhar Square along Main Avenue before UB"
+  ],
+  "confidence": "Verified (iconic status & spatial sequence between Arch Gate and UB verified)"
+}

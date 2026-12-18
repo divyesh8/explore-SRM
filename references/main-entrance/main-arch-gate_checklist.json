@@ -1,0 +1,37 @@
+{
+  "id": "main-arch-gate",
+  "folder": "main-entrance",
+  "officialName": "SRM Main Arch Gate (GST Road / Potheri Approach)",
+  "gps": {
+    "lat": 12.82265,
+    "lon": 80.04025,
+    "note": "Approximated along GST Road / Potheri approach west of University Building"
+  },
+  "campusCoords": {
+    "x": -185,
+    "z": 18,
+    "width": 22,
+    "depth": 8,
+    "facing": "West (-X) toward GST Road, opening East (+X) into SRM Main Avenue"
+  },
+  "floors": 1,
+  "heightMeters": 10.5,
+  "proportions": "22m total span (dual carriageway + twin pedestrian wicket portals) x 10.5m monumental arch height",
+  "exteriorColors": [
+    "Warm Stone / Off-White (#efe9de)",
+    "SRM Institutional Navy Blue (#102d63)",
+    "Terracotta / Crimson Accent (#9e2b2b)",
+    "Charcoal Granite Plinth (#464442)",
+    "Gold Emblem Lettering (#ebb938)"
+  ],
+  "windowArrangement": "Security cabin sliding glass observation windows on inner flank",
+  "entranceStructure": "Twin monumental stepped stone-and-plaster piers supporting a deep curved/stepped arch fascia beam over a dual carriageway with central median island, flanked by pedestrian wicket arches and boom barriers",
+  "architecturalStyle": "Contemporary Indian University Monumental Gateway",
+  "roofDetails": "Stepped horizontal fascia cornice with integrated architectural uplighting",
+  "surroundingEnvironment": "GST Road (NH-32) frontage on West, security cabin, royal palm avenue & Vendhar Square boulevard leading East",
+  "sources": [
+    "SRMIST Kattankulathur Campus Infrastructure Overview (srmist.edu.in)",
+    "Public Potheri / GST Road Campus Walkthrough Tour Descriptions"
+  ],
+  "confidence": "High (structure & placement verified; exact pier thickness approximated)"
+}

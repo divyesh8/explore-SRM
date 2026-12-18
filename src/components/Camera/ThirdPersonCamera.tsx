@@ -29,7 +29,7 @@ export function ThirdPersonCamera() {
   useEffect(() => {
     camera.fov = fov;
     camera.near = 0.08;
-    camera.far = 900;
+    camera.far = 1100;
     camera.updateProjectionMatrix();
   }, [camera, fov]);
 

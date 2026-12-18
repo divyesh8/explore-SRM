@@ -1,6 +1,17 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { BUILDINGS, CAMPUS_WALL_Z, FOOTPATHS, GATE_HALF_WIDTH, GREEN_AREAS, PARKING, ROADS, WORLD_BOUNDS } from '../../data/campusMap';
+import {
+  BUILDINGS,
+  CAMPUS_WALL_X,
+  computeCampusRoute,
+  FOOTPATHS,
+  GATE_Z_CENTER,
+  GATE_Z_HALF,
+  GREEN_AREAS,
+  PARKING,
+  ROADS,
+  WORLD_BOUNDS,
+} from '../../data/campusMap';
 import { LANDMARKS } from '../../data/landmarks';
 import { playerState, SPAWN_POSITION, SPAWN_YAW } from '../../game/GameManager';
 import { requestLock } from '../../hooks/useGameInput';
@@ -8,19 +19,21 @@ import { useGameStore } from '../../store/gameStore';
 
 export function CampusMapModal({ onClose }: { onClose: () => void }) {
   const discovered = useGameStore((s) => s.discovered);
+  const navTargetId = useGameStore((s) => s.navTargetId);
+  const setNavTarget = useGameStore((s) => s.setNavTarget);
   const setPaused = useGameStore((s) => s.setPaused);
 
-  const [zoom, setZoom] = useState(1.15);
-  const [pan, setPan] = useState({ x: 0, y: -15 });
+  const [zoom, setZoom] = useState(1.08);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState<null | { sx: number; sy: number; px: number; py: number }>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(navTargetId ?? 'university-building');
 
   const discoverables = LANDMARKS.filter((l) => l.discoverable);
   const px = playerState.position.x;
   const pz = playerState.position.z;
 
-  const baseW = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1; // 240
-  const baseH = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1; // 270
+  const baseW = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1; // 525
+  const baseH = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1; // 380
   const vw = baseW / zoom;
   const vh = baseH / zoom;
   const cx = (WORLD_BOUNDS.x1 + WORLD_BOUNDS.x2) / 2 - pan.x;
@@ -29,45 +42,45 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
 
   const selected = LANDMARKS.find((l) => l.id === selectedId) ?? null;
 
-  const handleReturnToGate = () => {
-    playerState.teleport = { position: SPAWN_POSITION.clone(), facing: SPAWN_YAW };
+  const previewRoute = useMemo(() => {
+    const activeId = selectedId ?? navTargetId;
+    const lm = LANDMARKS.find((l) => l.id === activeId);
+    const pt = lm?.navTarget ?? (lm?.mapLabel ? [lm.mapLabel.x, lm.mapLabel.z] : null);
+    if (!pt) return null;
+    return computeCampusRoute(px, pz, pt[0], pt[1]);
+  }, [selectedId, navTargetId, px, pz]);
+
+  const handleSetGuide = (id: string) => {
+    setNavTarget(id);
     setPaused(false);
     onClose();
     requestLock();
   };
 
-  const handleTeleportLandmark = (x: number, z: number) => {
-    // Place player safely outside building centers if needed
-    const safePos =
-      selectedId === 'academic-block'
-        ? new THREE.Vector3(16, 0.2, 62)
-        : selectedId === 'canteen'
-          ? new THREE.Vector3(-16, 0.2, 69)
-          : selectedId === 'block-b'
-            ? new THREE.Vector3(13, 0.2, -27)
-            : selectedId === 'hidden-water-tank'
-              ? new THREE.Vector3(80, 0.2, -55)
-              : new THREE.Vector3(x, 0.2, z + 3);
-    playerState.teleport = { position: safePos };
+  const handleTeleport = (pt: [number, number]) => {
+    playerState.teleport = { position: new THREE.Vector3(pt[0], 0.3, pt[1]) };
     setPaused(false);
     onClose();
     requestLock();
   };
 
   return (
-    <div className="flex h-full max-h-[84vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/92 text-slate-100 shadow-2xl backdrop-blur-xl md:flex-row">
-      {/* Interactive SVG Map Viewport */}
-      <div className="relative flex-1 overflow-hidden bg-[#1a261d]">
-        <div className="pointer-events-none absolute top-3 left-3 z-10 rounded-lg border border-amber-400/30 bg-slate-950/80 px-3 py-1.5 backdrop-blur">
-          <div className="text-xs font-bold tracking-wider text-amber-300 uppercase">Campus Map (Phase 1 Prototype)</div>
-          <div className="text-[11px] text-slate-400">Drag to pan • Scroll to zoom • Click a landmark</div>
+    <div className="flex h-full max-h-[86vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/95 text-slate-100 shadow-2xl backdrop-blur-xl md:flex-row">
+      {/* Interactive SVG Campus Map */}
+      <div className="relative flex-1 overflow-hidden bg-[#17231a]">
+        <div className="pointer-events-none absolute top-3 left-3 z-10 rounded-xl border border-amber-400/30 bg-slate-950/85 px-3.5 py-2 backdrop-blur">
+          <div className="text-xs font-extrabold tracking-wider text-amber-300 uppercase">
+            SRM KTR Interactive Campus Map
+          </div>
+          <div className="text-[11px] text-slate-400">
+            Select any landmark to preview road route, set 3D guide, or fast-travel
+          </div>
         </div>
 
-        {/* Zoom & recenter controls */}
         <div className="absolute right-3 bottom-3 z-10 flex flex-col gap-1.5">
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.min(3.2, z * 1.25))}
+            onClick={() => setZoom((z) => Math.min(3.5, z * 1.25))}
             className="h-8 w-8 rounded-lg border border-white/15 bg-slate-900/90 text-sm font-bold hover:border-amber-400/60"
           >
             +
@@ -82,11 +95,10 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={() => {
-              setPan({ x: -px, y: 25 - pz });
-              setZoom(1.6);
+              setPan({ x: 22.5 - px, y: -25 - pz });
+              setZoom(1.7);
             }}
-            title="Center on Player"
-            className="rounded-lg border border-white/15 bg-slate-900/90 px-2 py-1 text-[10px] font-semibold hover:border-sky-400/60"
+            className="rounded-lg border border-white/15 bg-slate-900/90 px-2 py-1 text-[10px] font-bold hover:border-sky-400/60"
           >
             YOU
           </button>
@@ -94,10 +106,10 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
 
         <svg
           viewBox={viewBox}
-          className="h-[46vh] w-full cursor-grab active:cursor-grabbing md:h-full"
+          className="h-[44vh] w-full cursor-grab active:cursor-grabbing md:h-full"
           onWheel={(e) => {
             e.preventDefault();
-            setZoom((z) => Math.max(0.85, Math.min(3.4, z * (e.deltaY < 0 ? 1.12 : 0.89))));
+            setZoom((z) => Math.max(0.85, Math.min(3.6, z * (e.deltaY < 0 ? 1.12 : 0.89))));
           }}
           onPointerDown={(e) => {
             (e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
@@ -105,7 +117,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           }}
           onPointerMove={(e) => {
             if (!drag) return;
-            const scale = 0.42 / zoom;
+            const scale = 0.72 / zoom;
             setPan({
               x: drag.px + (e.clientX - drag.sx) * scale,
               y: drag.py + (e.clientY - drag.sy) * scale,
@@ -113,16 +125,8 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           }}
           onPointerUp={() => setDrag(null)}
         >
-          {/* Base ground */}
-          <rect
-            x={WORLD_BOUNDS.x1}
-            y={WORLD_BOUNDS.z1}
-            width={baseW}
-            height={baseH}
-            fill="#233426"
-          />
+          <rect x={WORLD_BOUNDS.x1} y={WORLD_BOUNDS.z1} width={baseW} height={baseH} fill="#1f3023" />
 
-          {/* Green areas */}
           {GREEN_AREAS.map((g) => (
             <rect
               key={g.id}
@@ -130,52 +134,62 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
               y={g.z1}
               width={g.x2 - g.x1}
               height={g.z2 - g.z1}
-              fill={g.kind === 'field' ? '#365e30' : '#2e522a'}
-              stroke="#487842"
-              strokeWidth={0.5}
+              fill={g.kind === 'water' ? '#1c4f6e' : g.kind === 'field' ? '#386331' : '#2d5129'}
+              stroke={g.kind === 'water' ? '#38bdf8' : '#4a7a43'}
+              strokeWidth={0.7}
             />
           ))}
 
-          {/* Parking */}
           {PARKING.map((p, i) => (
-            <rect key={i} x={p.x1} y={p.z1} width={p.x2 - p.x1} height={p.z2 - p.z1} fill="#393f48" />
+            <rect key={i} x={p.x1} y={p.z1} width={p.x2 - p.x1} height={p.z2 - p.z1} fill="#383e47" />
           ))}
 
-          {/* Footpaths */}
           {FOOTPATHS.map((f, i) => (
-            <rect key={i} x={f.x1} y={f.z1} width={f.x2 - f.x1} height={f.z2 - f.z1} fill="#706b63" />
+            <rect key={i} x={f.x1} y={f.z1} width={f.x2 - f.x1} height={f.z2 - f.z1} fill="#6e6961" />
           ))}
 
-          {/* Roads */}
           {ROADS.map((r) => (
-            <rect key={r.id} x={r.x1} y={r.z1} width={r.x2 - r.x1} height={r.z2 - r.z1} fill="#4b515c" />
+            <rect key={r.id} x={r.x1} y={r.z1} width={r.x2 - r.x1} height={r.z2 - r.z1} fill="#4a515d" />
           ))}
 
           {/* Boundary wall */}
-          <line x1={WORLD_BOUNDS.x1} y1={CAMPUS_WALL_Z} x2={-GATE_HALF_WIDTH} y2={CAMPUS_WALL_Z} stroke="#e2d3b5" strokeWidth={1.3} />
-          <line x1={GATE_HALF_WIDTH} y1={CAMPUS_WALL_Z} x2={WORLD_BOUNDS.x2} y2={CAMPUS_WALL_Z} stroke="#e2d3b5" strokeWidth={1.3} />
+          <line x1={CAMPUS_WALL_X} y1={WORLD_BOUNDS.z1} x2={CAMPUS_WALL_X} y2={GATE_Z_CENTER - GATE_Z_HALF} stroke="#e5d6b8" strokeWidth={1.8} />
+          <line x1={CAMPUS_WALL_X} y1={GATE_Z_CENTER + GATE_Z_HALF} x2={CAMPUS_WALL_X} y2={WORLD_BOUNDS.z2} stroke="#e5d6b8" strokeWidth={1.8} />
 
           {/* Buildings */}
           {BUILDINGS.map((b) => (
-            <g key={b.id}>
-              <rect
-                x={b.x1}
-                y={b.z1}
-                width={b.x2 - b.x1}
-                height={b.z2 - b.z1}
-                fill={b.enterable ? '#ddb871' : '#9c9385'}
-                stroke="#0f172a"
-                strokeWidth={0.8}
-                rx={0.8}
-              />
-            </g>
+            <rect
+              key={b.id}
+              x={b.x1}
+              y={b.z1}
+              width={b.x2 - b.x1}
+              height={b.z2 - b.z1}
+              fill={b.color}
+              stroke="#0b1220"
+              strokeWidth={1.1}
+              rx={1.2}
+            />
           ))}
 
-          {/* Landmark markers & labels */}
+          {/* Walkable Road Navigation Route Preview */}
+          {previewRoute && previewRoute.length > 1 && (
+            <polyline
+              points={previewRoute.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+              fill="none"
+              stroke="#f5c542"
+              strokeWidth={2.6}
+              strokeDasharray="5 3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+
+          {/* Landmark Pins & Labels */}
           {discoverables.map((lm) => {
             if (!lm.mapLabel) return null;
             const isDisc = discovered.includes(lm.id);
             const isSel = selectedId === lm.id;
+            const isNav = navTargetId === lm.id;
             return (
               <g
                 key={lm.id}
@@ -188,41 +202,41 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
                 <circle
                   cx={lm.mapLabel.x}
                   cy={lm.mapLabel.z}
-                  r={isSel ? 4.2 : 3}
-                  fill={isDisc ? '#f5c542' : '#64748b'}
+                  r={isSel ? 6.2 : 4.5}
+                  fill={isNav ? '#38bdf8' : isDisc ? '#f5c542' : '#94a3b8'}
                   stroke="#0b1220"
-                  strokeWidth={0.9}
+                  strokeWidth={1.4}
                 />
                 <text
                   x={lm.mapLabel.x}
-                  y={lm.mapLabel.z - 4.8}
+                  y={lm.mapLabel.z - 7.2}
                   textAnchor="middle"
-                  fill={isDisc ? '#fef3c7' : '#cbd5e1'}
-                  fontSize={3.6}
+                  fill={isSel ? '#fde68a' : '#f8fafc'}
+                  fontSize={6.2}
                   fontWeight={700}
-                  style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '1.1px' }}
+                  style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2px' }}
                 >
-                  {isDisc || lm.id !== 'hidden-water-tank' ? lm.name : '??? Hidden Spot'}
+                  {lm.shortName}
                 </text>
               </g>
             );
           })}
 
-          {/* Player marker */}
+          {/* Player Marker */}
           <g transform={`translate(${px}, ${pz}) rotate(${(-playerState.facing * 180) / Math.PI})`}>
-            <circle r={5.2} fill="rgba(56,189,248,0.22)" />
-            <polygon points="0,-4.4 3.2,3.4 0,1.6 -3.2,3.4" fill="#38bdf8" stroke="#0b1220" strokeWidth={0.8} />
+            <circle r={8.5} fill="rgba(56,189,248,0.22)" />
+            <polygon points="0,-7 5,5.5 0,2.5 -5,5.5" fill="#38bdf8" stroke="#0b1220" strokeWidth={1.3} />
           </g>
         </svg>
       </div>
 
-      {/* Sidebar: Discovery Progress & Landmark Directory */}
-      <div className="flex w-full flex-col justify-between border-t border-white/10 p-5 md:w-80 md:border-t-0 md:border-l">
-        <div className="overflow-y-auto pr-1">
+      {/* Right Navigation & Discovery Panel */}
+      <div className="flex w-full flex-col justify-between border-t border-white/10 p-5 md:w-88 md:border-t-0 md:border-l">
+        <div className="flex flex-col overflow-hidden">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold tracking-wide text-white">Discovered Locations</h3>
+            <h3 className="text-base font-extrabold text-white">SRM KTR Landmarks</h3>
             <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-xs font-bold text-amber-300">
-              {discovered.length} / {discoverables.length}
+              {discovered.length} / {discoverables.length} Visited
             </span>
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
@@ -232,31 +246,42 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             />
           </div>
 
-          <div className="mt-4 space-y-1.5">
+          {navTargetId && (
+            <div className="mt-3 flex items-center justify-between rounded-xl border border-sky-400/40 bg-sky-500/10 px-3 py-2 text-xs">
+              <span className="font-semibold text-sky-200">
+                Guiding to: {LANDMARKS.find((l) => l.id === navTargetId)?.shortName}
+              </span>
+              <button
+                type="button"
+                onClick={() => setNavTarget(null)}
+                className="font-bold text-sky-300 hover:text-white"
+              >
+                Clear
+              </button>
+            </div>
+          )}
+
+          <div className="mt-3 max-h-56 space-y-1.5 overflow-y-auto pr-1">
             {discoverables.map((lm) => {
               const isDisc = discovered.includes(lm.id);
-              const hiddenSecret = lm.id === 'hidden-water-tank' && !isDisc;
               return (
                 <button
                   key={lm.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedId(lm.id);
-                    if (lm.mapLabel) setPan({ x: -lm.mapLabel.x, y: 25 - lm.mapLabel.z });
-                  }}
+                  onClick={() => setSelectedId(lm.id)}
                   className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition ${
                     selectedId === lm.id
-                      ? 'border-amber-400/70 bg-amber-400/15 text-white'
+                      ? 'border-amber-400/75 bg-amber-400/15 text-white'
                       : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                   }`}
                 >
-                  <span className="font-medium">{hiddenSecret ? 'Undiscovered Hidden Spot' : lm.name}</span>
+                  <span className="truncate pr-2 font-semibold">{lm.shortName}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                      isDisc ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700/60 text-slate-400'
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      isDisc ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'
                     }`}
                   >
-                    {isDisc ? 'Visited' : 'Unvisited'}
+                    {isDisc ? 'Visited' : 'New'}
                   </span>
                 </button>
               );
@@ -264,40 +289,53 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           </div>
 
           {selected && (
-            <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3 text-xs">
-              <div className="font-semibold text-amber-300">
-                {selected.id === 'hidden-water-tank' && !discovered.includes(selected.id) ? 'Hidden Campus Location' : selected.name}
+            <div className="mt-3 rounded-xl border border-white/10 bg-white/5 p-3 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-amber-300">{selected.shortName}</span>
+                <span className="text-[10px] text-slate-400">
+                  {selected.verified ? 'Verified KTR' : 'Approx. Zone'}
+                </span>
               </div>
-              <p className="mt-1 leading-relaxed text-slate-300">
-                {selected.id === 'hidden-water-tank' && !discovered.includes(selected.id)
-                  ? 'Explore behind Block B in the north-east corner to uncover this spot.'
-                  : selected.description}
-              </p>
-              {discovered.includes(selected.id) && selected.mapLabel && (
+              <p className="mt-1 leading-relaxed text-slate-300">{selected.description}</p>
+              <div className="mt-2.5 flex gap-2">
                 <button
                   type="button"
-                  onClick={() => handleTeleportLandmark(selected.mapLabel!.x, selected.mapLabel!.z)}
-                  className="mt-2.5 w-full rounded-lg bg-amber-400/20 py-1.5 text-[11px] font-semibold text-amber-200 transition hover:bg-amber-400/30"
+                  onClick={() => handleSetGuide(selected.id)}
+                  className="flex-1 rounded-lg bg-amber-400 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:bg-amber-300"
                 >
-                  Fast Travel Here
+                  Set 3D Route Guide
                 </button>
-              )}
+                {selected.navTarget && (
+                  <button
+                    type="button"
+                    onClick={() => handleTeleport(selected.navTarget!)}
+                    className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-white/20"
+                  >
+                    Jump Here
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>
 
-        <div className="mt-4 flex gap-2 border-t border-white/10 pt-3">
+        <div className="mt-3 flex gap-2 border-t border-white/10 pt-3">
           <button
             type="button"
-            onClick={handleReturnToGate}
+            onClick={() => {
+              playerState.teleport = { position: SPAWN_POSITION.clone(), facing: SPAWN_YAW };
+              setPaused(false);
+              onClose();
+              requestLock();
+            }}
             className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
           >
-            Spawn at Main Gate
+            Main Arch Gate
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300"
+            className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-amber-300"
           >
             Close
           </button>

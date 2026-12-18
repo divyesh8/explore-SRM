@@ -1,0 +1,35 @@
+{
+  "id": "architecture-block",
+  "folder": "academic-blocks",
+  "officialName": "School of Architecture & Interior Design (SAID / B.Arch Block)",
+  "gps": {
+    "lat": 12.82395,
+    "lon": 80.04345,
+    "note": "Along internal academic avenue toward Tech Park"
+  },
+  "campusCoords": {
+    "x": 22,
+    "z": -86,
+    "width": 40,
+    "depth": 28,
+    "facing": "South-East toward Academic Avenue"
+  },
+  "floors": 4,
+  "floorLabel": "Ground + 3 Floors (G+3)",
+  "heightMeters": 16.0,
+  "proportions": "40m x 28m expressive design studio block with cantilevered studio terraces and north-light clerestory windows",
+  "exteriorColors": [
+    "Exposed Brick Terracotta (#a9523a)",
+    "Architectural Fair-Faced Concrete (#b2aea6)",
+    "Crisp White Studio Frames (#f3efe8)"
+  ],
+  "windowArrangement": "Tall north-facing drafting studio glazing and geometric brise-soleil shading screens",
+  "entranceStructure": "Sculptural cantilevered concrete canopy over an outdoor Jury/Exhibition courtyard",
+  "architecturalStyle": "Expressive Contemporary Brutalist/Brick Design School",
+  "roofDetails": "Sawtooth north-light studio skylights",
+  "surroundingEnvironment": "Outdoor sculpture & model display lawn between UB precinct and Tech Park Avenue",
+  "sources": [
+    "SRMIST School of Architecture Records \u2014 B.Arch Block G+3"
+  ],
+  "confidence": "Medium-High (G+3 floor count & campus zone verified; brise-soleil studio massing stylized)"
+}

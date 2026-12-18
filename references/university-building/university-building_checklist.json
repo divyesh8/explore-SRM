@@ -1,0 +1,38 @@
+{
+  "id": "university-building",
+  "folder": "university-building",
+  "officialName": "University Administrative Building (UB Block)",
+  "gps": {
+    "lat": 12.82278,
+    "lon": 80.04182,
+    "plusCode": "7M42R2FR+4P"
+  },
+  "campusCoords": {
+    "x": -65,
+    "z": 8,
+    "width": 74,
+    "depth": 44,
+    "facing": "South/West toward Vendhar Square & Main Avenue"
+  },
+  "floors": 16,
+  "floorLabel": "Ground + 15 Floors (G+15)",
+  "heightMeters": 58.0,
+  "proportions": "74m wide symmetrical twin-wing + central tower massing x 44m deep; >4.6 lakh sq. ft. built-up area",
+  "exteriorColors": [
+    "Institutional Warm Off-White (#ebe4d6)",
+    "Cool Composite Grey (#8c939c)",
+    "Reflective Blue-Teal Structural Glazing (#355e7d)",
+    "Polished Granite Podium (#6d6863)"
+  ],
+  "windowArrangement": "Central multi-storey structural glass curtain wall flanking the atrium core; rhythmic horizontal ribbon windows with recessed concrete sunshade bands across all 15 upper storeys on East and West wings",
+  "entranceStructure": "Grand double-height granite portico canopy with monumental circular columns, broad flight of steps + side wheelchair ramps, revolving/double glass doors leading into the sweeping multi-storey central atrium & Central Library podium",
+  "architecturalStyle": "Monumental Contemporary Indian Institutional High-Rise",
+  "roofDetails": "Stepped central crown parapet bearing SRMIST signage, twin lift machine towers, solar arrays & service enclosures",
+  "surroundingEnvironment": "Vendhar Square & SRM Clock Tower plaza in front, palm-lined roundabout, campus bank/ATM arcade, and connecting walkways toward Java Green",
+  "sources": [
+    "SRMIST Infrastructure Records \u2014 G+15 storeys, >4.6 lakh sq. ft. (srmist.edu.in)",
+    "Mapcarta / Surveyed Coordinates 12.82278 N, 80.04182 E",
+    "MTA Architects / Campus Atrium Design Documentation"
+  ],
+  "confidence": "Verified (G+15 floor count, coordinates, library integration & central atrium verified; internal room partitions approximated)"
+}

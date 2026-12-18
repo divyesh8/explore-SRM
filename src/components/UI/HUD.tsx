@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LANDMARKS } from '../../data/landmarks';
+import { CAMPUS_COLLECTIBLES, CAMPUS_MISSIONS, getDailyChallenges } from '../../data/missions';
+import { triggerWaveEmote } from '../../game/GameManager';
 import { isTouchDevice } from '../../game/input';
 import { releaseLock, requestLock } from '../../hooks/useGameInput';
 import { useGameStore } from '../../store/gameStore';
@@ -25,7 +27,7 @@ function FpsBadge() {
   }, []);
 
   return (
-    <div className="rounded-lg border border-white/10 bg-slate-950/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300 backdrop-blur">
+    <div className="rounded-lg border border-white/10 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300 backdrop-blur">
       {fps} FPS
     </div>
   );
@@ -37,17 +39,28 @@ export function HUD() {
   const prompt = useGameStore((s) => s.prompt);
   const sign = useGameStore((s) => s.sign);
   const setSign = useGameStore((s) => s.setSign);
+  const dialogue = useGameStore((s) => s.dialogue);
+  const advanceDialogue = useGameStore((s) => s.advanceDialogue);
+  const setDialogue = useGameStore((s) => s.setDialogue);
   const notifications = useGameStore((s) => s.notifications);
   const discovered = useGameStore((s) => s.discovered);
+  const collectedIds = useGameStore((s) => s.collectedIds);
+  const completedMissions = useGameStore((s) => s.completedMissions);
+  const talkedNpcs = useGameStore((s) => s.talkedNpcs);
+  const satCount = useGameStore((s) => s.satCount);
+  const seated = useGameStore((s) => s.seated);
+  const navTargetId = useGameStore((s) => s.navTargetId);
+  const setNavTarget = useGameStore((s) => s.setNavTarget);
   const cameraMode = useGameStore((s) => s.cameraMode);
   const toggleCameraMode = useGameStore((s) => s.toggleCameraMode);
   const timeOfDay = useGameStore((s) => s.settings.timeOfDay);
   const showFps = useGameStore((s) => s.settings.showFps);
   const paused = useGameStore((s) => s.paused);
   const setPaused = useGameStore((s) => s.setPaused);
-  const setPauseView = useGameStore((s) => s.setPauseView);
+  const openMapDirect = useGameStore((s) => s.openMapDirect);
 
   const [locked, setLocked] = useState(Boolean(document.pointerLockElement));
+  const [missionsOpen, setMissionsOpen] = useState(false);
   const touch = isTouchDevice();
 
   useEffect(() => {
@@ -57,33 +70,121 @@ export function HUD() {
   }, []);
 
   const totalDiscoverable = LANDMARKS.filter((l) => l.discoverable).length;
+  const activeMission = CAMPUS_MISSIONS.find((m) => !completedMissions.includes(m.id)) ?? null;
+  const daily = getDailyChallenges({ talkedNpcs, satCount, collectedIds, discovered });
+  const navLm = LANDMARKS.find((l) => l.id === navTargetId);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3.5 sm:p-5">
-      {/* Top Row: Location Badge (Left), Discovery Notifications (Center), MiniMap & Quick Actions (Right) */}
+      {/* Top Row */}
       <div className="flex items-start justify-between gap-3">
-        {/* Top-Left Location HUD */}
-        <div className="flex flex-col gap-1.5">
-          <div className="rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-2.5 shadow-lg backdrop-blur-md">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f5c542]" />
-              <span className="text-[10px] font-bold tracking-widest text-amber-300/90 uppercase">
-                SRM KTR  •  PROTOTYPE
+        {/* Top-Left: Location Identity, Player Status & Collapsible Missions Tracker */}
+        <div className="flex max-w-xs flex-col gap-2">
+          <div className="rounded-2xl border border-white/15 bg-slate-950/80 px-4 py-2.5 shadow-lg backdrop-blur-md">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f5c542]" />
+                <span className="text-[10px] font-bold tracking-widest text-amber-300/95 uppercase">
+                  SRMIST KATTANKULATHUR
+                </span>
+              </div>
+              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-bold uppercase text-slate-300">
+                {seated ? 'Seated' : dialogue ? 'Conversing' : 'Exploring'}
               </span>
             </div>
-            <div className="mt-0.5 text-sm font-bold text-white sm:text-base">
-              {currentZone ?? 'Outer Road'}
+            <div className="mt-0.5 text-sm font-extrabold text-white sm:text-base">
+              {currentZone ?? 'GST Road & Potheri Approach'}
             </div>
-            {currentZoneSub && (
-              <div className="text-xs font-medium text-sky-300">{currentZoneSub}</div>
-            )}
-            <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-400">
+            {currentZoneSub && <div className="text-xs font-semibold text-sky-300">{currentZoneSub}</div>}
+            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
               <span className="capitalize">{timeOfDay}</span>
               <span>•</span>
               <span>
-                Landmarks: <strong className="text-slate-200">{discovered.length}/{totalDiscoverable}</strong>
+                Landmarks <strong className="text-slate-200">{discovered.length}/{totalDiscoverable}</strong>
+              </span>
+              <span>•</span>
+              <span>
+                Tokens <strong className="text-amber-300">{collectedIds.length}/{CAMPUS_COLLECTIBLES.length}</strong>
               </span>
             </div>
+          </div>
+
+          {/* Active Navigation Guide Pill */}
+          {navLm && (
+            <div className="pointer-events-auto flex items-center justify-between rounded-xl border border-sky-400/40 bg-slate-950/80 px-3 py-1.5 text-xs backdrop-blur-md">
+              <span className="truncate font-semibold text-sky-300">Guide: {navLm.shortName}</span>
+              <button
+                type="button"
+                onClick={() => setNavTarget(null)}
+                className="ml-2 text-[11px] font-bold text-slate-400 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+
+          {/* Compact Campus Missions & Daily Challenges Drawer */}
+          <div className="pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => setMissionsOpen((o) => !o)}
+              className="flex w-full items-center justify-between rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2 text-left text-xs backdrop-blur-md transition hover:border-amber-400/60"
+            >
+              <div>
+                <div className="text-[10px] font-bold tracking-wider text-amber-300 uppercase">
+                  Campus Missions ({completedMissions.length}/{CAMPUS_MISSIONS.length})
+                </div>
+                <div className="truncate font-medium text-slate-200">
+                  {activeMission ? activeMission.title : 'All Core Missions Complete!'}
+                </div>
+              </div>
+              <span className="ml-2 text-slate-400">{missionsOpen ? '▲' : '▼'}</span>
+            </button>
+
+            {missionsOpen && (
+              <div className="mt-1.5 max-h-64 space-y-2.5 overflow-y-auto rounded-2xl border border-white/15 bg-slate-950/90 p-3 text-xs shadow-xl backdrop-blur-xl">
+                <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                  Click any mission to set 3D Route Guide
+                </div>
+                {CAMPUS_MISSIONS.map((m) => {
+                  const done = completedMissions.includes(m.id);
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setNavTarget(m.targetLandmarkId)}
+                      className={`w-full rounded-xl border p-2 text-left transition ${
+                        done
+                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                          : 'border-white/10 bg-white/5 text-slate-200 hover:border-amber-400/50'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between font-bold">
+                        <span>{m.title}</span>
+                        <span className="text-[10px]">{done ? '✓' : 'Guide →'}</span>
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-slate-400">{m.description}</div>
+                    </button>
+                  );
+                })}
+
+                <div className="border-t border-white/10 pt-2">
+                  <div className="text-[10px] font-bold tracking-wider text-amber-300 uppercase">
+                    Daily Campus Challenges
+                  </div>
+                  <div className="mt-1.5 space-y-1">
+                    {daily.map((d) => (
+                      <div key={d.id} className="flex items-center justify-between text-[11px]">
+                        <span className={d.done ? 'text-emerald-300 line-through' : 'text-slate-300'}>{d.title}</span>
+                        <span className="font-mono text-slate-400">
+                          {d.current}/{d.goal}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {showFps && (
@@ -93,36 +194,49 @@ export function HUD() {
           )}
         </div>
 
-        {/* Top-Center Discovery Toasts */}
+        {/* Top-Center Discovery & Mission Toasts */}
         <div className="flex max-w-md flex-col items-center gap-2 pt-1">
           {notifications.map((n) => (
             <div
               key={n.id}
-              className="animate-[fadeIn_0.25s_ease-out] rounded-2xl border border-amber-400/45 bg-slate-950/88 px-4 py-2.5 text-center shadow-2xl backdrop-blur-md"
+              className={`animate-[fadeIn_0.25s_ease-out] rounded-2xl border px-4 py-2.5 text-center shadow-2xl backdrop-blur-md ${
+                n.kind === 'mission'
+                  ? 'border-emerald-400/55 bg-slate-950/92'
+                  : 'border-amber-400/45 bg-slate-950/88'
+              }`}
             >
-              <div className="text-xs font-bold tracking-wide text-amber-300">{n.title}</div>
+              <div className={`text-xs font-extrabold tracking-wide ${n.kind === 'mission' ? 'text-emerald-300' : 'text-amber-300'}`}>
+                {n.title}
+              </div>
               {n.body && <div className="mt-0.5 text-[11px] text-slate-300">{n.body}</div>}
             </div>
           ))}
         </div>
 
-        {/* Top-Right MiniMap + Camera / Pause Buttons */}
+        {/* Top-Right MiniMap & Quick Controls */}
         <div className="pointer-events-auto flex flex-col items-end gap-2">
           <MiniMap
             onOpenFullMap={() => {
               releaseLock();
-              setPaused(true);
-              setPauseView('map');
+              openMapDirect();
             }}
           />
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap justify-end gap-1.5">
+            <button
+              type="button"
+              onClick={triggerWaveEmote}
+              className="rounded-xl border border-white/15 bg-slate-950/75 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur transition hover:border-amber-400/60"
+              title="Wave Greeting Emote (H)"
+            >
+              Wave [H]
+            </button>
             <button
               type="button"
               onClick={toggleCameraMode}
               className="rounded-xl border border-white/15 bg-slate-950/75 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur transition hover:border-amber-400/60"
               title="Switch Camera Perspective (V)"
             >
-              {cameraMode === 'third' ? '3rd Person [V]' : '1st Person [V]'}
+              {cameraMode === 'third' ? '3rd [V]' : '1st [V]'}
             </button>
             <button
               type="button"
@@ -139,15 +253,51 @@ export function HUD() {
         </div>
       </div>
 
-      {/* Subtle First-Person Reticle */}
-      {cameraMode === 'first' && !paused && !sign && (
+      {cameraMode === 'first' && !paused && !sign && !dialogue && (
         <div className="pointer-events-none fixed top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/80 shadow-[0_0_4px_rgba(0,0,0,0.9)]" />
       )}
 
-      {/* Bottom Row: Interaction Prompt & Controls Strip */}
+      {/* Bottom Row: Interaction Prompt, NPC Dialogue Box, or Controls Hint */}
       <div className="flex flex-col items-center gap-2.5 pb-1">
-        {prompt && !paused && !sign && (
-          <div className="flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-950/88 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md sm:text-sm">
+        {dialogue && (
+          <div className="pointer-events-auto w-full max-w-xl rounded-2xl border border-amber-400/45 bg-slate-950/94 p-5 text-slate-100 shadow-2xl backdrop-blur-xl">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-sm font-extrabold text-amber-300">{dialogue.npcName}</div>
+                <div className="text-[11px] text-slate-400">{dialogue.role}</div>
+              </div>
+              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-300">
+                {dialogue.index + 1} / {dialogue.lines.length}
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-200">“{dialogue.lines[dialogue.index]}”</p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setDialogue(null);
+                  requestLock();
+                }}
+                className="rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10"
+              >
+                Leave
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  advanceDialogue();
+                  if (!useGameStore.getState().dialogue) requestLock();
+                }}
+                className="rounded-xl bg-amber-400 px-4 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+              >
+                {dialogue.index + 1 < dialogue.lines.length ? 'Next [E]' : 'Finish [E]'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {prompt && !paused && !sign && !dialogue && (
+          <div className="flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-950/90 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md sm:text-sm">
             <span className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-amber-400 px-1.5 text-[11px] font-extrabold text-slate-950">
               E
             </span>
@@ -155,13 +305,13 @@ export function HUD() {
           </div>
         )}
 
-        {!touch && !locked && !paused && !sign && (
+        {!touch && !locked && !paused && !sign && !dialogue && (
           <button
             type="button"
             onClick={() => requestLock()}
             className="pointer-events-auto rounded-full border border-white/20 bg-slate-950/80 px-3.5 py-1 text-[11px] font-medium text-slate-200 shadow-lg backdrop-blur transition hover:border-amber-400/60"
           >
-            Click screen to lock mouse camera  •  WASD Move  •  Shift Sprint  •  Space Jump  •  Scroll Zoom
+            Click screen to lock camera • WASD Move • Shift Sprint • Space Jump • E Interact • M Map • H Wave
           </button>
         )}
       </div>
@@ -170,7 +320,7 @@ export function HUD() {
       {sign && (
         <div className="pointer-events-auto fixed inset-0 z-30 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-amber-400/35 bg-slate-950/95 p-6 text-slate-100 shadow-2xl">
-            <div className="text-[11px] font-bold tracking-widest text-amber-300 uppercase">Campus Signboard</div>
+            <div className="text-[11px] font-bold tracking-widest text-amber-300 uppercase">Campus Directory & Info</div>
             <h3 className="mt-1 text-lg font-bold text-white">{sign.title}</h3>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-300">{sign.body}</p>
             <div className="mt-5 flex justify-end">
@@ -180,7 +330,7 @@ export function HUD() {
                   setSign(null);
                   requestLock();
                 }}
-                className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-300"
+                className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-amber-300"
               >
                 Close [E]
               </button>

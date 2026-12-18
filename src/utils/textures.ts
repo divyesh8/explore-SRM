@@ -23,7 +23,11 @@ function makeCanvas(size: number) {
 }
 
 function hexToRgb(hex: string) {
-  const v = parseInt(hex.replace('#', ''), 16);
+  let clean = hex.replace('#', '');
+  if (clean.length === 3) {
+    clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+  }
+  const v = parseInt(clean, 16);
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 }
 
@@ -148,16 +152,18 @@ function generate(kind: TextureKind): THREE.Texture {
       for (let y = 0; y < 8; y++) {
         for (let x = 0; x < 8; x++) {
           const off = y % 2 ? tile / 2 : 0;
-          const shade = 0.85 + rand() * 0.25;
-          const tone = rand() < 0.25 ? [150, 92, 78] : [168, 160, 150];
-          ctx.fillStyle = `rgb(${tone[0] * shade},${tone[1] * shade},${tone[2] * shade})`;
+          const shade = 0.88 + rand() * 0.22;
+          const tone = rand() < 0.28 ? [164, 104, 86] : [172, 165, 154];
+          ctx.fillStyle = `rgb(${Math.round(tone[0] * shade)},${Math.round(tone[1] * shade)},${Math.round(tone[2] * shade)})`;
           ctx.fillRect(x * tile + off + 1, y * tile + 1, tile - 2, tile - 2);
           if (off) ctx.fillRect(-tile / 2 + 1, y * tile + 1, tile - 2, tile - 2);
         }
       }
-      ctx.globalAlpha = 0.25;
-      noiseFill(ctx, size, '#888', 0.05, 53);
-      ctx.globalAlpha = 1;
+      // subtle mineral speckle across pavers
+      for (let i = 0; i < 700; i++) {
+        ctx.fillStyle = rand() < 0.5 ? 'rgba(40,35,30,0.12)' : 'rgba(245,240,232,0.12)';
+        ctx.fillRect(rand() * size, rand() * size, 1.5, 1.5);
+      }
       // redraw grout darker
       ctx.strokeStyle = 'rgba(60,55,50,0.6)';
       ctx.lineWidth = 1.5;

@@ -36,8 +36,8 @@ export function InteractiveSign({
   useEffect(() => {
     return registerInteractable({
       id,
-      position: new THREE.Vector3(position[0], position[1] + (wallMounted ? 0 : 1.1), position[2]),
-      radius: 2.6,
+      position: new THREE.Vector3(position[0], position[1] + (wallMounted ? 0 : 1.0), position[2]),
+      radius: wallMounted ? 3.0 : 4.2,
       label: `Read: ${title}`,
       onInteract: () => {
         releaseLock();

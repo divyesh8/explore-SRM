@@ -1,0 +1,35 @@
+{
+  "id": "main-academic-crc",
+  "folder": "academic-blocks",
+  "officialName": "CRC Block (Classroom Complex \u2014 Main Academic Block)",
+  "gps": {
+    "lat": 12.8221,
+    "lon": 80.0442,
+    "note": "Main Campus Engineering Quadrangle south of Auditorium"
+  },
+  "campusCoords": {
+    "x": 74,
+    "z": 58,
+    "width": 54,
+    "depth": 36,
+    "facing": "North toward Main Campus Avenue"
+  },
+  "floors": 9,
+  "floorLabel": "Ground + 8 Floors (G+8)",
+  "heightMeters": 33.5,
+  "proportions": "54m x 36m courtyard/verandah lecture-hall complex with open central lightwell",
+  "exteriorColors": [
+    "Warm Sand Plaster (#e4d4b7)",
+    "Terracotta Sunshade Bands (#b45f43)",
+    "Off-White RCC Columns (#f2ece1)"
+  ],
+  "windowArrangement": "Ordered classroom casement windows shaded by deep South-Indian RCC chajja overhangs on every floor",
+  "entranceStructure": "Raised granite portico with steps, wheelchair ramp, open ground-floor verandah lobby, smart lecture halls (enterable!), and U-staircase",
+  "architecturalStyle": "South Indian Institutional Courtyard Academic Block",
+  "roofDetails": "Parapet wall with twin stairwell mumties and overhead water tanks",
+  "surroundingEnvironment": "Engineering Quadrangle lawn, connected to FET (ESB/Hi-Tech/BEL) blocks",
+  "sources": [
+    "SRMIST Campus Administration Building Records \u2014 CRC Block G+8, Sir Visvesvaraya Hall"
+  ],
+  "confidence": "High (G+8 floor count & lecture-hall function verified; exact footprint approximated within Engineering Quadrangle)"
+}

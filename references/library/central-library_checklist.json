@@ -1,0 +1,33 @@
+{
+  "id": "central-library",
+  "folder": "library",
+  "officialName": "SRM Central Library (University Building Podium Wing)",
+  "gps": {
+    "lat": 12.82285,
+    "lon": 80.0421,
+    "note": "Integrated within/adjacent to the University Building lower/podium levels"
+  },
+  "campusCoords": {
+    "x": -65,
+    "z": 8,
+    "width": 36,
+    "depth": 38,
+    "facing": "Accessible directly from University Building East Atrium & Dedicated Library Entrance"
+  },
+  "floors": 4,
+  "floorLabel": "Ground + 3 Library Levels inside G+15 UB Complex (~1.50 lakh sq. ft.)",
+  "heightMeters": 16.5,
+  "proportions": "Expansive multi-level reading halls, RFID entry gates, book stacks, and digital terminal bays occupying the UB East Podium wing",
+  "exteriorColors": [
+    "Matches University Building podium granite (#6d6863), warm off-white cladding (#ebe4d6) & tall reading-room curtain glazing (#3b6888)"
+  ],
+  "windowArrangement": "Tall daylight-diffusing double-height reading hall windows along north & east faces",
+  "entranceStructure": "Automated RFID security turnstile portal & glass double doors off the University Building ground lobby, plus dedicated exterior library portico signage",
+  "architecturalStyle": "Modern Automated Academic Research Library",
+  "roofDetails": "Podium terrace transitioning into the 15-storey University Building tower above",
+  "surroundingEnvironment": "Connected directly to University Building atrium, shaded study courtyard & quiet pedestrian walkway",
+  "sources": [
+    "SRMIST Central Library Official Page \u2014 1.50 lakh sq. ft., RFID automated, AC reading halls inside University Building (srmist.edu.in)"
+  ],
+  "confidence": "Verified (integration inside UB & G+3 multi-level reading layout verified; interior stack layout approximated)"
+}

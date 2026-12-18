@@ -1,0 +1,35 @@
+{
+  "id": "fet-engineering-cluster",
+  "folder": "academic-blocks",
+  "officialName": "Faculty of Engineering & Technology (Hi-Tech G+6 / BEL G+5 / ESB G+3)",
+  "gps": {
+    "lat": 12.82185,
+    "lon": 80.0454,
+    "note": "Main Campus Engineering Cluster"
+  },
+  "campusCoords": {
+    "x": 146,
+    "z": 66,
+    "width": 58,
+    "depth": 34,
+    "facing": "North / West toward Engineering Quadrangle"
+  },
+  "floors": 7,
+  "floorLabel": "Ground + 6 Floors (G+6 Hi-Tech / FET Wing) & G+3 ESB Wing",
+  "heightMeters": 26.5,
+  "proportions": "Stepped L-wing engineering complex combining a G+6 Hi-Tech research wing with a G+3 Electrical/Mechanical lab wing",
+  "exteriorColors": [
+    "Cream Plaster (#ece2cf)",
+    "Slate Blue Spandrel Panels (#2b4d78)",
+    "Granite Base (#7c7670)"
+  ],
+  "windowArrangement": "Modular laboratory strip windows with vertical concrete fins",
+  "entranceStructure": "Canopied engineering portal with departmental directory signage",
+  "architecturalStyle": "Functional Modern Indian Engineering Block",
+  "roofDetails": "Communications mast & solar panels atop the G+6 Hi-Tech roof",
+  "surroundingEnvironment": "Adjacent to CRC Block, workshops, and eastern sports/hostel approach road",
+  "sources": [
+    "SRMIST Building Records \u2014 Hi-Tech Block G+6, BEL Block G+5, ES Block G+3, Mech A-C G+3"
+  ],
+  "confidence": "High (floor counts verified; combined L-wing massing approximated for browser performance)"
+}

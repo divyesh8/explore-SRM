@@ -1,0 +1,35 @@
+{
+  "id": "bioengineering-block",
+  "folder": "academic-blocks",
+  "officialName": "School of Bioengineering Block",
+  "gps": {
+    "lat": 12.82435,
+    "lon": 80.0459,
+    "note": "Adjacent to SRM Tech Park"
+  },
+  "campusCoords": {
+    "x": 216,
+    "z": -78,
+    "width": 46,
+    "depth": 30,
+    "facing": "West toward Tech Park Avenue"
+  },
+  "floors": 7,
+  "floorLabel": "Ground + 6 Floors (G+6)",
+  "heightMeters": 26.5,
+  "proportions": "46m x 30m clean modern laboratory block",
+  "exteriorColors": [
+    "Crisp Off-White (#f0ebe1)",
+    "Bio-Teal / Green Glass & Accent Fins (#2d6e66)",
+    "Cool Grey Columns (#9aa0a6)"
+  ],
+  "windowArrangement": "Regular laboratory bay windows with vertical sun-breakers and rooftop exhaust louvres",
+  "entranceStructure": "Recessed double-height glazed entrance lobby with School of Bioengineering fascia",
+  "architecturalStyle": "Modern Life-Sciences Research Block",
+  "roofDetails": "Laboratory fume-hood exhaust stacks & Prof. G.N. Ramachandran seminar hall crown on 6th floor",
+  "surroundingEnvironment": "Herbal/botanical garden beds & paved walkway connecting directly to SRM Tech Park",
+  "sources": [
+    "SRMIST Building Records \u2014 Bioengineering Block G+6, Prof. G.N. Ramachandran Hall (6th Floor), adjacent to Tech Park"
+  ],
+  "confidence": "Verified (G+6 floor count & proximity to Tech Park verified)"
+}

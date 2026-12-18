@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { triggerWaveEmote } from '../game/GameManager';
 import { input, isTouchDevice, resetInput } from '../game/input';
 import { useGameStore } from '../store/gameStore';
 
@@ -13,7 +14,7 @@ export function requestLock() {
     const p = canvas.requestPointerLock() as unknown as Promise<void> | undefined;
     if (p && typeof p.catch === 'function') p.catch(() => {});
   } catch {
-    /* browsers throttle re-locking right after an exit; user can click again */
+    /* ignore transient lock throttle */
   }
 }
 
@@ -24,7 +25,6 @@ export function releaseLock() {
   }
 }
 
-/** Keyboard / mouse bindings for gameplay. Mounted only while playing. */
 export function useGameInput() {
   useEffect(() => {
     const store = useGameStore;
@@ -59,7 +59,10 @@ export function useGameInput() {
       const st = store.getState();
       if (e.code === 'Escape') {
         if (performance.now() - lastAutoPause < 400) return;
-        if (st.sign) {
+        if (st.dialogue) {
+          st.setDialogue(null);
+          requestLock();
+        } else if (st.sign) {
           st.setSign(null);
           requestLock();
         } else if (st.paused) {
@@ -71,6 +74,14 @@ export function useGameInput() {
         }
         return;
       }
+      if (st.dialogue) {
+        if ((e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter') && !e.repeat) {
+          e.preventDefault();
+          st.advanceDialogue();
+          if (!store.getState().dialogue) requestLock();
+        }
+        return;
+      }
       if (st.sign) {
         if (e.code === 'KeyE' || e.code === 'Enter' || e.code === 'Space') {
           st.setSign(null);
@@ -79,10 +90,11 @@ export function useGameInput() {
         return;
       }
       if (e.code === 'KeyM' && !e.repeat) {
-        if (st.paused && st.pauseView === 'map') st.setPaused(false);
-        else {
-          st.setPaused(true);
-          st.setPauseView('map');
+        if (st.paused && st.pauseView === 'map') {
+          st.setPaused(false);
+          requestLock();
+        } else {
+          st.openMapDirect();
           releaseLock();
         }
         return;
@@ -95,6 +107,7 @@ export function useGameInput() {
       }
       if (e.code === 'KeyE' && !e.repeat) input.interactQueued = true;
       if (e.code === 'KeyV' && !e.repeat) st.toggleCameraMode();
+      if ((e.code === 'KeyH' || e.code === 'Digit1') && !e.repeat) triggerWaveEmote();
       if (e.code === 'KeyF' && !e.repeat) st.setSettings({ showFps: !st.settings.showFps });
     };
 
@@ -120,12 +133,11 @@ export function useGameInput() {
 
     const onMouseMove = (e: MouseEvent) => {
       if (document.pointerLockElement) {
-        // clamp extreme spikes some browsers emit on lock
         input.lookDX += Math.max(-150, Math.min(150, e.movementX));
         input.lookDY += Math.max(-150, Math.min(150, e.movementY));
       } else if (dragging) {
         const st = store.getState();
-        if (!st.paused && !st.sign && st.screen === 'playing') {
+        if (!st.paused && !st.sign && !st.dialogue && st.screen === 'playing') {
           input.lookDX += Math.max(-150, Math.min(150, (e.clientX - lastX) * 1.4));
           input.lookDY += Math.max(-150, Math.min(150, (e.clientY - lastY) * 1.4));
         }
@@ -143,7 +155,7 @@ export function useGameInput() {
     const onLockChange = () => {
       const st = store.getState();
       if (!document.pointerLockElement) {
-        if (!intentionalUnlock && st.screen === 'playing' && !st.paused && !st.sign) {
+        if (!intentionalUnlock && st.screen === 'playing' && !st.paused && !st.sign && !st.dialogue) {
           st.setPaused(true);
           lastAutoPause = performance.now();
         }

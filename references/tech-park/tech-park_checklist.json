@@ -1,0 +1,37 @@
+{
+  "id": "tech-park",
+  "folder": "tech-park",
+  "officialName": "SRM Tech Park (Tech Park 1)",
+  "gps": {
+    "lat": 12.82472,
+    "lon": 80.045
+  },
+  "campusCoords": {
+    "x": 148,
+    "z": -128,
+    "width": 68,
+    "depth": 46,
+    "facing": "South-West toward Tech Park Avenue"
+  },
+  "floors": 16,
+  "floorLabel": "Ground + 15 Floors (G+15)",
+  "heightMeters": 59.0,
+  "proportions": "68m x 46m corporate-scale twin-slab floorplate linked across a dramatic sky-lit central atrium with open multi-level collaborative terraces",
+  "exteriorColors": [
+    "Silver-Grey ACP Composite Cladding (#b8c0c8)",
+    "Deep Cobalt Curtain-Wall Glass (#254d73)",
+    "Crisp White Spandrel Fins (#f0f2f5)",
+    "Charcoal Granite Base (#3d4147)"
+  ],
+  "windowArrangement": "Full-height corporate curtain-wall glazing bays alternating with vertical aluminium sun-louvre fins and recessed open sky-terrace cutouts into the central atrium",
+  "entranceStructure": "Triple-height steel-and-glass cantilevered drop-off canopy leading into the soaring skylit atrium lobby, elevator bank, and CSE/ECE laboratory corridors",
+  "architecturalStyle": "Contemporary Corporate IT Park High-Rise",
+  "roofDetails": "Architectural steel crown frame above the central atrium skylight + twin mechanical penthouses",
+  "surroundingEnvironment": "Tech Park Avenue boulevard, two-wheeler & faculty parking plaza, adjacent to Tech Park 2 and Bioengineering Block",
+  "sources": [
+    "SRMIST Infrastructure & Seminar Halls Directory \u2014 G+15 storeys, Ramanujan/Turing/J.C. Bose Halls (srmist.edu.in)",
+    "Wikimapia / Surveyed Coordinates 12.82472 N, 80.04500 E",
+    "MTA Architects \u2014 Volume-optimized envelope with central atrium & indoor/outdoor collaborative zones"
+  ],
+  "confidence": "Verified (G+15 floor count, coordinates, atrium & corporate glass/ACP skin verified)"
+}

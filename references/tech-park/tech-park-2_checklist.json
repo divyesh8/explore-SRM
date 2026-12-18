@@ -1,0 +1,36 @@
+{
+  "id": "tech-park-2",
+  "folder": "tech-park",
+  "officialName": "SRM Tech Park 2 (Tech Tower 02)",
+  "gps": {
+    "lat": 12.82525,
+    "lon": 80.04585,
+    "note": "Approximated immediately North-East of Tech Park 1"
+  },
+  "campusCoords": {
+    "x": 218,
+    "z": -172,
+    "width": 56,
+    "depth": 42,
+    "facing": "South-West toward Tech Park Plaza"
+  },
+  "floors": 16,
+  "floorLabel": "Ground + 15 Floors (G+15)",
+  "heightMeters": 58.5,
+  "proportions": "56m x 42m sleek high-rise tower with central atrium, escalator concourse, and breakout lounges",
+  "exteriorColors": [
+    "Cool White & Charcoal ACP Panels (#eef1f4 / #2e343d)",
+    "Cyan-Blue High-Performance Glass (#2e6789)",
+    "SRM Blue Crown Band (#143870)"
+  ],
+  "windowArrangement": "Sleek flush unitized glass curtain wall with diagonal/vertical accent mullions",
+  "entranceStructure": "Modern glazed podium atrium featuring visible internal escalator banks & student breakout benches",
+  "architecturalStyle": "Next-Generation Futuristic Corporate-Academic Tower",
+  "roofDetails": "Flat parapet with illuminated SRM Tech Park 2 fascia sign and chiller enclosure",
+  "surroundingEnvironment": "Shared paved plaza connecting Tech Park 1, Tech Park 2, and Bioengineering Block",
+  "sources": [
+    "GMS Elegant Builders / Anameka Architects Project Record \u2014 Tech Park Tower G+15",
+    "Student Campus Tour Reports \u2014 Central AC, internal escalators, breakout spaces"
+  ],
+  "confidence": "High (G+15 floor count & modern glass/ACP design verified; exact setback from Tech Park 1 approximated)"
+}

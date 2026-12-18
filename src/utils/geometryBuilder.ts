@@ -215,23 +215,25 @@ export class Builder {
       const top = y + (i + 1) * riser;
       const bottom = opts.solid === false ? top - riser - 0.12 : y;
       const along = (i + 0.5) * tread;
-      const cx = x + ax * along + (az !== 0 ? 0 : 0);
+      const cx = x + ax * along;
       const cz = z + az * along;
       const w = ax !== 0 ? tread : width;
       const d = az !== 0 ? tread : width;
-      this.box(cx, (top + bottom) / 2, cz, w, top - bottom, d, mat, { collide: true });
+      // Visual step geometry only — physics uses the seamless ramp + top landing pad below
+      this.box(cx, (top + bottom) / 2, cz, w, top - bottom, d, mat, { collide: false });
       // nosing strip
       this.box(
         x + ax * (i * tread + 0.02), top - 0.01, z + az * (i * tread + 0.02),
         ax !== 0 ? 0.04 : width, 0.022, az !== 0 ? 0.04 : width, 'darkSteel',
       );
     }
-    // ramp collider flush with the step nosings for smooth movement
+    // Seamless ramp collider from (-0.5*tread, y) to (run - 0.5*tread, y + rise)
+    // so bottom edge is buried below y (zero bottom lip) and top meets a flat top-tread pad.
     const angle = Math.atan2(rise, run);
     const len = Math.hypot(rise, run);
-    const midAlong = run / 2 - tread;
+    const midAlong = (run - tread) / 2;
     const midY = y + rise / 2;
-    const thick = 0.12;
+    const thick = 0.18;
     const nAlong = -Math.sin(angle);
     const nY = Math.cos(angle);
     const cx = x + ax * midAlong;
@@ -242,6 +244,13 @@ export class Builder {
       position: [cx + ax * offAlong, midY + offY, cz + az * offAlong],
       half: ax !== 0 ? [len / 2, thick / 2, width / 2] : [width / 2, thick / 2, len / 2],
       rotation: ax !== 0 ? [0, 0, ax * angle] : [-az * angle, 0, 0],
+    });
+    // Flat horizontal top-tread collider from (run - 0.5*tread) to run at height (y + rise)
+    const padLen = tread * 0.6;
+    const padAlong = run - padLen / 2;
+    this.colliders.push({
+      position: [x + ax * padAlong, y + rise - 0.08, z + az * padAlong],
+      half: ax !== 0 ? [padLen / 2, 0.08, width / 2] : [width / 2, 0.08, padLen / 2],
     });
   }
 

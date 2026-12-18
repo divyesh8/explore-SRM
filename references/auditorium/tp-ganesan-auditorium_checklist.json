@@ -1,0 +1,37 @@
+{
+  "id": "tp-ganesan-auditorium",
+  "folder": "auditorium",
+  "officialName": "Dr. T. P. Ganesan Auditorium",
+  "gps": {
+    "lat": 12.82367,
+    "lon": 80.0444,
+    "plusCode": "7M42R2FV+FQ"
+  },
+  "campusCoords": {
+    "x": 92,
+    "z": -42,
+    "width": 64,
+    "depth": 56,
+    "facing": "West / South-West toward Central Avenue Plaza"
+  },
+  "floors": 3,
+  "floorLabel": "Ground + 2 Floors (G+2)",
+  "heightMeters": 19.5,
+  "proportions": "64m wide (including signature flanking crowd ramps) x 56m deep column-free clear-span auditorium bowl (~3,000\u20134,000 seat capacity)",
+  "exteriorColors": [
+    "Warm Cream / Beige Plaster (#ebdDC7)",
+    "Sandstone / Terracotta Highlight Bands (#b86b4b)",
+    "Granite Colonnade Plinth (#756e68)",
+    "Tinted Foyer Glazing (#47687d)"
+  ],
+  "windowArrangement": "Double-height recessed foyer curtain windows behind the grand front colonnade; solid acoustic side walls articulated by structural pilasters",
+  "entranceStructure": "Monumental pillared front portico flanked by two sweeping architectural exterior pedestrian ramps (housing Mini Auditorium I & II underneath the ramp structures!)",
+  "architecturalStyle": "Monumental Clear-Span Civic/University Auditorium",
+  "roofDetails": "Stepped long-span acoustic truss roof profile rising toward the fly-tower stage house at the rear",
+  "surroundingEnvironment": "Expansive paved convocation forecourt plaza, ceremonial flagpoles, and walkways linking Java Green, Main Academic Blocks, and Tech Park Avenue",
+  "sources": [
+    "SRMIST Auditorium Infrastructure Page \u2014 3,000+100 seats, G+2, Mini Hall I & II under flanking ramps (srmist.edu.in)",
+    "Mapcarta Surveyed Coordinates 12.82367 N, 80.04440 E"
+  ],
+  "confidence": "Verified (G+2 scale, coordinates, colonnade & unique sub-ramp Mini Halls verified)"
+}

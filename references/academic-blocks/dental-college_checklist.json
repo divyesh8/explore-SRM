@@ -1,0 +1,35 @@
+{
+  "id": "dental-college",
+  "folder": "academic-blocks",
+  "officialName": "SRM Kattankulathur Dental College & Hospital",
+  "gps": {
+    "lat": 12.8244,
+    "lon": 80.0412,
+    "note": "Health Sciences precinct on north-western side"
+  },
+  "campusCoords": {
+    "x": -118,
+    "z": -108,
+    "width": 52,
+    "depth": 32,
+    "facing": "South toward Hospital Loop Road"
+  },
+  "floors": 5,
+  "floorLabel": "Ground + 4 Floors (G+4 Approximation)",
+  "heightMeters": 19.5,
+  "proportions": "52m x 32m clinical & academic wing with central ambulance/patient drop-off porch",
+  "exteriorColors": [
+    "Clinical Off-White (#f4f1ea)",
+    "Medical Blue Banding (#1f4e8c)",
+    "Red Cross / Healthcare Signage Accent (#c93434)"
+  ],
+  "windowArrangement": "Symmetric clinical bay windows across all floors",
+  "entranceStructure": "Drive-through patient & student drop-off portico leading to Ground Floor Board Room & OPD reception",
+  "architecturalStyle": "Modern Institutional Healthcare & Teaching Hospital Wing",
+  "roofDetails": "Clean horizontal parapet with prominent SRM Dental College & Hospital signboard",
+  "surroundingEnvironment": "Health Sciences precinct north of Main Avenue / University Building",
+  "sources": [
+    "SRMIST Dental College Official Portal \u2014 Potheri campus health sciences hub, Ground Floor Board Room & Admin (srmist.edu.in)"
+  ],
+  "confidence": "Medium (campus zone & ground-floor layout verified; G+4 floor count labeled as approximation)"
+}

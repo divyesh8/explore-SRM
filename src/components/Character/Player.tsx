@@ -12,11 +12,6 @@ import { PLAYER_CAPSULE, PLAYER_COLLISION } from '../../game/PhysicsManager';
 const KCC_OFFSET = 0.04;
 const tmpVec = new THREE.Vector3();
 
-/**
- * The player: a kinematic Rapier capsule driven by Rapier's
- * KinematicCharacterController (collision resolution, autostep for stairs,
- * slope limits, snap-to-ground), plus the visual character model.
- */
 export function Player() {
   const character = useGameStore((s) => s.character);
   const cameraMode = useGameStore((s) => s.cameraMode);
@@ -27,15 +22,14 @@ export function Player() {
   const visualRef = useRef<THREE.Group>(null);
   const motor = useRef(createMotor(playerState.facing));
   const controller = useRef<ReturnType<typeof world.createCharacterController> | null>(null);
-  const zoneTimer = useRef(0);
 
   useEffect(() => {
     const c = world.createCharacterController(KCC_OFFSET);
     c.setUp({ x: 0, y: 1, z: 0 });
-    c.enableAutostep(0.42, 0.18, false); // climbs stairs/kerbs up to 42cm
+    c.enableAutostep(0.45, 0.16, false);
     c.enableSnapToGround(0.35);
-    c.setMaxSlopeClimbAngle((50 * Math.PI) / 180);
-    c.setMinSlopeSlideAngle((35 * Math.PI) / 180);
+    c.setMaxSlopeClimbAngle((52 * Math.PI) / 180);
+    c.setMinSlopeSlideAngle((38 * Math.PI) / 180);
     c.setSlideEnabled(true);
     c.setApplyImpulsesToDynamicBodies(true);
     c.setCharacterMass(70);
@@ -53,15 +47,19 @@ export function Player() {
     if (!body || !collider || !kcc) return;
     const dt = Math.min(rawDt, 1 / 20);
     const store = useGameStore.getState();
-    const enabled = playerState.controlsEnabled && !store.paused && !store.sign;
+    const inOverlay = store.paused || Boolean(store.sign) || Boolean(store.dialogue);
+    const enabled = playerState.controlsEnabled && !inOverlay;
     const m = motor.current;
     const firstPerson = store.cameraMode === 'first';
 
-    // --- Teleport requests ---------------------------------------------
+    playerState.emoteTimer = Math.max(0, playerState.emoteTimer - dt);
+
+    // Teleport requests
     if (playerState.teleport) {
       const t = playerState.teleport;
-      body.setTranslation({ x: t.position.x, y: t.position.y + PLAYER_CAPSULE.centerOffset + 0.1, z: t.position.z }, true);
-      body.setNextKinematicTranslation({ x: t.position.x, y: t.position.y + PLAYER_CAPSULE.centerOffset + 0.1, z: t.position.z });
+      const ny = t.position.y + PLAYER_CAPSULE.centerOffset + 0.1;
+      body.setTranslation({ x: t.position.x, y: ny, z: t.position.z }, true);
+      body.setNextKinematicTranslation({ x: t.position.x, y: ny, z: t.position.z });
       if (t.facing !== undefined) {
         m.facing = t.facing;
         cameraState.yaw = t.facing;
@@ -75,11 +73,20 @@ export function Player() {
     const jump = consumeJump();
     const interact = consumeInteract();
 
-    // --- Seated state ----------------------------------------------------
+    // Dialogue advance with E
+    if (store.dialogue) {
+      if (interact) store.advanceDialogue();
+      playerState.speed = 0;
+      playerState.anim = 'talk';
+      return;
+    }
+
+    // Seated state (with StandUp skeletal transition when rising!)
     if (playerState.seat) {
       const intent = getMoveIntent();
       if (enabled && (interact || jump || Math.hypot(intent.x, intent.y) > 0.3)) {
         playerState.seat = null;
+        m.standUpTimer = 0.5;
         store.setSeated(false);
       } else {
         const seat = playerState.seat;
@@ -98,7 +105,7 @@ export function Player() {
       }
     }
 
-    // --- Movement --------------------------------------------------------
+    // Movement & Rapier KCC collision resolution
     const desired = stepMotor(m, dt, cameraState.yaw, enabled, enabled && jump, firstPerson);
     kcc.computeColliderMovement(collider, desired, rapier.QueryFilterFlags.EXCLUDE_SENSORS, PLAYER_COLLISION);
     const mv = kcc.computedMovement();
@@ -110,7 +117,6 @@ export function Player() {
     let ny = cur.y + mv.y;
     let nz = cur.z + mv.z;
 
-    // Out-of-world safety net
     if (ny < -25) {
       nx = SPAWN_POSITION.x;
       ny = SPAWN_POSITION.y + PLAYER_CAPSULE.centerOffset;
@@ -120,17 +126,16 @@ export function Player() {
     }
     body.setNextKinematicTranslation({ x: nx, y: ny, z: nz });
 
-    // --- Publish runtime state ------------------------------------------
     const feetY = ny - PLAYER_CAPSULE.centerOffset - KCC_OFFSET;
     playerState.position.set(nx, feetY, nz);
     playerState.velocity.copy(m.velocity);
     playerState.speed = Math.hypot(m.velocity.x, m.velocity.z);
     playerState.grounded = m.grounded;
     playerState.facing = m.facing;
-    playerState.anim = resolveAnim(m);
+    playerState.turnRate = m.turnRate;
+    playerState.anim = resolveAnim(m, Boolean(store.dialogue), playerState.emoteTimer, playerState.emoteKind);
 
     if (visualRef.current) {
-      // Smooth the visual vertically (stairs/autostep pops) but keep XZ exact
       const v = visualRef.current.position;
       v.x = nx;
       v.z = nz;
@@ -140,8 +145,6 @@ export function Player() {
       visualRef.current.rotation.y += angleDelta(visualRef.current.rotation.y, m.facing);
     }
 
-    // --- Interactions (throttled prompt lookup) ---------------------------
-    zoneTimer.current += dt;
     const near = findNearestInteractable(playerState.position);
     store.setPrompt(near && enabled ? near.label : null);
     if (near && interact && enabled) near.onInteract();
@@ -164,7 +167,7 @@ export function Player() {
           collisionGroups={PLAYER_COLLISION}
         />
       </RigidBody>
-      <group ref={visualRef} position={playerState.position.toArray()} rotation={[0, playerState.facing, 0]}>
+      <group ref={visualRef} position={playerState.position.toArray()} rotation={[0, playerState.facing, 0]} visible={cameraMode !== 'first'}>
         <HumanModel config={character} driver="player" hideHead={cameraMode === 'first'} />
       </group>
     </>

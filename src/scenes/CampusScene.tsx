@@ -2,18 +2,19 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import * as THREE from 'three';
+import { SRMCampusBuildings } from '../components/Buildings/SRMCampusBuildings';
 import { ThirdPersonCamera } from '../components/Camera/ThirdPersonCamera';
+import { CampusNPCs } from '../components/Character/CampusNPCs';
 import { Player } from '../components/Character/Player';
-import { AcademicBlock } from '../components/Buildings/AcademicBlock';
-import { BlockB } from '../components/Buildings/BlockB';
-import { CanteenPavilion } from '../components/Buildings/CanteenPavilion';
 import { CampusProps } from '../components/Environment/CampusProps';
 import { GroundAndRoads } from '../components/Environment/GroundAndRoads';
 import { MainGateAndWall } from '../components/Environment/MainGateAndWall';
 import { SkyAndLighting } from '../components/Environment/SkyAndLighting';
 import { Vegetation } from '../components/Environment/Vegetation';
+import { CampusCollectibles } from '../components/Interactions/CampusCollectibles';
+import { NavigationGuide3D } from '../components/Map/NavigationGuide3D';
 import { updateWorld } from '../game/WorldManager';
-import { useGameInput, requestLock } from '../hooks/useGameInput';
+import { requestLock, useGameInput } from '../hooks/useGameInput';
 import { useGameStore } from '../store/gameStore';
 
 function WorldSimulationTick({ onProgress }: { onProgress: (stage: number) => void }) {
@@ -21,11 +22,10 @@ function WorldSimulationTick({ onProgress }: { onProgress: (stage: number) => vo
   const stageRef = useRef(0);
 
   useFrame((_, dt) => {
-    // Progressive loading stages over the first frames so GPU upload doesn't hitch
-    if (stageRef.current < 3) {
+    if (stageRef.current < 4) {
       stageRef.current += 1;
       onProgress(stageRef.current);
-      if (stageRef.current === 3) {
+      if (stageRef.current === 4) {
         useGameStore.getState().setLoaded(true);
         updateWorld();
       }
@@ -46,6 +46,7 @@ export function CampusScene() {
   const graphics = useGameStore((s) => s.settings.graphics);
   const paused = useGameStore((s) => s.paused);
   const sign = useGameStore((s) => s.sign);
+  const dialogue = useGameStore((s) => s.dialogue);
   const [loadStage, setLoadStage] = useState(0);
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function CampusScene() {
       id="game-canvas"
       className="fixed inset-0 select-none bg-[#0b1220]"
       onMouseDown={() => {
-        if (!paused && !sign) requestLock();
+        if (!paused && !sign && !dialogue) requestLock();
       }}
     >
       <Canvas
@@ -71,20 +72,34 @@ export function CampusScene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.04,
         }}
-        camera={{ fov: 60, near: 0.08, far: 900, position: [0, 3.2, 134] }}
+        camera={{ fov: 60, near: 0.08, far: 1100, position: [-212, 3.2, 18] }}
       >
         <Suspense fallback={null}>
           <SkyAndLighting followPlayer />
           <Physics gravity={[0, -24, 0]} timeStep="vary" paused={paused}>
             <GroundAndRoads />
             <MainGateAndWall />
-            <AcademicBlock />
-            <CanteenPavilion />
-            {loadStage >= 1 && <Vegetation />}
+            {/* Stage 0+: West & Central Campus Landmarks */}
+            <SRMCampusBuildings sectorFilter={['west', 'central']} />
+            {/* Stage 1+: North-East & South-East High-Rise Sectors + Vegetation */}
+            {loadStage >= 1 && (
+              <>
+                <SRMCampusBuildings sectorFilter={['northeast', 'southeast']} />
+                <Vegetation />
+              </>
+            )}
+            {/* Stage 2+: Streetlights, Vehicles, Bicycles, Signboards & Collectibles */}
             {loadStage >= 2 && (
               <>
                 <CampusProps />
-                <BlockB />
+                <CampusCollectibles />
+              </>
+            )}
+            {/* Stage 3+: Rigged Student NPCs & 3D Waypoint Navigation */}
+            {loadStage >= 3 && (
+              <>
+                <CampusNPCs />
+                <NavigationGuide3D />
               </>
             )}
             <Player />
