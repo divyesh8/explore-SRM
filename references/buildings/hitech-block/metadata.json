@@ -1,0 +1,23 @@
+{
+  "id": "hitech-block",
+  "name": "Hi-Tech Engineering Block",
+  "shortName": "Hi-Tech Block (G+6)",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822847,
+  "lon": 80.044919,
+  "x": 64.0,
+  "z": 60.0,
+  "width": 42.0,
+  "depth": 24.0,
+  "rotY": 0.0,
+  "floors": 7,
+  "floorLabel": "G + 6 (103,345 sq. ft.)",
+  "height": 26.5,
+  "archType": "stepped_fins",
+  "palette": "blueSilver",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 103345,
+  "notes": ""
+}

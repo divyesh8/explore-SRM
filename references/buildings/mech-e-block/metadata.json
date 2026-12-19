@@ -1,0 +1,23 @@
+{
+  "id": "mech-e-block",
+  "name": "Mechanical 'E' Workshop Block",
+  "shortName": "Mechanical E Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.821541,
+  "lon": 80.04497,
+  "x": 68.0,
+  "z": 164.0,
+  "width": 20.0,
+  "depth": 15.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Ground (7,866 sq. ft.)",
+  "height": 6.0,
+  "archType": "sawtooth_workshop",
+  "palette": "brickConcrete",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 7866,
+  "notes": ""
+}

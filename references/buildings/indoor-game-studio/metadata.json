@@ -1,0 +1,23 @@
+{
+  "id": "indoor-game-studio",
+  "name": "SRM Indoor Game Studio & Badminton Arena",
+  "shortName": "Indoor Game Studio",
+  "zone": "Main Campus",
+  "category": "Sports",
+  "lat": 12.826061,
+  "lon": 80.045533,
+  "x": 112.0,
+  "z": -196.0,
+  "width": 28.0,
+  "depth": 20.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "Indoor Courts & Fitness Hall",
+  "height": 10.5,
+  "archType": "barrel_hangar",
+  "palette": "creamGold",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

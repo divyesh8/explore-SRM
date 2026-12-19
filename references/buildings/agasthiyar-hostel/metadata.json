@@ -1,0 +1,23 @@
+{
+  "id": "agasthiyar-hostel",
+  "name": "Agasthiyar Men's Hostel",
+  "shortName": "Agasthiyar Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.826061,
+  "lon": 80.042257,
+  "x": -144.0,
+  "z": -196.0,
+  "width": 30.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 10,
+  "floorLabel": "G + 9 Hostel",
+  "height": 34.0,
+  "archType": "hostel_tower",
+  "palette": "creamGold",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

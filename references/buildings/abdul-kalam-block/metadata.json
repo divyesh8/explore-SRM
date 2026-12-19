@@ -1,0 +1,23 @@
+{
+  "id": "abdul-kalam-block",
+  "name": "Dr. A.P.J. Abdul Kalam Block",
+  "shortName": "Dr. Abdul Kalam Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822922,
+  "lon": 80.045661,
+  "x": 122.0,
+  "z": 54.0,
+  "width": 20.0,
+  "depth": 14.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 (4,470 sq. ft.)",
+  "height": 8.4,
+  "archType": "modern_lab",
+  "palette": "creamBlue",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 4470,
+  "notes": ""
+}

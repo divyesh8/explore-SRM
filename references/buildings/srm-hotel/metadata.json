@@ -1,0 +1,23 @@
+{
+  "id": "srm-hotel",
+  "name": "SRM Hotel (Kattankulathur)",
+  "shortName": "SRM Hotel",
+  "zone": "Transit & Frontage",
+  "category": "Facilities",
+  "lat": 12.822997,
+  "lon": 80.038751,
+  "x": -418.0,
+  "z": 48.0,
+  "width": 42.0,
+  "depth": 26.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 Hospitality Wing & Dining",
+  "height": 18.5,
+  "archType": "hotel_complex",
+  "palette": "creamGold",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "SRM Hotel inside western SRM Nagar frontage near GST Road"
+}

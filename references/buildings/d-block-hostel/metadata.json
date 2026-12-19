@@ -1,0 +1,23 @@
+{
+  "id": "d-block-hostel",
+  "name": "D-Block Residential Hostel",
+  "shortName": "D Block Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820386,
+  "lon": 80.045789,
+  "x": 132.0,
+  "z": 256.0,
+  "width": 26.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 7,
+  "floorLabel": "G + 6 Residential Block",
+  "height": 24.0,
+  "archType": "hostel_midrise",
+  "palette": "sandBlue",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

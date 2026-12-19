@@ -1,0 +1,23 @@
+{
+  "id": "cv-raman-block",
+  "name": "C.V. Raman Science Block",
+  "shortName": "C.V. Raman Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822847,
+  "lon": 80.043025,
+  "x": -84.0,
+  "z": 60.0,
+  "width": 24.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 Science Labs",
+  "height": 18.4,
+  "archType": "stepped_fins",
+  "palette": "creamGold",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

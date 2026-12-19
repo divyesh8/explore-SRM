@@ -1,0 +1,23 @@
+{
+  "id": "clock-tower",
+  "name": "SRM Clock Tower & Roundabout",
+  "shortName": "Clock Tower",
+  "zone": "Annexure II",
+  "category": "Landmarks",
+  "lat": 12.821893,
+  "lon": 80.040453,
+  "x": -285.0,
+  "z": 136.0,
+  "width": 15.0,
+  "depth": 15.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "18m Four-Face Spire",
+  "height": 18.2,
+  "archType": "clock_tower",
+  "palette": "clockCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Central circular roadway roundabout monument"
+}

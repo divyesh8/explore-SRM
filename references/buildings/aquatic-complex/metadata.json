@@ -1,0 +1,23 @@
+{
+  "id": "aquatic-complex",
+  "name": "SRM Aquatic Complex (Olympic Pool)",
+  "shortName": "Aquatic Complex",
+  "zone": "Main Campus",
+  "category": "Sports",
+  "lat": 12.826061,
+  "lon": 80.046096,
+  "x": 156.0,
+  "z": -196.0,
+  "width": 36.0,
+  "depth": 24.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "8-Lane Swimming Pool & Deck Canopy",
+  "height": 7.2,
+  "archType": "aquatic_pool",
+  "palette": "cyanWhite",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

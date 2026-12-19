@@ -1,0 +1,23 @@
+{
+  "id": "director-sports",
+  "name": "Directorate of Sports Building",
+  "shortName": "Director Sports",
+  "zone": "Main Campus",
+  "category": "Sports",
+  "lat": 12.824152,
+  "lon": 80.046787,
+  "x": 210.0,
+  "z": -44.0,
+  "width": 20.0,
+  "depth": 14.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 Sports Administration",
+  "height": 8.4,
+  "archType": "glass_office",
+  "palette": "creamBlue",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

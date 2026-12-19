@@ -1,0 +1,23 @@
+{
+  "id": "sports-ground",
+  "name": "SRM Main Sports Ground & Stadium Bleachers",
+  "shortName": "Sports Ground",
+  "zone": "Main Campus",
+  "category": "Sports",
+  "lat": 12.82365,
+  "lon": 80.045968,
+  "x": 146.0,
+  "z": -4.0,
+  "width": 62.0,
+  "depth": 46.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Football/Athletics Turf & Covered Stand",
+  "height": 18.5,
+  "archType": "sports_arena",
+  "palette": "park",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

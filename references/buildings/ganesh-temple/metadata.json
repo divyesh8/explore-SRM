@@ -1,0 +1,23 @@
+{
+  "id": "ganesh-temple",
+  "name": "SRM Sri Vinayagar (Ganesh) Temple",
+  "shortName": "Ganesh Temple",
+  "zone": "Transit & Frontage",
+  "category": "Facilities",
+  "lat": 12.821541,
+  "lon": 80.038572,
+  "x": -432.0,
+  "z": 164.0,
+  "width": 14.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Dravidian Gopuram Shrine",
+  "height": 10.2,
+  "archType": "temple_gopuram",
+  "palette": "temple",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Traditional South Indian pillared mandapam & stepped gopuram near entrance"
+}

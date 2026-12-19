@@ -1,0 +1,23 @@
+{
+  "id": "university-building",
+  "name": "University Administrative Building (UB Block)",
+  "shortName": "University Building (G+15)",
+  "zone": "Annexure II",
+  "category": "Landmarks",
+  "lat": 12.822696,
+  "lon": 80.041643,
+  "x": -192.0,
+  "z": 72.0,
+  "width": 72.0,
+  "depth": 40.0,
+  "rotY": 0.0,
+  "floors": 16,
+  "floorLabel": "G + 15 (466,418 sq. ft.)",
+  "height": 58.5,
+  "archType": "university_building",
+  "palette": "ubFacade",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": 466419,
+  "notes": "Distinctive stepped Y/H multi-wing G+15 monument; Ground Canteen + 5F & 8F food outlets"
+}

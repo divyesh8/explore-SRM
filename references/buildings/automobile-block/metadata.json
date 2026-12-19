@@ -1,0 +1,23 @@
+{
+  "id": "automobile-block",
+  "name": "Automobile Engineering Block",
+  "shortName": "Automobile Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822922,
+  "lon": 80.046096,
+  "x": 156.0,
+  "z": 54.0,
+  "width": 32.0,
+  "depth": 20.0,
+  "rotY": 0.0,
+  "floors": 3,
+  "floorLabel": "G + 2 (33,963 sq. ft.)",
+  "height": 12.0,
+  "archType": "industrial_academic",
+  "palette": "ochre",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 33963,
+  "notes": ""
+}

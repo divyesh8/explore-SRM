@@ -1,0 +1,23 @@
+{
+  "id": "kalpana-chawla-hostel",
+  "name": "Kalpana Chawla AC Women's Hostel",
+  "shortName": "Kalpana Chawla Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820386,
+  "lon": 80.044817,
+  "x": 56.0,
+  "z": 256.0,
+  "width": 28.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 6,
+  "floorLabel": "G + 5 AC Women's Hostel",
+  "height": 21.0,
+  "archType": "hostel_midrise",
+  "palette": "blueCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

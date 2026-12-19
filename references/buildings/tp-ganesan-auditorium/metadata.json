@@ -1,0 +1,23 @@
+{
+  "id": "tp-ganesan-auditorium",
+  "name": "Dr. T. P. Ganesan Auditorium",
+  "shortName": "T. P. Ganesan Auditorium",
+  "zone": "Main Campus",
+  "category": "Landmarks",
+  "lat": 12.823826,
+  "lon": 80.043307,
+  "x": -62.0,
+  "z": -18.0,
+  "width": 56.0,
+  "depth": 48.0,
+  "rotY": 0.0,
+  "floors": 3,
+  "floorLabel": "G + 2 (3,000+ Seats & Mini Halls)",
+  "height": 20.5,
+  "archType": "auditorium",
+  "palette": "audiCream",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Grand colonnade, enterable foyer & twin front ramps with Mini Halls I & II beneath"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nri-premium-hostel",
+  "name": "NRI Premium International Hostel",
+  "shortName": "NRI Premium Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820788,
+  "lon": 80.047657,
+  "x": 278.0,
+  "z": 224.0,
+  "width": 34.0,
+  "depth": 20.0,
+  "rotY": 0.0,
+  "floors": 9,
+  "floorLabel": "G + 8 International Residence",
+  "height": 31.0,
+  "archType": "hostel_tower",
+  "palette": "cyanWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

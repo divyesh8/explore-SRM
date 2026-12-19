@@ -1,0 +1,23 @@
+{
+  "id": "durga-sami-market",
+  "name": "Durga Sami Student Market Arcade",
+  "shortName": "Durga Sami Market",
+  "zone": "Transit & Frontage",
+  "category": "Facilities",
+  "lat": 12.82365,
+  "lon": 80.038534,
+  "x": -435.0,
+  "z": -4.0,
+  "width": 32.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 Retail & Stationery Shops",
+  "height": 7.8,
+  "archType": "market_arcade",
+  "palette": "ochre",
+  "enterable": false,
+  "verificationStatus": "Approximate",
+  "officialSqFt": null,
+  "notes": "Potheri / SRM Nagar student daily needs & stationery arcade"
+}

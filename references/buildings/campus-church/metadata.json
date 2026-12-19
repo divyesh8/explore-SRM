@@ -1,0 +1,23 @@
+{
+  "id": "campus-church",
+  "name": "Campus Chapel / Church",
+  "shortName": "Church",
+  "zone": "Medical & Facilities",
+  "category": "Facilities",
+  "lat": 12.82237,
+  "lon": 80.046813,
+  "x": 212.0,
+  "z": 98.0,
+  "width": 16.0,
+  "depth": 20.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Gabled Chapel & Steeple Cross",
+  "height": 13.0,
+  "archType": "church_steeple",
+  "palette": "creamGold",
+  "enterable": false,
+  "verificationStatus": "Approximate",
+  "officialSqFt": null,
+  "notes": ""
+}

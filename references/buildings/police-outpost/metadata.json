@@ -1,0 +1,23 @@
+{
+  "id": "police-outpost",
+  "name": "Campus Security & Police Outpost",
+  "shortName": "Police Outpost",
+  "zone": "Main Campus",
+  "category": "Facilities",
+  "lat": 12.821616,
+  "lon": 80.038316,
+  "x": -452.0,
+  "z": 158.0,
+  "width": 10.0,
+  "depth": 9.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Ground (880 sq. ft.)",
+  "height": 4.2,
+  "archType": " pavilion_small",
+  "palette": "creamBlue",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 880,
+  "notes": ""
+}

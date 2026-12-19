@@ -1,0 +1,23 @@
+{
+  "id": "main-bus-stand",
+  "name": "SRM Main Campus Bus Stand & Terminus",
+  "shortName": "Main Bus Stand",
+  "zone": "Transit & Frontage",
+  "category": "Transport",
+  "lat": 12.822294,
+  "lon": 80.0387,
+  "x": -422.0,
+  "z": 104.0,
+  "width": 34.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Covered Transit Bays",
+  "height": 5.8,
+  "archType": "bus_terminus",
+  "palette": "transit",
+  "enterable": true,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": "Covered bus bays along entrance avenue inside Arch Gate"
+}

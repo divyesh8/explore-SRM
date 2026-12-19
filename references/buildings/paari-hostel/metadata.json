@@ -1,0 +1,23 @@
+{
+  "id": "paari-hostel",
+  "name": "Paari Men's Hostel",
+  "shortName": "Paari Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820562,
+  "lon": 80.038777,
+  "x": -416.0,
+  "z": 242.0,
+  "width": 32.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 10,
+  "floorLabel": "G + 9 Men's Hostel",
+  "height": 34.0,
+  "archType": "hostel_tower",
+  "palette": "ochre",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

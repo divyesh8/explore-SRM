@@ -1,0 +1,23 @@
+{
+  "id": "meenakshi-hostel",
+  "name": "Meenakshi Women's Hostel",
+  "shortName": "Meenakshi Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820788,
+  "lon": 80.044817,
+  "x": 56.0,
+  "z": 224.0,
+  "width": 28.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 Women's Hostel",
+  "height": 17.8,
+  "archType": "hostel_midrise",
+  "palette": "pinkWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

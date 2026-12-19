@@ -1,0 +1,23 @@
+{
+  "id": "main-arch-gate",
+  "name": "SRM Main Arch Gate (Pink & White Entrance)",
+  "shortName": "SRM Main Arch Gate",
+  "zone": "Transit & Frontage",
+  "category": "Landmarks",
+  "lat": 12.821893,
+  "lon": 80.038086,
+  "x": -470.0,
+  "z": 136.0,
+  "width": 10.0,
+  "depth": 28.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Monumental Pink & White Gateway",
+  "height": 11.5,
+  "archType": "pink_arch_gate",
+  "palette": "pinkWhite",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Iconic pink-and-white twin-carriageway SRM entrance arch off GST Road; primary spawn"
+}

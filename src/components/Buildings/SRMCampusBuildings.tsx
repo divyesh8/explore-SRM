@@ -60,6 +60,38 @@ function SignBanner({
   );
 }
 
+function autoBannerPlacement(b: CampusBuildingPlacement): { pos: [number, number, number]; rotY: number; w: number } {
+  const hw = (b.x2 - b.x1) * 0.5;
+  const hd = (b.z2 - b.z1) * 0.5;
+  const [nx, nz] = b.navPoint;
+  const dx = nx - b.position[0];
+  const dz = nz - b.position[2];
+  const w = Math.min(11.0, Math.max(4.8, Math.min(hw, hd) * 0.72));
+  const y = Math.min(b.height - 0.6, b.enterable ? 4.8 : 4.2);
+
+  if (Math.abs(dz) >= Math.abs(dx)) {
+    return dz >= 0
+      ? { pos: [0, y, hd + 0.35], rotY: 0, w }
+      : { pos: [0, y, -hd - 0.35], rotY: Math.PI, w };
+  }
+  return dx >= 0
+    ? { pos: [hw + 0.35, y, 0], rotY: Math.PI / 2, w }
+    : { pos: [-hw - 0.35, y, 0], rotY: -Math.PI / 2, w };
+}
+
+const CUSTOM_BANNER_IDS = new Set([
+  'main-arch-gate',
+  'clock-tower',
+  'university-building',
+  'central-library',
+  'tech-park',
+  'tech-park-2',
+  'tp-ganesan-auditorium',
+  'java-food-court',
+  'vendhar-square',
+  'campus-park',
+]);
+
 function CampusBuildingInstance({
   b,
   includePhysics,
@@ -71,40 +103,58 @@ function CampusBuildingInstance({
   shadowsOn: boolean;
   cullDistance: number;
 }) {
-  const [visible, setVisible] = useState(true);
-  const timer = useRef(0);
+  const isHero = b.floors >= 8 || b.category === 'Landmarks' || b.id === 'potheri-station';
+  const [meshVis, setMeshVis] = useState(!includePhysics || isHero || b.position[0] < -140);
+  const [physVis, setPhysVis] = useState(includePhysics && b.position[0] < -160);
+  const [signVis, setSignVis] = useState(b.position[0] < -200);
+  const timer = useRef(Math.random() * 0.35);
 
   useFrame((_, dt) => {
-    if (!includePhysics) return;
     timer.current += dt;
-    if (timer.current < 0.4) return;
+    if (timer.current < 0.38) return;
     timer.current = 0;
     const d = Math.hypot(playerState.position.x - b.position[0], playerState.position.z - b.position[2]);
-    // Tall G+15 skyline towers remain visible from afar; smaller distant blocks stream by distance
-    const limit = b.floors >= 10 ? cullDistance * 1.65 : cullDistance;
-    const shouldShow = d <= limit;
-    if (shouldShow !== visible) setVisible(shouldShow);
+    const maxMesh = isHero ? 780 : cullDistance;
+    const wantMesh = !includePhysics || d <= maxMesh;
+    const wantPhys = includePhysics && d <= 165;
+    const wantSign = d <= 125;
+    if (wantMesh !== meshVis) setMeshVis(wantMesh);
+    if (wantPhys !== physVis) setPhysVis(wantPhys);
+    if (wantSign !== signVis) setSignVis(wantSign);
   });
 
   const colliders = BUILDING_COLLIDERS[b.id] ?? [];
+  const banner = useMemo(() => autoBannerPlacement(b), [b]);
+  const signBg =
+    b.category === 'Hostels'
+      ? '#5e361c'
+      : b.category === 'Food & Cafeterias'
+        ? '#184e31'
+        : b.category === 'Facilities'
+          ? '#1e3f6e'
+          : '#0f2a5c';
 
   return (
-    <group position={b.position} rotation={[0, b.rotY ?? 0, 0]}>
-      {visible && (
+    <group position={b.position} rotation={[0, b.rotY, 0]}>
+      {meshVis && (
         <Suspense fallback={null}>
           <GLBMesh url={b.glb} shadowsOn={shadowsOn} />
         </Suspense>
       )}
-      {includePhysics && colliders.length > 0 && (
+      {signVis && !CUSTOM_BANNER_IDS.has(b.id) && (
+        <SignBanner
+          position={banner.pos}
+          rotationY={banner.rotY}
+          width={banner.w}
+          height={0.78}
+          bg={signBg}
+          lines={[b.shortName.toUpperCase(), `${b.zone.toUpperCase()}  •  ${b.floorLabel}`]}
+        />
+      )}
+      {includePhysics && physVis && colliders.length > 0 && (
         <RigidBody type="fixed" colliders={false}>
           {colliders.map((c, idx) => (
-            <CuboidCollider
-              key={idx}
-              args={c.h}
-              position={c.p}
-              rotation={c.r}
-              collisionGroups={WORLD_COLLISION}
-            />
+            <CuboidCollider key={idx} args={c.h} position={c.p} rotation={c.r} collisionGroups={WORLD_COLLISION} />
           ))}
         </RigidBody>
       )}
@@ -114,18 +164,18 @@ function CampusBuildingInstance({
 
 export function SRMCampusBuildings({
   includePhysics = true,
-  sectorFilter,
+  zoneFilter,
 }: {
   includePhysics?: boolean;
-  sectorFilter?: CampusBuildingPlacement['sector'][];
+  zoneFilter?: CampusBuildingPlacement['zone'][];
 }) {
   const graphics = useGameStore((s) => s.settings.graphics);
   const shadowsOn = graphics !== 'low';
-  const cullDistance = graphics === 'low' ? 210 : graphics === 'medium' ? 290 : 420;
+  const cullDistance = graphics === 'low' ? 255 : graphics === 'medium' ? 375 : 540;
 
   const list = useMemo(
-    () => (sectorFilter ? BUILDINGS.filter((b) => sectorFilter.includes(b.sector)) : BUILDINGS),
-    [sectorFilter],
+    () => (zoneFilter ? BUILDINGS.filter((b) => zoneFilter.includes(b.zone)) : BUILDINGS),
+    [zoneFilter],
   );
 
   return (
@@ -140,147 +190,107 @@ export function SRMCampusBuildings({
         />
       ))}
 
-      {/* Crisp Architectural Fascia Signage on Major Landmarks */}
-      {/* 1. SRM Main Arch Gate (West & East faces at x = -185, z = 18) */}
+      {/* Custom Monumental Signage on Hero Landmarks */}
+      {/* 1. Pink-and-White SRM Main Arch Gate (x = -470, z = 136) */}
       <SignBanner
-        position={[-186.28, 8.45, 18]}
+        position={[-471.35, 8.9, 136]}
         rotationY={-Math.PI / 2}
-        width={17.2}
+        width={18.8}
         height={1.45}
-        lines={['SRM INSTITUTE OF SCIENCE AND TECHNOLOGY', 'KATTANKULATHUR CAMPUS  •  TAMIL NADU']}
-        bg="#0f295c"
+        bg="#a33355"
+        lines={['SRM INSTITUTE OF SCIENCE AND TECHNOLOGY', 'KATTANKULATHUR CAMPUS  •  LEARN • LEAP • LEAD']}
       />
       <SignBanner
-        position={[-183.72, 8.45, 18]}
+        position={[-468.65, 8.9, 136]}
         rotationY={Math.PI / 2}
-        width={17.2}
+        width={18.8}
         height={1.45}
-        lines={['THANK YOU FOR VISITING SRMIST', 'LEARN  •  LEAP  •  LEAD']}
-        bg="#0f295c"
+        bg="#a33355"
+        lines={['SRMIST KATTANKULATHUR', 'THANK YOU FOR VISITING']}
       />
 
-      {/* 2. University Building (UB) & Central Library Signage */}
+      {/* 2. Vendhar Square & Java Food Court */}
       <SignBanner
-        position={[-48, 8.95, 1.62]}
+        position={[-356, 4.45, 117.2]}
+        rotationY={0}
+        width={13.5}
+        height={0.92}
+        bg="#8a2c46"
+        lines={['VENDHAR SQUARE', 'STUDENT HANGOUT  •  CAFE & BAKERY PLAZA']}
+      />
+      <SignBanner
+        position={[-254, 4.5, 120.2]}
+        rotationY={0}
+        width={14.5}
+        height={0.95}
+        bg="#164d2f"
+        lines={['JAVA GREEN FOOD COURT', '20+ MULTI-CUISINE STALLS  •  OPEN-AIR DINING']}
+      />
+
+      {/* 3. University Building (G+15) & Standalone Central Library */}
+      <SignBanner
+        position={[-192, 8.9, 95.65]}
         rotationY={0}
         width={16.5}
         height={1.05}
-        lines={['UNIVERSITY ADMINISTRATIVE BUILDING', 'CENTRAL LIBRARY & ADMINISTRATION (G+15)']}
+        lines={['UNIVERSITY ADMINISTRATIVE BUILDING', 'ANNEXURE II  •  G+15  •  ATRIUM & UB CANTEENS']}
       />
       <SignBanner
-        position={[-37.16, 4.65, -22]}
-        rotationY={-Math.PI / 2}
-        width={5.8}
-        height={0.78}
-        lines={['SRM CENTRAL LIBRARY', 'RFID AUTOMATED  •  READING HALLS']}
-        bg="#163b5c"
-      />
-
-      {/* 3. Java Green Food Court */}
-      <SignBanner
-        position={[22, 4.55, -0.8]}
+        position={[-134, 4.65, 98.65]}
         rotationY={0}
-        width={11.5}
-        height={0.95}
-        lines={['JAVA GREEN FOOD COURT', 'SOUTH INDIAN  •  JUICES  •  FILTER COFFEE']}
-        bg="#194d30"
+        width={11.8}
+        height={0.88}
+        bg="#143c63"
+        lines={['SRM CENTRAL LIBRARY', 'RFID AUTOMATED  •  READING & STACK HALLS']}
       />
 
       {/* 4. Dr. T. P. Ganesan Auditorium */}
       <SignBanner
-        position={[88.45, 14.35, 18]}
+        position={[-85.3, 13.5, -18]}
         rotationY={-Math.PI / 2}
-        width={18.5}
+        width={19.5}
         height={1.15}
-        lines={['DR. T. P. GANESAN AUDITORIUM', 'MAIN CONVOCATION HALL  •  MINI HALLS I & II']}
-        bg="#5a211c"
+        bg="#5c1f1b"
+        lines={['DR. T. P. GANESAN AUDITORIUM', '3,000+ MAIN HALL  •  MINI HALLS I & II UNDER RAMPS']}
       />
 
-      {/* 5. SRM Tech Park & Tech Park 2 */}
+      {/* 5. SRM Tech Park (Yellow/Blue/Pink G+15) & Separate Orange Tech Park 2 */}
       <SignBanner
-        position={[128, 10.42, -118.75]}
+        position={[38, 8.95, -97.15]}
         rotationY={0}
-        width={16.0}
-        height={0.95}
-        lines={['SRM TECH PARK', 'SCHOOL OF COMPUTING  •  CENTRAL ATRIUM (G+15)']}
-        bg="#133361"
+        width={16.5}
+        height={1.0}
+        bg="#a33355"
+        lines={['SRM TECH PARK', 'ANNEXURE I  •  G+15 SKYLIT ATRIUM & COMPUTING']}
       />
       <SignBanner
-        position={[214, 5.45, -122.15]}
+        position={[122, 5.25, -98.75]}
         rotationY={0}
-        width={13.5}
-        height={0.85}
-        lines={['SRM TECH PARK 2', 'TECH TOWER 02  •  ACADEMIC HIGH-RISE']}
-        bg="#143c69"
+        width={14.5}
+        height={0.9}
+        bg="#9c3c11"
+        lines={['SRM TECH PARK 2', 'TECH TOWER 02  •  G+15 ACADEMIC HIGH-RISE']}
       />
 
-      {/* 6. Bioengineering, Architecture (SAID), CRC, FET, Dental, Hostels */}
-      <SignBanner
-        position={[189.35, 4.42, -68]}
-        rotationY={-Math.PI / 2}
-        width={8.2}
-        height={0.75}
-        lines={['SCHOOL OF BIOENGINEERING', 'BIOTECHNOLOGY & RESEARCH (G+6)']}
-        bg="#194e48"
-      />
-      <SignBanner
-        position={[34, 8.55, -76.6]}
-        rotationY={0}
-        width={12.0}
-        height={0.82}
-        lines={['SCHOOL OF ARCHITECTURE (SAID)', 'DESIGN STUDIOS & EXHIBITION COURT']}
-        bg="#6e2e20"
-      />
-      <SignBanner
-        position={[-18, 4.75, 57.65]}
-        rotationY={Math.PI}
-        width={9.6}
-        height={0.78}
-        lines={['CRC ACADEMIC BLOCK', 'SMART LECTURE HALLS (G+8)']}
-      />
-      <SignBanner
-        position={[47, 4.22, 58.75]}
-        rotationY={Math.PI}
-        width={8.6}
-        height={0.72}
-        lines={['FACULTY OF ENGINEERING & TECH', 'HI-TECH (G+6) & ESB LABS']}
-      />
-      <SignBanner
-        position={[-126, 4.6, -86.75]}
-        rotationY={0}
-        width={12.0}
-        height={0.85}
-        lines={['SRM DENTAL COLLEGE & HOSPITAL', 'KATTANKULATHUR HEALTH SCIENCES']}
-        bg="#173f73"
-      />
-      <SignBanner
-        position={[204, 4.75, 97.55]}
-        rotationY={Math.PI}
-        width={11.5}
-        height={0.82}
-        lines={['STUDENT HOSTEL COMPLEX', 'PAARI  •  KAARI  •  NELSON MANDELA (G+9)']}
-        bg="#5e3a1e"
-      />
-
-      {/* Interactive Doors, Interior Terminals, Menu Boards & Seating */}
+      {/* Interactive Doors, Food Counters, Library Kiosks & Campus Benches */}
       {includePhysics && (
         <>
-          {/* CRC Lecture Hall CRC-101 Hinged Classroom Door */}
+          {/* CRC Lecture Hall CRC-101 Hinged Door (CRC is at x=18, z=112) */}
           <InteractiveDoor
             id="door-crc-101"
-            hingePosition={[-23.0, 0.45, 69.45]}
+            hingePosition={[13.0, 0.45, 103.45]}
             closedYaw={-Math.PI / 2}
             openAngle={1.52}
             width={1.25}
             height={2.22}
-            label="Lecture Hall CRC-101 Door"
+            label="CRC-101 Lecture Hall Door"
             initialOpen={false}
           />
 
-          {/* SRM Tech Park CSE/AI Computing Lab Glass-Panelled Door */}
+          {/* Tech Park East CSE/AI Lab Glass Door (Tech Park is at x=38, z=-122) */}
           <InteractiveDoor
             id="door-tp-cselab"
-            hingePosition={[139.0, 0.48, -146.5]}
+            hingePosition={[48.5, 0.48, -120.5]}
             closedYaw={-Math.PI / 2}
             openAngle={1.52}
             width={1.35}
@@ -289,107 +299,137 @@ export function SRMCampusBuildings({
             initialOpen={true}
           />
 
-          {/* University Building Atrium Directory & Elevator Kiosk */}
+          {/* Potheri Suburban Railway Station EMU Timetable Board */}
           <InteractiveSign
-            id="sign-ub-directory"
-            position={[-49.5, 0.5, -20.2]}
-            rotationY={0}
+            id="sign-potheri-trains"
+            position={[-520.2, 0.95, 132]}
+            rotationY={Math.PI / 2}
             width={1.9}
             height={0.95}
-            boardLines={['UNIVERSITY BUILDING (G+15)', 'Ground: Atrium & Library • 15F: Assembly Halls']}
-            title="University Building (UB) Directory"
+            boardLines={['POTHERI RAILWAY STATION (SR)', 'Chennai Beach ↔ Tambaram ↔ Chengalpattu EMUs']}
+            title="Potheri Railway Station — Suburban EMU Board"
             body={
-              'UNIVERSITY ADMINISTRATIVE BUILDING — G+15\n\n' +
-              '• Ground – 3rd Floor (East Wing): SRM Central Library (~1.50 lakh sq. ft., RFID automated)\n' +
-              '• Ground Floor (Central): Sweeping Skylit Atrium, Student Helpdesk & Elevator Concourse\n' +
-              '• Floors 4 – 14: Administrative Directorates, COE, Academic Sections & Faculty Cabins\n' +
+              'POTHERI SUBURBAN RAILWAY STATION (SOUTHERN RAILWAY)\n\n' +
+              '• Coordinates: 12.82167° N, 80.03722° E (directly across GST Road from SRM Main Arch Gate)\n' +
+              '• Platform 1: Northbound EMUs to Guduvancheri, Tambaram, Guindy & Chennai Beach\n' +
+              '• Platform 2: Southbound EMUs to Maraimalai Nagar, Singaperumal Koil & Chengalpattu'
+            }
+          />
+
+          {/* Vendhar Square Food Kiosk Counter */}
+          <InteractiveSign
+            id="sign-vendhar-food"
+            position={[-356, 0.25, 97.5]}
+            rotationY={0}
+            width={1.9}
+            height={0.92}
+            bg="#8a2c46"
+            boardLines={['VENDHAR SQUARE CAFE & GRILL', 'Bakery • Shawarma • Cold Coffee • Ice Cream']}
+            title="Vendhar Square Food Plaza"
+            body={
+              'VENDHAR SQUARE — STUDENT HANGOUT & DINING PLAZA\n\n' +
+              '• Fresh Bakehouse: Veg/Paneer Puffs, Croissants & Brownies\n' +
+              '• Grill & Wraps Kiosk: Kathi Rolls, Grilled Sandwiches & Fries\n' +
+              '• Chill Corner: Cold Brew Coffee, Ice Cream Sundaes & Fresh Fruit Sodas'
+            }
+          />
+
+          {/* Java Green Food Court Multi-Stall Counter */}
+          <InteractiveSign
+            id="sign-java-stalls"
+            position={[-254, 0.28, 100.2]}
+            rotationY={0}
+            width={2.1}
+            height={0.95}
+            bg="#164d2f"
+            boardLines={['JAVA GREEN FOOD COURT', '20+ Stalls • Tiffin • Juices • Rolls • Filter Coffee']}
+            title="Java Green Food Court — Stall Directory"
+            body={
+              'JAVA GREEN FOOD COURT (NEAR CLOCK TOWER)\n\n' +
+              '• Madras Tiffin Stall: Ghee Podi Dosa (₹55), Sambar Idli, Medu Vada & Pongal\n' +
+              '• Fresh Juice & Shakes: Mango Lassi, Oreo Shake, Watermelon & Mint Lime\n' +
+              '• Sub & Roll Counter: Paneer Tikka Sub, Veg Frankie & Momos\n' +
+              '• North & Chinese Wok: Fried Rice, Noodles & Chole Bhature\n' +
+              '• Degree Coffee Kiosk: Kumbakonam Filter Coffee (₹15) & Ginger Chai (₹12)'
+            }
+          />
+
+          {/* University Building Ground Floor Canteen + 5th & 8th Floor Food Outlets Directory! */}
+          <InteractiveSign
+            id="sign-ub-canteen"
+            position={[-219.5, 0.5, 72.0]}
+            rotationY={Math.PI / 2}
+            width={1.9}
+            height={0.95}
+            bg="#7a2c24"
+            boardLines={['UB GROUND FLOOR CANTEEN', 'Breakfast • Variety Rice • Meals • Biryani']}
+            title="University Building — Ground Floor Canteen"
+            body={
+              'UNIVERSITY BUILDING GROUND FLOOR CANTEEN\n\n' +
+              '• Morning Tiffin: Idli, Vadai, Ven Pongal, Poori Masala, Samosa & Veg Puffs\n' +
+              '• Lunch Counter: South Indian Meals, Variety Rice, Veg/Chicken Biryani, Chapati & Parotta\n' +
+              '• Refreshments: Cool Drinks, Chocolates & Ice Creams'
+            }
+          />
+          <InteractiveSign
+            id="sign-ub-upper-food"
+            position={[-192.0, 0.5, 65.5]}
+            rotationY={0}
+            width={2.0}
+            height={0.95}
+            boardLines={['UB ELEVATOR & FLOOR DIRECTORY', 'Ground Canteen • 5th & 8th Floor Food Outlets']}
+            title="University Building (G+15) — Floor & Dining Directory"
+            body={
+              'UNIVERSITY ADMINISTRATIVE BUILDING (4,66,418 SQ. FT. • G+15)\n\n' +
+              '• Ground Floor: Sweeping Central Atrium & UB Ground Floor Canteen (West Wing)\n' +
+              '• 5th Floor Food Outlets: Quick-break tea, filter coffee, sandwiches & snacks for mid-level lectures\n' +
+              '• 8th Floor Food Outlets: Upper-concourse faculty & student refreshment counter\n' +
               '• 15th Floor: Dr. Venkatraman Ramakrishnan Hall & Dr. S. Radhakrishnan Hall'
             }
           />
 
-          {/* Central Library Digital Catalog Kiosk */}
+          {/* Standalone SRM Central Library OPAC Catalog */}
           <InteractiveSign
-            id="sign-library-kiosk"
-            position={[-31.2, 1.65, -14.8]}
-            rotationY={Math.PI}
-            wallMounted
-            width={1.6}
-            height={0.9}
+            id="sign-library-opac"
+            position={[-134.0, 0.45, 90.0]}
+            rotationY={0}
+            width={1.85}
+            height={0.92}
             bg="#153c5e"
-            boardLines={['SRM CENTRAL LIBRARY OPAC', 'RFID Automated • 1,50,000+ Volumes']}
-            title="SRM Central Library Catalog (OPAC)"
+            boardLines={['SRM CENTRAL LIBRARY (G+3)', 'RFID Automated • Reading Halls • Book Stacks']}
+            title="SRM Central Library — Standalone Building"
             body={
-              'SRM CENTRAL LIBRARY — UNIVERSITY BUILDING PODIUM\n\n' +
-              '• Collection: Engineering, Architecture, Medical/Dental Sciences, Management & Humanities\n' +
-              '• Automation: Smart RFID entry turnstiles & self-checkout kiosks\n' +
-              '• Facilities: Air-conditioned reading halls, IEEE/Springer digital workstations & reference stacks'
+              'SRM CENTRAL LIBRARY\n\n' +
+              '• Positioned directly east of the University Building across the Library Courtyard\n' +
+              '• Features automated RFID entry turnstiles, multi-row engineering & science book stacks, and quiet study tables'
             }
           />
 
-          {/* SRM Tech Park Atrium Directory */}
+          {/* Aerospace & Mechanical Hangars Engineering Plaques */}
           <InteractiveSign
-            id="sign-techpark-atrium"
-            position={[128.0, 0.48, -141.5]}
-            rotationY={0}
-            width={1.95}
-            height={0.95}
-            boardLines={['SRM TECH PARK (G+15)', 'Skylit Atrium • Computing Labs • Seminar Halls']}
-            title="SRM Tech Park — Building Directory"
+            id="sign-aero-hangar"
+            position={[146.0, 0.3, 152.0]}
+            rotationY={Math.PI}
+            width={1.9}
+            height={0.9}
+            bg="#143a69"
+            boardLines={['AEROSPACE ENGINEERING HANGAR', '28,238 Sq. Ft. • Trainer Aircraft & Propulsion Bay']}
+            title="Aerospace Engineering Hangar (G+1)"
             body={
-              'SRM TECH PARK (G+15 STOREYS)\n\n' +
-              '• Ground Floor: Central Skylit Atrium & East Wing AI / Computing Workstation Lab\n' +
-              '• Multi-Level Sky Terraces: Open collaborative student & research breakout zones\n' +
-              '• Departments: Computer Science & Engineering (CSE), ECE, Software & AI Research\n' +
-              '• Seminar Venues: Ramanujan Hall, Turing Hall & Sir J. C. Bose Hall'
+              'AEROSPACE ENGINEERING HANGAR — MAIN CAMPUS\n\n' +
+              '• Official Area: 28,238 sq. ft. wide-span steel-truss aircraft hangar\n' +
+              '• Houses full-scale trainer aircraft airframes, subsonic wind-tunnel rigs & avionic test benches'
             }
           />
 
-          {/* Dr. T. P. Ganesan Auditorium Foyer Plaque */}
-          <InteractiveSign
-            id="sign-auditorium-foyer"
-            position={[98.8, 2.1, 18.0]}
-            rotationY={-Math.PI / 2}
-            wallMounted
-            width={2.0}
-            height={1.0}
-            bg="#5c1f1b"
-            boardLines={['DR. T. P. GANESAN AUDITORIUM', '3,000+ Main Hall • Mini Halls I & II Under Ramps']}
-            title="Dr. T. P. Ganesan Auditorium"
-            body={
-              'DR. T. P. GANESAN AUDITORIUM (G+2)\n\n' +
-              '• Main Auditorium Bowl: Column-free clear-span acoustic hall seating ~3,000 viewers + 100 on stage\n' +
-              '• Events: Annual Convocations, Aaruush Techno-Management Fest, Milan Cultural Fest & International Conferences\n' +
-              '• Architectural Highlight: Climb the sweeping exterior North & South ramps — Mini Auditorium I & II (250 seats each) are nested directly beneath the ramp structures!'
-            }
-          />
-
-          {/* Java Green Multi-Cuisine Menu Board */}
-          <InteractiveSign
-            id="sign-javagreen-menu"
-            position={[22.0, 1.85, -24.55]}
-            rotationY={0}
-            wallMounted
-            width={2.1}
-            height={1.0}
-            bg="#194d30"
-            boardLines={['JAVA GREEN FOOD COURT', 'Tiffin • Fresh Juices • Wraps • Filter Coffee']}
-            title="Java Green Food Court — Today's Stalls"
-            body={
-              'WELCOME TO JAVA GREEN (CENTRAL STUDENT HUB)\n\n' +
-              '• Stall 1 — Madras Tiffin: Ghee Podidosa (₹55), Sambar Idli (₹35), Medu Vada (₹25)\n' +
-              '• Stall 2 — Green Juice & Shakes: Cold Coffee (₹45), Mango Lassi (₹40), Fresh Lime Mint (₹25)\n' +
-              '• Stall 3 — Campus Wok & Rolls: Paneer Kathi Roll (₹65), Veg Schezwan Noodles (₹70)\n' +
-              '• Stall 4 — Kumbakonam Degree Coffee & Chai: Filter Coffee (₹15), Masala Chai (₹12)'
-            }
-          />
-
-          {/* Interior & Pavilion Interactive Seating */}
-          <InteractiveBench id="bench-ub-atrium" position={[-54.0, 0.52, -16.0]} rotationY={Math.PI / 2} variant="granite" />
-          <InteractiveBench id="bench-library-read" position={[-25.0, 0.52, -13.2]} rotationY={0} variant="garden" />
-          <InteractiveBench id="bench-tp-atrium" position={[123.5, 0.50, -146.0]} rotationY={Math.PI / 2} variant="granite" />
-          <InteractiveBench id="bench-java-1" position={[18.6, 0.30, -3.8]} rotationY={0} variant="garden" />
-          <InteractiveBench id="bench-java-2" position={[25.4, 0.30, -3.8]} rotationY={0} variant="garden" />
-          <InteractiveBench id="bench-crc-balcony" position={[-10.0, 4.26, 62.5]} rotationY={Math.PI} variant="garden" />
+          {/* Interactive Seating across Cafeterias, Library, Atrium & Campus Park */}
+          <InteractiveBench id="bench-vendhar-1" position={[-356, 0.25, 111.5]} rotationY={Math.PI} variant="garden" />
+          <InteractiveBench id="bench-java-1" position={[-250.8, 0.28, 117.5]} rotationY={Math.PI} variant="garden" />
+          <InteractiveBench id="bench-java-2" position={[-257.2, 0.28, 117.5]} rotationY={Math.PI} variant="garden" />
+          <InteractiveBench id="bench-ub-canteen" position={[-212.0, 0.52, 72.0]} rotationY={-Math.PI / 2} variant="granite" />
+          <InteractiveBench id="bench-library-1" position={[-125.0, 0.48, 86.0]} rotationY={0} variant="garden" />
+          <InteractiveBench id="bench-campus-park" position={[-64.0, 0.12, -114.0]} rotationY={0} variant="garden" />
+          <InteractiveBench id="bench-tp-atrium" position={[33.0, 0.50, -120.0]} rotationY={Math.PI / 2} variant="granite" />
         </>
       )}
     </group>

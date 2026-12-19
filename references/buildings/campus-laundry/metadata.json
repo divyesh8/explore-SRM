@@ -1,0 +1,23 @@
+{
+  "id": "campus-laundry",
+  "name": "Central Student Laundry Facility",
+  "shortName": "Central Laundry",
+  "zone": "Hostels",
+  "category": "Facilities",
+  "lat": 12.821541,
+  "lon": 80.046813,
+  "x": 212.0,
+  "z": 164.0,
+  "width": 20.0,
+  "depth": 14.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 Automated Laundry",
+  "height": 7.8,
+  "archType": "modern_lab",
+  "palette": "sandBlue",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

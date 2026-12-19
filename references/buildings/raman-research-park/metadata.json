@@ -1,0 +1,23 @@
+{
+  "id": "raman-research-park",
+  "name": "Sir C.V. Raman Research Park",
+  "shortName": "Sir C.V. Raman Research Park",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.824152,
+  "lon": 80.04561,
+  "x": 118.0,
+  "z": -44.0,
+  "width": 42.0,
+  "depth": 26.0,
+  "rotY": 0.0,
+  "floors": 10,
+  "floorLabel": "G + 9 (81,727 sq. ft.)",
+  "height": 36.5,
+  "archType": "research_tower",
+  "palette": "blueSilver",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 81727,
+  "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+  "id": "old-library-civil",
+  "name": "Old Library / Civil Engineering Block",
+  "shortName": "Old Library / Civil Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822194,
+  "lon": 80.043486,
+  "x": -48.0,
+  "z": 112.0,
+  "width": 26.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 4,
+  "floorLabel": "G + 3 (17,736 sq. ft.)",
+  "height": 15.2,
+  "archType": "academic_verandah",
+  "palette": "ochre",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 17736,
+  "notes": ""
+}

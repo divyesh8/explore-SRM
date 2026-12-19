@@ -1,0 +1,23 @@
+{
+  "id": "main-block",
+  "name": "Main Academic Block (Main Campus)",
+  "shortName": "Main Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822847,
+  "lon": 80.04433,
+  "x": 18.0,
+  "z": 60.0,
+  "width": 38.0,
+  "depth": 22.0,
+  "rotY": 0.0,
+  "floors": 4,
+  "floorLabel": "G + 3 (41,127 sq. ft.)",
+  "height": 15.6,
+  "archType": "courtyard_academic",
+  "palette": "sandTerracotta",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 41127,
+  "notes": ""
+}

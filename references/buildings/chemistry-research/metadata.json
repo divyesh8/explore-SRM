@@ -1,0 +1,23 @@
+{
+  "id": "chemistry-research",
+  "name": "Chemistry Research Block",
+  "shortName": "Chemistry Research Block",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.826061,
+  "lon": 80.044868,
+  "x": 60.0,
+  "z": -196.0,
+  "width": 24.0,
+  "depth": 15.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Ground Floor (4,556 sq. ft.)",
+  "height": 5.4,
+  "archType": "modern_lab",
+  "palette": "creamBlue",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 4556,
+  "notes": ""
+}

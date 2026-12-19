@@ -1,0 +1,23 @@
+{
+  "id": "bioengineering-block",
+  "name": "School of Bioengineering (Bio-Tech Block)",
+  "shortName": "Bioengineering Block",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.824152,
+  "lon": 80.044535,
+  "x": 34.0,
+  "z": -44.0,
+  "width": 44.0,
+  "depth": 24.0,
+  "rotY": 0.0,
+  "floors": 7,
+  "floorLabel": "G + 6 (120,554 sq. ft.)",
+  "height": 26.2,
+  "archType": "stepped_fins",
+  "palette": "tealWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 120554,
+  "notes": ""
+}

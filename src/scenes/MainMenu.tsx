@@ -13,21 +13,23 @@ import { useGameStore } from '../store/gameStore';
 function AnimatedMenuCamera() {
   const camera = useThree((s) => s.camera);
   useFrame(({ clock }) => {
-    const t = clock.getElapsedTime() * 0.11;
-    // Cinematic sweep overlooking SRM Main Arch Gate, Vendhar Square Clock Tower & G+15 University Building!
-    camera.position.set(-155 + Math.sin(t) * 24, 16 + Math.sin(t * 0.8) * 2.5, 42 + Math.cos(t) * 14);
-    camera.lookAt(-68, 12, -8);
+    const t = clock.getElapsedTime() * 0.1;
+    // Cinematic drone sweep overlooking the Pink-and-White SRM Main Arch Gate, Vendhar Square, Clock Tower & G+15 UB!
+    camera.position.set(-496 + Math.sin(t) * 18, 17 + Math.sin(t * 0.8) * 2.5, 158 + Math.cos(t) * 14);
+    camera.lookAt(-240, 14, 108);
   });
   return null;
 }
 
 const QUICK_SPAWNS: { id: string; name: string; sub: string; pos: [number, number, number]; yaw: number }[] = [
-  { id: 'gate', name: 'SRM Main Arch Gate', sub: 'GST Road & Potheri Approach', pos: [-206, 0.8, 18], yaw: -Math.PI / 2 },
-  { id: 'ub', name: 'University Building & Central Library', sub: 'G+15 Atrium & RFID Library', pos: [-48, 0.8, 8], yaw: 0 },
-  { id: 'techpark', name: 'SRM Tech Park 1 & 2', sub: 'G+15 Skylit Atrium & AI Lab', pos: [128, 0.8, -114], yaw: 0 },
-  { id: 'auditorium', name: 'Dr. T. P. Ganesan Auditorium', sub: 'Grand Colonnade & Exterior Ramps', pos: [76, 0.8, 18], yaw: -Math.PI / 2 },
-  { id: 'java', name: 'Java Green Food Court', sub: 'Central Open-Air Student Hub', pos: [22, 0.8, 7], yaw: 0 },
-  { id: 'hostels', name: 'Sports Ground & Hostel Towers', sub: 'Stadium & Paari/Kaari G+9 Blocks', pos: [176, 0.8, 76], yaw: -Math.PI / 2 },
+  { id: 'gate', name: 'Pink Main Arch Gate & Potheri Station', sub: 'Primary Campus Entrance off GST Road', pos: [-490, 0.8, 136], yaw: -Math.PI / 2 },
+  { id: 'ub', name: 'University Building (G+15) & Central Library', sub: 'Annexure II Atrium, UB Canteens & Standalone Library', pos: [-164, 0.8, 105], yaw: 0 },
+  { id: 'clock-java', name: 'Clock Tower, Java Food Court & Vendhar Square', sub: 'Central Roundabout & 20-Stall Food Street', pos: [-264, 0.8, 130], yaw: 0 },
+  { id: 'techpark', name: 'SRM Tech Park 1 & Orange Tech Park 2', sub: 'Yellow/Blue/Pink G+15 Atrium & Orange Tower (Annexure I)', pos: [66, 0.8, -90], yaw: 0 },
+  { id: 'auditorium', name: 'Dr. T. P. Ganesan Auditorium & Main Campus', sub: '3,000+ Hall, Ramps, CRC & 20 Engineering Blocks', pos: [-96, 0.8, -18], yaw: -Math.PI / 2 },
+  { id: 'hangars', name: 'Mechanical & Aerospace Engineering Hangars', sub: 'Barrel-Vault Workshop & Trainer Aircraft Bay', pos: [125, 0.8, 146], yaw: Math.PI },
+  { id: 'hostels', name: 'Hostel Enclaves (Paari, Sannasi & M-Block)', sub: 'All 22 Boys, Girls & International Hostels', pos: [-350, 0.8, 212], yaw: Math.PI },
+  { id: 'medical', name: 'Hospitals, Sports Ground & Aquatic Complex', sub: 'Medical/Global Hospitals, Dental & Olympic Pool', pos: [232, 0.8, 0], yaw: -Math.PI / 2 },
 ];
 
 export function MainMenu() {
@@ -47,7 +49,6 @@ export function MainMenu() {
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#0b1220] text-white select-none">
-      {/* Live 3D Reconstructed SRM KTR Campus Flyover */}
       <div className="absolute inset-0">
         <Canvas
           shadows={graphics === 'high'}
@@ -57,13 +58,13 @@ export function MainMenu() {
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.05,
           }}
-          camera={{ fov: 52, near: 0.2, far: 750, position: [-155, 16, 48] }}
+          camera={{ fov: 50, near: 0.2, far: 1200, position: [-496, 17, 158] }}
         >
           <Suspense fallback={null}>
             <SkyAndLighting followPlayer={false} />
             <GroundAndRoads includePhysics={false} />
             <MainGateAndWall includePhysics={false} />
-            <SRMCampusBuildings includePhysics={false} sectorFilter={['west', 'central']} />
+            <SRMCampusBuildings includePhysics={false} zoneFilter={['Transit & Frontage', 'Annexure II', 'Annexure I']} />
             <Vegetation includePhysics={false} />
             <AnimatedMenuCamera />
           </Suspense>
@@ -75,16 +76,15 @@ export function MainMenu() {
 
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-12">
         <div className="flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-slate-950/70 px-3.5 py-1 text-[11px] font-bold tracking-wider text-amber-300 uppercase backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            SRMIST Kattankulathur  •  3D Open-World Campus
+          <div className="inline-flex items-center gap-2 rounded-full border border-pink-400/40 bg-slate-950/75 px-3.5 py-1 text-[11px] font-bold tracking-wider text-pink-200 uppercase backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
+            SRMIST Kattankulathur  •  85 Reconstructed Campus Structures
           </div>
           <div className="hidden rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-[11px] text-slate-300 backdrop-blur sm:block">
-            15 Landmarks  •  Rigged Student Avatars  •  Rapier Physics
+            Main Campus  •  Annexure I  •  Annexure II  •  22 Hostels
           </div>
         </div>
 
-        {/* Main Title & 5 Required Menu Options */}
         <div className="my-auto max-w-md">
           <h1 className="text-5xl font-black tracking-tight text-white drop-shadow-lg sm:text-7xl">
             SRM <span className="text-amber-400">LIFE</span>
@@ -93,13 +93,13 @@ export function MainMenu() {
             Your Campus. Your World.
           </p>
           <p className="mt-2.5 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
-            Explore a detailed 3D recreation of SRM KTR — from the Main Arch Gate, Clock Tower, and G+15 University Building to Java Green, Tech Park, and Dr. T. P. Ganesan Auditorium.
+            Step off Potheri Station through the Pink-and-White Main Arch Gate into a geographically faithful 3D recreation of SRM KTR — 26 academic & hangar blocks, 22 hostels, 10 dining spots, and iconic G+15 towers.
           </p>
 
           <div className="mt-7 flex w-full max-w-xs flex-col gap-2.5">
             <button
               type="button"
-              onClick={() => launchAt([-206, 0.8, 18], -Math.PI / 2)}
+              onClick={() => launchAt([-490, 0.8, 136], -Math.PI / 2)}
               className="group flex items-center justify-between rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-black tracking-wider text-slate-950 shadow-xl shadow-amber-500/20 transition hover:translate-x-0.5 hover:bg-amber-300"
             >
               <span>PLAY</span>
@@ -141,19 +141,18 @@ export function MainMenu() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <div>WASD Move • Shift Sprint • Space Jump • E Interact • M Map • V Camera • H Wave</div>
-          <div>SRM LIFE 2.0  •  Browser 3D Engine</div>
+          <div>WASD Move • Shift Sprint • Space Jump • E Interact • M Map (7 Filters) • V Camera</div>
+          <div>Anchor: 12.8236°N, 80.0441°E</div>
         </div>
       </div>
 
-      {/* Explore Campus Direct Landmark Spawn Selector */}
       {exploreModal && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-slate-950/95 p-6 shadow-2xl">
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-slate-950/96 p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase">Direct Spawn</div>
-                <h2 className="text-xl font-extrabold text-white">Explore SRM KTR Landmarks</h2>
+                <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase">Campus Zones</div>
+                <h2 className="text-xl font-extrabold text-white">Jump to SRM KTR Zone</h2>
               </div>
               <button
                 type="button"
@@ -163,7 +162,7 @@ export function MainMenu() {
                 Close
               </button>
             </div>
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {QUICK_SPAWNS.map((q) => (
                 <button
                   key={q.id}
@@ -189,19 +188,16 @@ export function MainMenu() {
       {screen === 'about' && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-slate-950/95 p-6 text-slate-100 shadow-2xl">
-            <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase">About SRM LIFE 2.0</div>
+            <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase">Phase 2 Reconstruction</div>
             <h2 className="mt-1 text-2xl font-extrabold text-white">SRM LIFE</h2>
             <p className="text-xs font-medium text-amber-200/90">Your Campus. Your World.</p>
 
             <div className="mt-4 space-y-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
               <p>
-                <strong>SRM LIFE 2.0</strong> is an interactive 3D open-world recreation of the SRM Institute of Science and Technology, Kattankulathur (SRM KTR) campus in Tamil Nadu, India.
+                <strong>SRM LIFE</strong> reconstructs **85 real buildings and facilities** across the SRM Institute of Science and Technology, Kattankulathur campus anchored to `12.8236° N, 80.0441° E`.
               </p>
               <p>
-                <strong>Reconstructed Landmarks:</strong> SRM Main Arch Gate, Vendhar Square & Clock Tower, University Building (G+15) & RFID Central Library, Java Green Food Court, Dr. T. P. Ganesan Auditorium (with exterior ramps & Mini Halls), SRM Tech Park 1 & 2 (G+15), Bioengineering (G+6), School of Architecture (SAID), CRC (G+8) & FET Engineering Quadrangle, Dental College, Sports Ground, Hostel Towers (G+9), and Potheri Lake Vista.
-              </p>
-              <p className="text-slate-400">
-                Built with React, TypeScript, Three.js, React Three Fiber, Rapier Physics, rigged glTF 2.0 skeletal characters, and progressive asset streaming.
+                Includes **Main Campus** (20 engineering blocks, Mechanical & Aerospace Hangars, Dr. T. P. Ganesan Auditorium), **Annexure I** (Yellow/Blue/Pink G+15 Tech Park, Orange Tech Park 2, Bioengineering, Raman Research Park, MBA, BEL, Architecture), **Annexure II** (G+15 University Building with Ground/5F/8F food outlets, standalone Central Library, Clock Tower, Java Food Court, Vendhar Square), **22 Hostels**, **Hospitals**, **Aquatic Complex**, and **Potheri Railway Station**.
               </p>
             </div>
 

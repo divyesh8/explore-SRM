@@ -1,0 +1,23 @@
+{
+  "id": "west-hostel-mess",
+  "name": "Annapoorna / West Men's Hostel Mess",
+  "shortName": "West Hostel Mess",
+  "zone": "Hostels",
+  "category": "Food & Cafeterias",
+  "lat": 12.82129,
+  "lon": 80.039622,
+  "x": -350.0,
+  "z": 184.0,
+  "width": 34.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 Central Dining Hall",
+  "height": 8.5,
+  "archType": "mess_hall",
+  "palette": "terracottaCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

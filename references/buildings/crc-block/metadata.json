@@ -1,0 +1,23 @@
+{
+  "id": "crc-block",
+  "name": "CRC Block (Classroom Complex)",
+  "shortName": "CRC Block (G+8)",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822194,
+  "lon": 80.04433,
+  "x": 18.0,
+  "z": 112.0,
+  "width": 42.0,
+  "depth": 22.0,
+  "rotY": 0.0,
+  "floors": 9,
+  "floorLabel": "G + 8 (40,018 sq. ft.)",
+  "height": 33.8,
+  "archType": "crc_enterable",
+  "palette": "sandTerracotta",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": 40018,
+  "notes": "Enterable Ground Verandah, Lecture Hall CRC-101 & Climbable Staircase"
+}

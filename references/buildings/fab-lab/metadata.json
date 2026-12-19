@@ -1,0 +1,23 @@
+{
+  "id": "fab-lab",
+  "name": "SRM Fab Lab (DEI Rapid Prototyping Center)",
+  "shortName": "Fab Lab",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.822797,
+  "lon": 80.040875,
+  "x": -252.0,
+  "z": 64.0,
+  "width": 24.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 Maker & Prototyping Lab",
+  "height": 8.2,
+  "archType": "modern_lab",
+  "palette": "tealWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Located near Clock Tower under Directorate of Entrepreneurship & Innovation"
+}

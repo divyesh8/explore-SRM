@@ -1,0 +1,23 @@
+{
+  "id": "east-hostel-mess",
+  "name": "Meenakshi & Eastern Women's Hostel Mess",
+  "shortName": "Eastern Hostel Mess",
+  "zone": "Hostels",
+  "category": "Food & Cafeterias",
+  "lat": 12.820386,
+  "lon": 80.04671,
+  "x": 204.0,
+  "z": 256.0,
+  "width": 26.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "G + 1 Central Mess Hall",
+  "height": 8.4,
+  "archType": "mess_hall",
+  "palette": "terracottaCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

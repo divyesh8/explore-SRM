@@ -1,0 +1,23 @@
+{
+  "id": "main-canteen-block",
+  "name": "Main Campus Canteen Block",
+  "shortName": "Main Campus Canteen",
+  "zone": "Main Campus",
+  "category": "Food & Cafeterias",
+  "lat": 12.822194,
+  "lon": 80.043025,
+  "x": -84.0,
+  "z": 112.0,
+  "width": 20.0,
+  "depth": 15.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 (8,374 sq. ft.)",
+  "height": 18.0,
+  "archType": "canteen_tower",
+  "palette": "terracottaCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 8374,
+  "notes": ""
+}

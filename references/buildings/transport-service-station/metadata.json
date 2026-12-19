@@ -1,0 +1,23 @@
+{
+  "id": "transport-service-station",
+  "name": "SRM Transport Service Station & Bus Depot",
+  "shortName": "Transport Service Station",
+  "zone": "Medical & Facilities",
+  "category": "Transport",
+  "lat": 12.825458,
+  "lon": 80.047683,
+  "x": 280.0,
+  "z": -148.0,
+  "width": 36.0,
+  "depth": 22.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Fleet Maintenance Bay",
+  "height": 7.5,
+  "archType": "sawtooth_workshop",
+  "palette": "transit",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

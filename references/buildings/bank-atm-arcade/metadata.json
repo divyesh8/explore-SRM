@@ -1,0 +1,23 @@
+{
+  "id": "bank-atm-arcade",
+  "name": "Campus Bank Branches, Post Office & ATMs",
+  "shortName": "Banks, ATMs & Post Office",
+  "zone": "Annexure II",
+  "category": "Facilities",
+  "lat": 12.821616,
+  "lon": 80.041592,
+  "x": -196.0,
+  "z": 158.0,
+  "width": 30.0,
+  "depth": 14.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "City Union / SBI / Post Office / ATMs",
+  "height": 7.6,
+  "archType": "retail_strip",
+  "palette": "blueCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

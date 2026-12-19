@@ -1,0 +1,23 @@
+{
+  "id": "tech-park-2",
+  "name": "SRM Tech Park 2 (Tech Tower 02)",
+  "shortName": "Tech Park 2 (Orange Tower)",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.825132,
+  "lon": 80.045661,
+  "x": 122.0,
+  "z": -122.0,
+  "width": 52.0,
+  "depth": 38.0,
+  "rotY": 0.0,
+  "floors": 16,
+  "floorLabel": "G + 15 High-Rise",
+  "height": 58.5,
+  "archType": "tech_park_2",
+  "palette": "orangeTower",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Separate distinctive orange-and-white G+15 high-rise tower beside Tech Park 1"
+}

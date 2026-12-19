@@ -1,0 +1,23 @@
+{
+  "id": "medical-college-hospital",
+  "name": "SRM Medical College Hospital & Research Centre",
+  "shortName": "Medical College Hospital",
+  "zone": "Medical & Facilities",
+  "category": "Facilities",
+  "lat": 12.823198,
+  "lon": 80.047708,
+  "x": 282.0,
+  "z": 32.0,
+  "width": 62.0,
+  "depth": 36.0,
+  "rotY": 0.0,
+  "floors": 7,
+  "floorLabel": "G + 6 Teaching Hospital",
+  "height": 26.5,
+  "archType": "hospital_wing",
+  "palette": "hospitalWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Surveyed ~12.8239 N, 80.0469 E on eastern healthcare side"
+}

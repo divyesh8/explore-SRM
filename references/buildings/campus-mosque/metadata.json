@@ -1,0 +1,23 @@
+{
+  "id": "campus-mosque",
+  "name": "Campus Masjid / Prayer Mosque",
+  "shortName": "Mosque",
+  "zone": "Medical & Facilities",
+  "category": "Facilities",
+  "lat": 12.822797,
+  "lon": 80.046813,
+  "x": 212.0,
+  "z": 64.0,
+  "width": 16.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Domed Prayer Hall & Minaret",
+  "height": 12.5,
+  "archType": "mosque_dome",
+  "palette": "offwhiteGreen",
+  "enterable": false,
+  "verificationStatus": "Approximate",
+  "officialSqFt": null,
+  "notes": ""
+}

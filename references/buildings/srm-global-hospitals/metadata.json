@@ -1,0 +1,23 @@
+{
+  "id": "srm-global-hospitals",
+  "name": "SRM Global Hospitals (Super Specialty)",
+  "shortName": "SRM Global Hospitals",
+  "zone": "Medical & Facilities",
+  "category": "Facilities",
+  "lat": 12.824002,
+  "lon": 80.047708,
+  "x": 282.0,
+  "z": -32.0,
+  "width": 54.0,
+  "depth": 32.0,
+  "rotY": 0.0,
+  "floors": 8,
+  "floorLabel": "G + 7 Super-Specialty Wing",
+  "height": 30.0,
+  "archType": "hospital_wing",
+  "palette": "cyanWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

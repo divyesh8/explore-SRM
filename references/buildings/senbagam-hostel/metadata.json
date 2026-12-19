@@ -1,0 +1,23 @@
+{
+  "id": "senbagam-hostel",
+  "name": "Senbagam Women's Hostel",
+  "shortName": "Senbagam Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820386,
+  "lon": 80.04625,
+  "x": 168.0,
+  "z": 256.0,
+  "width": 26.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 6,
+  "floorLabel": "G + 5 Women's Hostel",
+  "height": 21.0,
+  "archType": "hostel_midrise",
+  "palette": "pinkWhite",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+  "id": "chemical-block-annex2",
+  "name": "Chemical Engineering Block (Annexure II)",
+  "shortName": "Chemical Block",
+  "zone": "Annexure II",
+  "category": "Academic Buildings",
+  "lat": 12.823474,
+  "lon": 80.041643,
+  "x": -192.0,
+  "z": 10.0,
+  "width": 28.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 3,
+  "floorLabel": "G + 2 (17,252 sq. ft.)",
+  "height": 11.8,
+  "archType": "academic_verandah",
+  "palette": "sandTerracotta",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 17252,
+  "notes": ""
+}

@@ -17,9 +17,9 @@ export type AnimState =
   | 'talk'
   | 'wave';
 
-/** Spawn on GST Road / Potheri approach facing East (+X) through SRM Main Arch Gate! */
-export const SPAWN_POSITION = new THREE.Vector3(-206, 0.8, 18);
-export const SPAWN_YAW = -Math.PI / 2; // Facing +X (East, straight into Main Arch Gate & Clock Tower)
+/** Spawn outside the Pink-and-White SRM Main Arch Gate (-470, 136) with Potheri Station (-532, 136) behind! */
+export const SPAWN_POSITION = new THREE.Vector3(-490, 0.8, 136);
+export const SPAWN_YAW = -Math.PI / 2; // Facing +X (East, straight through Pink Arch Gate)
 
 export const playerState = {
   position: SPAWN_POSITION.clone(),

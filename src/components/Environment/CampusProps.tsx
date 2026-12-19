@@ -16,20 +16,15 @@ interface LampPlacement {
 }
 
 const STREETLIGHTS: LampPlacement[] = [
-  // SRM Main Avenue pairs
-  ...[-168, -144, -92, -64, -36, -6, 36, 74].flatMap((x) => [
-    { x, z: 10.5, rotY: -Math.PI / 2 },
-    { x, z: 25.5, rotY: Math.PI / 2 },
+  ...[-445, -400, -350, -312, -255, -210, -160, -105, -55, 10, 70, 130, 180].flatMap((x) => [
+    { x, z: 129.0, rotY: -Math.PI / 2 },
+    { x, z: 143.0, rotY: Math.PI / 2 },
   ]),
-  // Tech Park Avenue & Boulevard
-  ...[-18, -48, -78, -104].map((z) => ({ x: 61.5, z, rotY: 0 })),
-  ...[96, 132, 168, 208].map((x) => ({ x, z: -116.5, rotY: -Math.PI / 2 })),
-  // Engineering Quadrangle & Hostel Avenue
-  ...[-32, 4, 42, 92, 142].map((x) => ({ x, z: 54.4, rotY: Math.PI / 2 })),
-  ...[-52, -12, 28, 64].map((z) => ({ x: 175.4, z, rotY: Math.PI })),
-  ...[162, 196, 232].map((x) => ({ x, z: 80.4, rotY: Math.PI / 2 })),
-  // Dental North Road
-  ...[-24, -56].map((z) => ({ x: -113.6, z, rotY: Math.PI })),
+  ...[-140, -80, 10, 70, 140].map((x) => ({ x, z: -88.5, rotY: -Math.PI / 2 })),
+  ...[-150, -60, 20, 90, 150].map((x) => ({ x, z: 30.0, rotY: -Math.PI / 2 })),
+  ...[-130, -50, 20, 90].map((z) => ({ x: -24.0, z, rotY: 0 })),
+  ...[-390, -310, -230, -150].map((x) => ({ x, z: 217.5, rotY: Math.PI / 2 })),
+  ...[80, 160, 240, 310].map((x) => ({ x, z: 201.5, rotY: Math.PI / 2 })),
 ];
 
 function makeLampGeometries() {
@@ -90,88 +85,53 @@ export function CampusProps({ includePhysics = true }: { includePhysics?: boolea
   const staticProps = useMemo(() => {
     const b = new Builder();
 
-    // 1. Indian Two-Wheelers (scooters & bikes) at Arch Gate Visitor Parking & Tech Park Parking
+    // Yellow SRM College Buses parked at Main Bus Stand (-422, 104) & Transport Service Station (280, -148)
+    for (const [bx, bz] of [
+      [-430, 114.5],
+      [-416, 114.5],
+      [274, -132],
+    ] as const) {
+      b.box(bx, 1.45, bz, 8.8, 2.2, 2.45, 'yellow', { collide: true });
+      b.box(bx, 1.85, bz, 8.2, 0.88, 2.5, 'glass');
+      b.box(bx, 1.25, bz, 8.85, 0.24, 2.48, 'paintBlue');
+      for (const wx of [-2.8, 2.8]) {
+        b.cyl(bx + wx, 0.48, bz - 1.24, 0.48, 0.48, 0.28, 'black', { rotX: Math.PI / 2, segments: 10 });
+        b.cyl(bx + wx, 0.48, bz + 1.24, 0.48, 0.48, 0.28, 'black', { rotX: Math.PI / 2, segments: 10 });
+      }
+    }
+
+    // Two-Wheelers at Gate Parking (-442.. -410, z=78) & Tech Park Parking (-12, z=-140..-112)
     const scooterColors = ['paintBlue', 'terracotta', 'trim', 'black', 'yellow', 'plastic'] as const;
-    for (let i = 0; i < 12; i++) {
-      const sx = -165 + i * 1.6;
-      const sz = 34.5;
+    for (let i = 0; i < 14; i++) {
+      const sx = -442 + i * 2.1;
+      const sz = 78.0;
       const mat = scooterColors[i % scooterColors.length];
       b.cyl(sx, 0.24, sz - 0.58, 0.24, 0.24, 0.11, 'black', { rotZ: Math.PI / 2, segments: 10 });
       b.cyl(sx, 0.24, sz + 0.58, 0.24, 0.24, 0.11, 'black', { rotZ: Math.PI / 2, segments: 10 });
       b.box(sx, 0.48, sz + 0.18, 0.36, 0.34, 0.85, mat, { collide: true });
-      b.box(sx, 0.62, sz - 0.38, 0.32, 0.58, 0.2, mat);
-      b.box(sx, 0.7, sz + 0.18, 0.3, 0.12, 0.68, 'black');
       b.box(sx, 0.96, sz - 0.4, 0.62, 0.05, 0.06, 'chrome');
     }
-    for (let i = 0; i < 10; i++) {
-      const sx = 79.5;
-      const sz = -141 + i * 1.8;
+    for (let i = 0; i < 12; i++) {
+      const sx = -8.0;
+      const sz = -140 + i * 2.2;
       const mat = scooterColors[(i + 2) % scooterColors.length];
-      b.cyl(sx - 0.58, 0.24, sz, 0.24, 0.24, 0.11, 'black', { rotX: Math.PI / 2, segments: 10 });
-      b.cyl(sx + 0.58, 0.24, sz, 0.24, 0.24, 0.11, 'black', { rotX: Math.PI / 2, segments: 10 });
       b.box(sx, 0.5, sz, 0.95, 0.36, 0.36, mat, { collide: true });
-      b.box(sx - 0.4, 0.95, sz, 0.06, 0.05, 0.6, 'chrome');
     }
 
-    // 2. Student Bicycles in Racks outside Paari/Kaari Hostels & CRC Academic Block!
-    const bikeClusters: [number, number, number][] = [
-      [152, 86, 10],
-      [-38, 56.5, 7],
-    ];
-    for (const [bx0, bz0, count] of bikeClusters) {
-      b.box(bx0 + (count * 0.85) / 2, 0.32, bz0, count * 0.9 + 0.6, 0.06, 0.65, 'darkSteel', { collide: true });
-      for (let i = 0; i < count; i++) {
-        const cx = bx0 + i * 0.9;
-        b.cyl(cx, 0.33, bz0 - 0.52, 0.32, 0.32, 0.05, 'darkSteel', { rotZ: Math.PI / 2, segments: 12 });
-        b.cyl(cx, 0.33, bz0 + 0.52, 0.32, 0.32, 0.05, 'darkSteel', { rotZ: Math.PI / 2, segments: 12 });
-        b.box(cx, 0.58, bz0, 0.06, 0.38, 0.95, i % 2 === 0 ? 'paintBlue' : 'terracotta');
-        b.box(cx, 0.88, bz0 - 0.42, 0.48, 0.04, 0.04, 'chrome');
-        b.box(cx, 0.82, bz0 + 0.18, 0.16, 0.06, 0.24, 'black');
-      }
-    }
-
-    // 3. Parked Cars & SRM Shuttle Bus
-    const cars: { x: number; z: number; mat: 'trim' | 'paintBlue' | 'terracotta' | 'steel' }[] = [
-      { x: -162, z: 48.5, mat: 'trim' },
-      { x: -155, z: 48.5, mat: 'paintBlue' },
-      { x: -148, z: 48.5, mat: 'steel' },
-      { x: 87.5, z: -138, mat: 'trim' },
-      { x: 87.5, z: -129, mat: 'terracotta' },
-    ];
-    for (const c of cars) {
-      b.box(c.x, 0.54, c.z, 1.78, 0.52, 4.2, c.mat, { collide: true });
-      b.box(c.x, 1.05, c.z + 0.15, 1.56, 0.52, 2.2, c.mat, { collide: true });
-      b.box(c.x, 1.05, c.z + 0.15, 1.59, 0.38, 1.85, 'glass');
-      for (const wx of [-0.86, 0.86]) {
-        for (const wz of [-1.28, 1.28]) {
-          b.cyl(c.x + wx, 0.32, c.z + wz, 0.32, 0.32, 0.22, 'black', { rotZ: Math.PI / 2, segments: 10 });
-        }
-      }
-    }
-    // Iconic Yellow SRM Campus Bus parked near Gate Layby (x = -156, z = 27.5)
-    b.box(-156, 1.45, 29.8, 8.8, 2.2, 2.45, 'yellow', { collide: true });
-    b.box(-156, 1.85, 29.8, 8.2, 0.88, 2.5, 'glass');
-    b.box(-156, 1.25, 29.8, 8.85, 0.24, 2.48, 'paintBlue');
-    for (const bx of [-2.8, 2.8]) {
-      b.cyl(-156 + bx, 0.48, 28.55, 0.48, 0.48, 0.28, 'black', { rotX: Math.PI / 2, segments: 12 });
-      b.cyl(-156 + bx, 0.48, 31.05, 0.48, 0.48, 0.28, 'black', { rotX: Math.PI / 2, segments: 12 });
-    }
-
-    // 4. Twin Segregated Campus Dustbins & Ceremonial Flagpoles at Auditorium Plaza
-    for (const [dx, dz] of [
-      [-130, 8.5],
-      [-42, 6.5],
-      [14, 6.5],
-      [78, 8.0],
-      [118, -118],
-      [182, 82],
+    // Student Bicycle Stands outside Paari/Kaari Hostels, Sannasi Hostels & CRC Block
+    for (const [bx0, bz0, cnt] of [
+      [-418, 226, 10],
+      [-218, -96, 8],
+      [6, 98, 8],
+      [62, 212, 10],
     ] as const) {
-      b.cyl(dx - 0.24, 0.45, dz, 0.2, 0.17, 0.78, 'plastic', { collide: true, soft: true });
-      b.cyl(dx + 0.24, 0.45, dz, 0.2, 0.17, 0.78, 'greenboard', { collide: true, soft: true });
-    }
-    for (const fz of [8, 18, 28]) {
-      b.cyl(82.5, 5.5, fz, 0.06, 0.11, 11.0, 'chrome', { collide: true });
-      b.box(83.4, 10.2, fz, 1.7, 1.0, 0.05, fz === 18 ? 'paintBlue' : 'yellow');
+      b.box(bx0 + (cnt * 0.85) / 2, 0.32, bz0, cnt * 0.9 + 0.6, 0.06, 0.65, 'darkSteel', { collide: true });
+      for (let i = 0; i < cnt; i++) {
+        const cx = bx0 + i * 0.9;
+        b.cyl(cx, 0.33, bz0 - 0.52, 0.32, 0.32, 0.05, 'darkSteel', { rotZ: Math.PI / 2, segments: 10 });
+        b.cyl(cx, 0.33, bz0 + 0.52, 0.32, 0.32, 0.05, 'darkSteel', { rotZ: Math.PI / 2, segments: 10 });
+        b.box(cx, 0.58, bz0, 0.06, 0.38, 0.95, i % 2 === 0 ? 'paintBlue' : 'terracotta');
+      }
     }
 
     return { meshes: b.build(), colliders: b.colliders };
@@ -191,70 +151,34 @@ export function CampusProps({ includePhysics = true }: { includePhysics?: boolea
       )}
 
       {isEvening &&
-        [-168, -118, -48, 22, 78, 128].map((x) => (
-          <pointLight key={x} position={[x, 6.2, x === 128 ? -114 : 18]} color="#ffb868" intensity={18} distance={36} decay={1.6} />
+        [-455, -356, -285, -192, -62, 38].map((x) => (
+          <pointLight key={x} position={[x, 6.2, x === 38 ? -92 : 136]} color="#ffb868" intensity={18} distance={42} decay={1.6} />
         ))}
 
       <BuilderGroup meshes={staticProps.meshes} colliders={staticProps.colliders} includePhysics={includePhysics} />
 
       {includePhysics && (
         <>
-          {/* Outdoor Campus Benches across Vendhar Square, UB Forecourt, Lake Vista, Auditorium & Tech Park */}
-          <InteractiveBench id="bench-vendhar-1" position={[-118, 0.06, 5.2]} rotationY={0} variant="granite" />
-          <InteractiveBench id="bench-vendhar-2" position={[-118, 0.06, 30.8]} rotationY={Math.PI} variant="granite" />
-          <InteractiveBench id="bench-ub-plaza" position={[-62, 0.06, 5.5]} rotationY={0} variant="garden" />
-          <InteractiveBench id="bench-lake-1" position={[-154, 0.0, -134]} rotationY={Math.PI} variant="garden" />
-          <InteractiveBench id="bench-tp-commons" position={[116, 0.06, -117.5]} rotationY={Math.PI} variant="garden" />
-          <InteractiveBench id="bench-sports" position={[178, 0.0, 12]} rotationY={-Math.PI / 2} variant="granite" />
+          <InteractiveBench id="bench-clock-1" position={[-285, 0.06, 115]} rotationY={0} variant="granite" />
+          <InteractiveBench id="bench-ub-garden" position={[-192, 0.06, 123]} rotationY={Math.PI} variant="garden" />
+          <InteractiveBench id="bench-audi-plaza" position={[-36, 0.06, -12]} rotationY={-Math.PI / 2} variant="granite" />
 
-          {/* Outdoor Campus Directional & Orientation Signboards */}
           <InteractiveSign
-            id="sign-gate-welcome"
-            position={[-173, 0.06, 8.8]}
+            id="sign-gate-master"
+            position={[-456, 0.06, 127.5]}
             rotationY={-0.35}
-            width={2.3}
+            width={2.4}
             height={1.1}
-            boardLines={['WELCOME TO SRMIST KATTANKULATHUR', 'UB & Library → • Tech Park ↗ • Auditorium →']}
-            title="SRMIST Kattankulathur — Master Campus Map Sign"
+            bg="#8a2c46"
+            boardLines={['SRMIST KATTANKULATHUR MASTER DIRECTORY', 'Main Campus • Annexure I • Annexure II • Hostels']}
+            title="SRM KTR Campus Master Geographical Directory"
             body={
-              'WELCOME TO SRM INSTITUTE OF SCIENCE AND TECHNOLOGY (KTR)\n\n' +
-              '• Ahead East (→): SRM Clock Tower, Vendhar Square, University Building (G+15) & Central Library\n' +
-              '• Central Spine (→): Java Green Food Court & Dr. T. P. Ganesan Auditorium\n' +
-              '• North-East (↗): School of Architecture (SAID), SRM Tech Park (G+15), Tech Park 2 & Bioengineering\n' +
-              '• North-West (↖): SRM Dental College & Potheri Lake Vista Garden\n' +
-              '• South-East (↘): CRC & FET Engineering Quadrangle, Sports Ground & Paari/Kaari Hostels'
-            }
-          />
-
-          <InteractiveSign
-            id="sign-vendhar-jct"
-            position={[-104, 0.06, 8.8]}
-            rotationY={-0.4}
-            width={2.1}
-            height={1.0}
-            boardLines={['VENDHAR SQUARE & CLOCK TOWER', '↑ Dental & Lake • → UB, Java Green & Tech Park']}
-            title="Vendhar Square & Clock Tower Junction"
-            body={
-              'VENDHAR SQUARE JUNCTION\n\n' +
-              '• North (↑): SRM Kattankulathur Dental College & Potheri Lake Vista\n' +
-              '• East (→): University Administrative Building, Central Library, Java Green & Dr. T. P. Ganesan Auditorium\n' +
-              '• Tip: Press M anytime to select a destination and activate the 3D Campus Navigation Guide!'
-            }
-          />
-
-          <InteractiveSign
-            id="sign-tp-jct"
-            position={[59.5, 0.06, 6.5]}
-            rotationY={-0.55}
-            width={2.1}
-            height={1.0}
-            boardLines={['← JAVA GREEN  •  AUDITORIUM →', '↑ ARCHITECTURE & SRM TECH PARK 1 / 2']}
-            title="Tech Park Avenue Junction"
-            body={
-              'TECH PARK AVENUE JUNCTION\n\n' +
-              '• North (↑): School of Architecture (SAID), SRM Tech Park (G+15), Tech Park 2 & School of Bioengineering\n' +
-              '• East (→): Dr. T. P. Ganesan Auditorium, SRM Sports Ground & Hostel Towers\n' +
-              '• South (↓): CRC Block & Faculty of Engineering & Technology Quadrangle'
+              'SRM INSTITUTE OF SCIENCE AND TECHNOLOGY — KATTANKULATHUR\n\n' +
+              '• West Frontage: Potheri Station, Pink Arch Gate, Bus Stand, SRM Hotel & Ganesh Temple\n' +
+              '• Annexure II (Ahead): Vendhar Square, Clock Tower Circle, Java Food Court, University Building (G+15) & Standalone Central Library\n' +
+              '• Main Campus (East): Dr. T. P. Ganesan Auditorium, Main Block, CRC (G+8), Hi-Tech, ESB, Mechanical A–E, Mechanical & Aerospace Hangars\n' +
+              '• Annexure I (North-East): SRM Tech Park (G+15 Yellow/Blue/Pink), Tech Park 2 (Orange G+15), Bioengineering, Raman Research Park (G+9), MBA, BEL & B.Arch\n' +
+              '• Residential & Medical: 22 Individual Hostels (Paari/Kaari, Sannasi, M-Block Kopperundevi, Meenakshi, International) + Medical & Global Hospitals'
             }
           />
         </>

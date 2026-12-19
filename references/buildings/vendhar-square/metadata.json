@@ -1,0 +1,23 @@
+{
+  "id": "vendhar-square",
+  "name": "Vendhar Square (Student Hangout & Food Plaza)",
+  "shortName": "Vendhar Square",
+  "zone": "Annexure II",
+  "category": "Food & Cafeterias",
+  "lat": 12.822294,
+  "lon": 80.039545,
+  "x": -356.0,
+  "z": 104.0,
+  "width": 36.0,
+  "depth": 26.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "Open Courtyard & Food Kiosks",
+  "height": 8.0,
+  "archType": "vendhar_square",
+  "palette": "terracottaCream",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Separate student food & gathering plaza west of Clock Tower"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "tech-park",
+  "name": "SRM Tech Park (Tech Park 1)",
+  "shortName": "SRM Tech Park (G+15)",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.825132,
+  "lon": 80.044586,
+  "x": 38.0,
+  "z": -122.0,
+  "width": 64.0,
+  "depth": 40.0,
+  "rotY": 0.0,
+  "floors": 16,
+  "floorLabel": "G + 15 (271,076 sq. ft.)",
+  "height": 59.0,
+  "archType": "tech_park_1",
+  "palette": "yellowBluePink",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": 271076,
+  "notes": "Distinctive yellow-and-blue G+15 twin-atrium tower with pink architectural bands"
+}

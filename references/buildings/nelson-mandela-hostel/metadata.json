@@ -1,0 +1,23 @@
+{
+  "id": "nelson-mandela-hostel",
+  "name": "Nelson Mandela AC Men's Hostel",
+  "shortName": "Nelson Mandela Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820562,
+  "lon": 80.041541,
+  "x": -200.0,
+  "z": 242.0,
+  "width": 34.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 10,
+  "floorLabel": "G + 9 Premium AC Hostel",
+  "height": 34.5,
+  "archType": "hostel_tower",
+  "palette": "blueCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

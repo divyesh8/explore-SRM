@@ -1,0 +1,23 @@
+{
+  "id": "oori-hostel",
+  "name": "Oori Men's Hostel",
+  "shortName": "Oori Hostel",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.820562,
+  "lon": 80.039903,
+  "x": -328.0,
+  "z": 242.0,
+  "width": 32.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 10,
+  "floorLabel": "G + 9 AC Men's Hostel",
+  "height": 34.0,
+  "archType": "hostel_tower",
+  "palette": "ochre",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

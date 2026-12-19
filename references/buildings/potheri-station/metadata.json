@@ -1,0 +1,23 @@
+{
+  "id": "potheri-station",
+  "name": "Potheri Suburban Railway Station",
+  "shortName": "Potheri Station",
+  "zone": "Transit & Frontage",
+  "category": "Transport",
+  "lat": 12.821893,
+  "lon": 80.037293,
+  "x": -532.0,
+  "z": 136.0,
+  "width": 22.0,
+  "depth": 92.0,
+  "rotY": 0.0,
+  "floors": 2,
+  "floorLabel": "Platforms 1 & 2 + FOB",
+  "height": 9.5,
+  "archType": "railway_station",
+  "palette": "station",
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Wikipedia 12.82167 N, 80.03722 E across GST Road from SRM Main Arch Gate"
+}

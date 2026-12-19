@@ -1,0 +1,23 @@
+{
+  "id": "mba-block",
+  "name": "School of Management (MBA Block)",
+  "shortName": "MBA Block",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.825107,
+  "lon": 80.04259,
+  "x": -118.0,
+  "z": -120.0,
+  "width": 38.0,
+  "depth": 22.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 (66,933 sq. ft.)",
+  "height": 18.8,
+  "archType": "glass_office",
+  "palette": "creamGold",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 66933,
+  "notes": ""
+}

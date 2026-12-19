@@ -9,6 +9,7 @@ import {
   GREEN_AREAS,
   PARKING,
   ROADS,
+  ROUNDABOUTS,
 } from '../../data/campusMap';
 import { LANDMARKS } from '../../data/landmarks';
 import { cameraState, playerState } from '../../game/GameManager';
@@ -16,18 +17,15 @@ import { useGameStore } from '../../store/gameStore';
 
 export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const discovered = useGameStore((s) => s.discovered);
   const navTargetId = useGameStore((s) => s.navTargetId);
-  const discRef = useRef(discovered);
   const navRef = useRef(navTargetId);
-  discRef.current = discovered;
   navRef.current = navTargetId;
 
   useEffect(() => {
     let raf = 0;
     let last = 0;
     const SIZE = 172;
-    const SCALE = 0.85; // ~202m view diameter for 500m campus scale
+    const SCALE = 0.72; // ~240m campus window around player
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
@@ -49,11 +47,12 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
         const y = toY(r.z1);
         const w = (r.x2 - r.x1) * SCALE;
         const h = (r.z2 - r.z1) * SCALE;
+        if (x + w < 0 || y + h < 0 || x > SIZE || y > SIZE) return;
         ctx.fillStyle = fill;
         ctx.fillRect(x, y, w, h);
         if (stroke) {
           ctx.strokeStyle = stroke;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 0.8;
           ctx.strokeRect(x, y, w, h);
         }
       };
@@ -64,7 +63,7 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       ctx.arc(half, half, half - 2, 0, Math.PI * 2);
       ctx.clip();
 
-      ctx.fillStyle = '#1f2e22';
+      ctx.fillStyle = '#1e2e21';
       ctx.fillRect(0, 0, SIZE, SIZE);
 
       for (const g of GREEN_AREAS) {
@@ -74,21 +73,26 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       for (const fp of FOOTPATHS) drawRect(fp, '#6c6860');
       for (const r of ROADS) drawRect(r, '#4b525e');
 
-      // Western boundary wall along GST Road
-      ctx.strokeStyle = '#dfd1b4';
+      for (const rb of ROUNDABOUTS) {
+        ctx.beginPath();
+        ctx.arc(toX(rb.x), toY(rb.z), rb.outerR * SCALE, 0, Math.PI * 2);
+        ctx.fillStyle = '#4b525e';
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = '#f472b6';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(toX(CAMPUS_WALL_X), toY(-215));
+      ctx.moveTo(toX(CAMPUS_WALL_X), toY(-285));
       ctx.lineTo(toX(CAMPUS_WALL_X), toY(GATE_Z_CENTER - GATE_Z_HALF));
       ctx.moveTo(toX(CAMPUS_WALL_X), toY(GATE_Z_CENTER + GATE_Z_HALF));
-      ctx.lineTo(toX(CAMPUS_WALL_X), toY(165));
+      ctx.lineTo(toX(CAMPUS_WALL_X), toY(295));
       ctx.stroke();
 
       for (const b of BUILDINGS) {
-        drawRect(b, b.color, 'rgba(11,18,32,0.75)');
+        drawRect(b, b.color, 'rgba(11,18,32,0.7)');
       }
 
-      // Active navigation route polyline
       if (navRef.current) {
         const lm = LANDMARKS.find((l) => l.id === navRef.current);
         const pt = lm?.navTarget ?? (lm?.mapLabel ? [lm.mapLabel.x, lm.mapLabel.z] : null);
@@ -107,16 +111,6 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
         }
       }
 
-      for (const lm of LANDMARKS) {
-        if (!lm.mapLabel) continue;
-        const isDisc = discRef.current.includes(lm.id);
-        ctx.beginPath();
-        ctx.arc(toX(lm.mapLabel.x), toY(lm.mapLabel.z), isDisc ? 3 : 2, 0, Math.PI * 2);
-        ctx.fillStyle = navRef.current === lm.id ? '#38bdf8' : isDisc ? '#f5c542' : 'rgba(255,255,255,0.35)';
-        ctx.fill();
-      }
-
-      // Camera cone
       const canvasHeading = -Math.PI / 2 - cameraState.yaw;
       ctx.save();
       ctx.translate(half, half);
@@ -128,7 +122,6 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       ctx.fill();
       ctx.restore();
 
-      // Player arrow
       ctx.save();
       ctx.translate(half, half);
       ctx.rotate(-playerState.facing);
@@ -145,8 +138,7 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       ctx.stroke();
       ctx.restore();
 
-      // North badge
-      ctx.fillStyle = 'rgba(11,18,32,0.82)';
+      ctx.fillStyle = 'rgba(11,18,32,0.84)';
       ctx.beginPath();
       ctx.arc(half, 12, 8.5, 0, Math.PI * 2);
       ctx.fill();

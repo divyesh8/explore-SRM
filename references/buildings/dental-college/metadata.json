@@ -1,0 +1,23 @@
+{
+  "id": "dental-college",
+  "name": "SRM Kattankulathur Dental College & Hospital",
+  "shortName": "Dental College & Hospital",
+  "zone": "Medical & Facilities",
+  "category": "Academic Buildings",
+  "lat": 12.824755,
+  "lon": 80.047708,
+  "x": 282.0,
+  "z": -92.0,
+  "width": 48.0,
+  "depth": 28.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 Clinical & BDS Block",
+  "height": 19.2,
+  "archType": "hospital_wing",
+  "palette": "blueCream",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": ""
+}

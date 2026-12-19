@@ -1,0 +1,23 @@
+{
+  "id": "campus-stores",
+  "name": "SRM Bookshop, Xerox & Campus Convenience Stores",
+  "shortName": "Campus Stores",
+  "zone": "Annexure II",
+  "category": "Facilities",
+  "lat": 12.821616,
+  "lon": 80.042129,
+  "x": -154.0,
+  "z": 158.0,
+  "width": 24.0,
+  "depth": 14.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "Ground Retail Arcade",
+  "height": 5.2,
+  "archType": "retail_strip",
+  "palette": "ochre",
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+  "id": "es-block",
+  "name": "Electrical Sciences Block (ESB)",
+  "shortName": "Electrical Sciences (ESB)",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822194,
+  "lon": 80.044919,
+  "x": 64.0,
+  "z": 112.0,
+  "width": 38.0,
+  "depth": 22.0,
+  "rotY": 0.0,
+  "floors": 4,
+  "floorLabel": "G + 3 (55,483 sq. ft.)",
+  "height": 15.6,
+  "archType": "courtyard_academic",
+  "palette": "creamBlue",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 55483,
+  "notes": ""
+}

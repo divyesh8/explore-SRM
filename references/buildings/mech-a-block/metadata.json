@@ -1,0 +1,23 @@
+{
+  "id": "mech-a-block",
+  "name": "Mechanical 'A' Block",
+  "shortName": "Mechanical A Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822269,
+  "lon": 80.045661,
+  "x": 122.0,
+  "z": 106.0,
+  "width": 24.0,
+  "depth": 16.0,
+  "rotY": 0.0,
+  "floors": 4,
+  "floorLabel": "G + 3 (18,212 sq. ft.)",
+  "height": 15.0,
+  "archType": "academic_verandah",
+  "palette": "sandBlue",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 18212,
+  "notes": ""
+}

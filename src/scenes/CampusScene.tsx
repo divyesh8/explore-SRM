@@ -72,30 +72,25 @@ export function CampusScene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.04,
         }}
-        camera={{ fov: 60, near: 0.08, far: 1100, position: [-212, 3.2, 18] }}
+        camera={{ fov: 60, near: 0.08, far: 1400, position: [-496, 3.2, 136] }}
       >
         <Suspense fallback={null}>
           <SkyAndLighting followPlayer />
           <Physics gravity={[0, -24, 0]} timeStep="vary" paused={paused}>
             <GroundAndRoads />
             <MainGateAndWall />
-            {/* Stage 0+: West & Central Campus Landmarks */}
-            <SRMCampusBuildings sectorFilter={['west', 'central']} />
-            {/* Stage 1+: North-East & South-East High-Rise Sectors + Vegetation */}
-            {loadStage >= 1 && (
-              <>
-                <SRMCampusBuildings sectorFilter={['northeast', 'southeast']} />
-                <Vegetation />
-              </>
-            )}
-            {/* Stage 2+: Streetlights, Vehicles, Bicycles, Signboards & Collectibles */}
+            {/* Stage 0+: All 85 distance-streamed campus structures */}
+            <SRMCampusBuildings />
+            {/* Stage 1+: Instanced Palms & Shade Trees */}
+            {loadStage >= 1 && <Vegetation />}
+            {/* Stage 2+: Streetlights, Buses, Vehicles, Bicycles & Collectibles */}
             {loadStage >= 2 && (
               <>
                 <CampusProps />
                 <CampusCollectibles />
               </>
             )}
-            {/* Stage 3+: Rigged Student NPCs & 3D Waypoint Navigation */}
+            {/* Stage 3+: Rigged Student NPCs & Road-Following Navigation Guide */}
             {loadStage >= 3 && (
               <>
                 <CampusNPCs />

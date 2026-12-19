@@ -1,0 +1,23 @@
+{
+  "id": "barch-b-block",
+  "name": "B.Arch 'B' Design Block",
+  "shortName": "B.Arch B Block",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.826061,
+  "lon": 80.04433,
+  "x": 18.0,
+  "z": -196.0,
+  "width": 28.0,
+  "depth": 18.0,
+  "rotY": 0.0,
+  "floors": 5,
+  "floorLabel": "G + 4 (24,364 sq. ft.)",
+  "height": 18.4,
+  "archType": "arch_studio",
+  "palette": "brickConcrete",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 24364,
+  "notes": ""
+}

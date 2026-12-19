@@ -1,0 +1,23 @@
+{
+  "id": "admin-block-main",
+  "name": "Main Campus Admin Block",
+  "shortName": "Admin Block",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.822847,
+  "lon": 80.043511,
+  "x": -46.0,
+  "z": 60.0,
+  "width": 20.0,
+  "depth": 14.0,
+  "rotY": 0.0,
+  "floors": 4,
+  "floorLabel": "G + 3 (5,666 sq. ft.)",
+  "height": 15.0,
+  "archType": "glass_office",
+  "palette": "creamBlue",
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 5666,
+  "notes": ""
+}
