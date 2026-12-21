@@ -1,23 +1,43 @@
 {
   "id": "green-pearl-hostel",
-  "name": "Green Pearl International Off-Campus Hostel",
-  "shortName": "Green Pearl Hostel",
+  "name": "Green Pearl International Hostel",
+  "shortName": "Green Pearl Hostel (G+7)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820788,
-  "lon": 80.04822,
-  "x": 322.0,
-  "z": 224.0,
-  "width": 32.0,
-  "depth": 20.0,
-  "rotY": 0.0,
+  "lat": 12.823988,
+  "lon": 80.049479,
+  "x": 420.4,
+  "z": -30.9,
+  "width": 31.0,
+  "depth": 18.5,
+  "rotY": -1.6792,
   "floors": 8,
-  "floorLabel": "G + 7 Off-Campus Apartment Hostel",
+  "floorLabel": "G + 7 Off-Campus International Hostel",
   "height": 27.8,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "tealWhite",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -15.5,
+      -9.25
+    ],
+    [
+      15.5,
+      -9.25
+    ],
+    [
+      15.5,
+      9.25
+    ],
+    [
+      -15.5,
+      9.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Located on outer Hospital/Potheri residential perimeter"
+  "notes": ""
 }

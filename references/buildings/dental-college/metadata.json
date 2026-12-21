@@ -4,18 +4,46 @@
   "shortName": "Dental College & Hospital",
   "zone": "Medical & Facilities",
   "category": "Academic Buildings",
-  "lat": 12.824755,
-  "lon": 80.047708,
-  "x": 282.0,
-  "z": -92.0,
-  "width": 48.0,
-  "depth": 28.0,
-  "rotY": 0.0,
+  "lat": 12.822627,
+  "lon": 80.048099,
+  "x": 312.5,
+  "z": 77.5,
+  "width": 44.0,
+  "depth": 25.0,
+  "rotY": -1.7014,
   "floors": 5,
-  "floorLabel": "G + 4 Clinical & BDS Block",
+  "floorLabel": "G + 4 Dental College & Clinics",
   "height": 19.2,
+  "archPreset": "Academic block",
   "archType": "hospital_wing",
   "palette": "blueCream",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -22.0,
+      -12.5
+    ],
+    [
+      22.0,
+      -12.5
+    ],
+    [
+      22.0,
+      -0.5
+    ],
+    [
+      -2.64,
+      -0.5
+    ],
+    [
+      -2.64,
+      12.5
+    ],
+    [
+      -22.0,
+      12.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

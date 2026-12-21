@@ -107,6 +107,8 @@ interface GameState {
   character: CharacterConfig;
   settings: Settings;
   cameraMode: CameraMode;
+  alignmentDebug: boolean;
+  topDownCamera: boolean;
 
   currentZone: string | null;
   currentZoneId: string | null;
@@ -135,6 +137,10 @@ interface GameState {
   resetCharacter: (gender?: Gender) => void;
   setSettings: (s: Partial<Settings>) => void;
   toggleCameraMode: () => void;
+  setAlignmentDebug: (v: boolean) => void;
+  toggleAlignmentDebug: () => void;
+  setTopDownCamera: (v: boolean) => void;
+  toggleTopDownCamera: () => void;
   setZone: (zone: string | null, sub?: string | null, id?: string | null) => void;
   setPrompt: (p: string | null) => void;
   setSign: (s: SignContent | null) => void;
@@ -235,6 +241,8 @@ export const useGameStore = create<GameState>()(
         masterVolume: 0.7,
       },
       cameraMode: 'third',
+      alignmentDebug: false,
+      topDownCamera: false,
       currentZone: null,
       currentZoneId: null,
       currentZoneSub: null,
@@ -309,6 +317,10 @@ export const useGameStore = create<GameState>()(
 
       setSettings: (s) => set({ settings: { ...get().settings, ...s } }),
       toggleCameraMode: () => set({ cameraMode: get().cameraMode === 'third' ? 'first' : 'third' }),
+      setAlignmentDebug: (alignmentDebug) => set({ alignmentDebug }),
+      toggleAlignmentDebug: () => set({ alignmentDebug: !get().alignmentDebug }),
+      setTopDownCamera: (topDownCamera) => set({ topDownCamera }),
+      toggleTopDownCamera: () => set({ topDownCamera: !get().topDownCamera }),
       setZone: (currentZone, sub = null, id = null) => {
         const st = get();
         if (st.currentZone !== currentZone || st.currentZoneSub !== sub || st.currentZoneId !== id) {

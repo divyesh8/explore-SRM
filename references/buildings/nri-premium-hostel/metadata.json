@@ -1,21 +1,49 @@
 {
   "id": "nri-premium-hostel",
   "name": "NRI Premium International Hostel",
-  "shortName": "NRI Premium Hostel",
+  "shortName": "NRI Premium Hostel (G+8)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820788,
-  "lon": 80.047657,
-  "x": 278.0,
-  "z": 224.0,
-  "width": 34.0,
-  "depth": 20.0,
-  "rotY": 0.0,
+  "lat": 12.82478,
+  "lon": 80.049567,
+  "x": 427.3,
+  "z": -94.0,
+  "width": 33.0,
+  "depth": 18.5,
+  "rotY": -1.6792,
   "floors": 9,
   "floorLabel": "G + 8 International Residence",
   "height": 31.0,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "cyanWhite",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -16.5,
+      -9.25
+    ],
+    [
+      16.5,
+      -9.25
+    ],
+    [
+      16.5,
+      -0.37
+    ],
+    [
+      -1.98,
+      -0.37
+    ],
+    [
+      -1.98,
+      9.25
+    ],
+    [
+      -16.5,
+      9.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

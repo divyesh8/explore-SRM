@@ -4,20 +4,40 @@
   "shortName": "Main Bus Stand",
   "zone": "Transit & Frontage",
   "category": "Transport",
-  "lat": 12.822294,
-  "lon": 80.0387,
-  "x": -422.0,
-  "z": 104.0,
-  "width": 34.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.821889,
+  "lon": 80.039272,
+  "x": -377.3,
+  "z": 136.3,
+  "width": 32.0,
+  "depth": 14.0,
+  "rotY": 1.4318,
   "floors": 1,
-  "floorLabel": "Covered Transit Bays",
+  "floorLabel": "Covered University Bus Bays",
   "height": 5.8,
+  "archPreset": "Small administrative facility",
   "archType": "bus_terminus",
   "palette": "transit",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -16.0,
+      -7.0
+    ],
+    [
+      16.0,
+      -7.0
+    ],
+    [
+      16.0,
+      7.0
+    ],
+    [
+      -16.0,
+      7.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Partially verified",
   "officialSqFt": null,
-  "notes": "Covered bus bays along entrance avenue inside Arch Gate"
+  "notes": "Covered university bus bays along western intra-college frontage road"
 }

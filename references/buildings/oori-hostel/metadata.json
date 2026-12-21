@@ -1,21 +1,49 @@
 {
   "id": "oori-hostel",
   "name": "Oori Men's Hostel",
-  "shortName": "Oori Hostel",
+  "shortName": "Oori Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820562,
-  "lon": 80.039903,
-  "x": -328.0,
-  "z": 242.0,
-  "width": 32.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.819141,
+  "lon": 80.041439,
+  "x": -208.0,
+  "z": 355.2,
+  "width": 30.0,
+  "depth": 16.5,
+  "rotY": -3.0715,
   "floors": 10,
   "floorLabel": "G + 9 AC Men's Hostel",
   "height": 34.0,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "ochre",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -15.0,
+      -8.25
+    ],
+    [
+      15.0,
+      -8.25
+    ],
+    [
+      15.0,
+      -0.33
+    ],
+    [
+      -1.8,
+      -0.33
+    ],
+    [
+      -1.8,
+      8.25
+    ],
+    [
+      -15.0,
+      8.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

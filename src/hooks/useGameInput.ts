@@ -107,6 +107,14 @@ export function useGameInput() {
       }
       if (e.code === 'KeyE' && !e.repeat) input.interactQueued = true;
       if (e.code === 'KeyV' && !e.repeat) st.toggleCameraMode();
+      if (e.code === 'F3' && !e.repeat) {
+        e.preventDefault();
+        st.toggleAlignmentDebug();
+      }
+      if (e.code === 'KeyT' && !e.repeat) {
+        st.toggleTopDownCamera();
+        if (store.getState().topDownCamera) releaseLock();
+      }
       if ((e.code === 'KeyH' || e.code === 'Digit1') && !e.repeat) triggerWaveEmote();
       if (e.code === 'KeyF' && !e.repeat) st.setSettings({ showFps: !st.settings.showFps });
     };
@@ -155,7 +163,7 @@ export function useGameInput() {
     const onLockChange = () => {
       const st = store.getState();
       if (!document.pointerLockElement) {
-        if (!intentionalUnlock && st.screen === 'playing' && !st.paused && !st.sign && !st.dialogue) {
+        if (!intentionalUnlock && st.screen === 'playing' && !st.paused && !st.sign && !st.dialogue && !st.topDownCamera) {
           st.setPaused(true);
           lastAutoPause = performance.now();
         }

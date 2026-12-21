@@ -1,23 +1,51 @@
 {
   "id": "siic-incubation",
   "name": "SRM Innovation and Incubation Centre (SIIC)",
-  "shortName": "Innovation & Incubation (SIIC)",
-  "zone": "Annexure I",
+  "shortName": "SIIC Incubation Centre",
+  "zone": "Annexure II",
   "category": "Academic Buildings",
-  "lat": 12.823474,
-  "lon": 80.040875,
-  "x": -252.0,
-  "z": 10.0,
-  "width": 28.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.822988,
+  "lon": 80.041652,
+  "x": -191.3,
+  "z": 48.7,
+  "width": 25.0,
+  "depth": 16.0,
+  "rotY": 3.0191,
   "floors": 4,
-  "floorLabel": "G + 3 Startup & DEI Hub",
-  "height": 15.2,
+  "floorLabel": "G + 3 Startup & Research Facility",
+  "height": 15.0,
+  "archPreset": "Research building",
   "archType": "glass_office",
   "palette": "cyanWhite",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -12.5,
+      -8.0
+    ],
+    [
+      12.5,
+      -8.0
+    ],
+    [
+      12.5,
+      -0.32
+    ],
+    [
+      -1.5,
+      -0.32
+    ],
+    [
+      -1.5,
+      8.0
+    ],
+    [
+      -12.5,
+      8.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Startup incubation & innovation facility near Clock Tower / BEL"
+  "notes": ""
 }

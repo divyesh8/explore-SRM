@@ -4,20 +4,72 @@
   "shortName": "Hi-Tech Block (G+6)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822847,
-  "lon": 80.044919,
-  "x": 64.0,
-  "z": 60.0,
-  "width": 42.0,
-  "depth": 24.0,
-  "rotY": 0.0,
+  "lat": 12.821509,
+  "lon": 80.040057,
+  "x": -316.0,
+  "z": 166.6,
+  "width": 46.0,
+  "depth": 25.0,
+  "rotY": 0.4114,
   "floors": 7,
   "floorLabel": "G + 6 (103,345 sq. ft.)",
-  "height": 26.5,
+  "height": 26.2,
+  "archPreset": "Academic block",
   "archType": "stepped_fins",
   "palette": "blueSilver",
+  "footprintShape": "H",
+  "footprint": [
+    [
+      -23.0,
+      -12.5
+    ],
+    [
+      -10.12,
+      -12.5
+    ],
+    [
+      -10.12,
+      -4.5
+    ],
+    [
+      10.12,
+      -4.5
+    ],
+    [
+      10.12,
+      -12.5
+    ],
+    [
+      23.0,
+      -12.5
+    ],
+    [
+      23.0,
+      12.5
+    ],
+    [
+      10.12,
+      12.5
+    ],
+    [
+      10.12,
+      4.5
+    ],
+    [
+      -10.12,
+      4.5
+    ],
+    [
+      -10.12,
+      12.5
+    ],
+    [
+      -23.0,
+      12.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 103345,
-  "notes": ""
+  "notes": "Verified Plus Code R2CQ+CH7 on College Road; major 7-storey 103,345 sq. ft. academic complex"
 }

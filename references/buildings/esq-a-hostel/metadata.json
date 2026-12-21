@@ -1,21 +1,41 @@
 {
   "id": "esq-a-hostel",
   "name": "ESQ Hostel Block A",
-  "shortName": "ESQ Hostel A",
+  "shortName": "ESQ Hostel A (G+4)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.826161,
-  "lon": 80.041259,
-  "x": -222.0,
-  "z": -204.0,
+  "lat": 12.82686,
+  "lon": 80.04846,
+  "x": 340.7,
+  "z": -259.7,
   "width": 24.0,
   "depth": 15.0,
-  "rotY": 0.0,
+  "rotY": 0.1267,
   "floors": 5,
-  "floorLabel": "G + 4 Quarters Hostel",
+  "floorLabel": "G + 4 Engineering Staff Quarters Hostel",
   "height": 17.5,
+  "archPreset": "Hostel",
   "archType": "hostel_midrise",
   "palette": "creamBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -12.0,
+      -7.5
+    ],
+    [
+      12.0,
+      -7.5
+    ],
+    [
+      12.0,
+      7.5
+    ],
+    [
+      -12.0,
+      7.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Partially verified",
   "officialSqFt": null,

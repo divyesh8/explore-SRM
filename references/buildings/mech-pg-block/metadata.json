@@ -1,23 +1,43 @@
 {
   "id": "mech-pg-block",
-  "name": "Mechanical PG Block",
-  "shortName": "Mechanical PG Block",
+  "name": "PG Block (Mechanical PG)",
+  "shortName": "PG Block (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821541,
-  "lon": 80.04387,
-  "x": -18.0,
-  "z": 164.0,
+  "lat": 12.821408,
+  "lon": 80.042187,
+  "x": -149.5,
+  "z": 174.6,
   "width": 18.0,
-  "depth": 14.0,
-  "rotY": 0.0,
+  "depth": 11.5,
+  "rotY": -0.7037,
   "floors": 4,
   "floorLabel": "G + 3 (7,487 sq. ft.)",
   "height": 14.8,
+  "archPreset": "Academic block",
   "archType": "glass_office",
   "palette": "creamBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -9.0,
+      -5.75
+    ],
+    [
+      9.0,
+      -5.75
+    ],
+    [
+      9.0,
+      5.75
+    ],
+    [
+      -9.0,
+      5.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 7487,
-  "notes": ""
+  "notes": "Official schedule: G+3, 7,487 sq. ft. compact postgraduate academic block"
 }

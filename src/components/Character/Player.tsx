@@ -47,7 +47,7 @@ export function Player() {
     if (!body || !collider || !kcc) return;
     const dt = Math.min(rawDt, 1 / 20);
     const store = useGameStore.getState();
-    const inOverlay = store.paused || Boolean(store.sign) || Boolean(store.dialogue);
+    const inOverlay = store.paused || Boolean(store.sign) || Boolean(store.dialogue) || store.topDownCamera;
     const enabled = playerState.controlsEnabled && !inOverlay;
     const m = motor.current;
     const firstPerson = store.cameraMode === 'first';
@@ -139,9 +139,10 @@ export function Player() {
       const v = visualRef.current.position;
       v.x = nx;
       v.z = nz;
+      const targetVisY = feetY + 0.065;
       const stepK = 1 - Math.exp(-(m.grounded ? 25 : 60) * dt);
-      v.y += (feetY - v.y) * stepK;
-      if (Math.abs(feetY - v.y) > 1) v.y = feetY;
+      v.y += (targetVisY - v.y) * stepK;
+      if (Math.abs(targetVisY - v.y) > 1) v.y = targetVisY;
       visualRef.current.rotation.y += angleDelta(visualRef.current.rotation.y, m.facing);
     }
 

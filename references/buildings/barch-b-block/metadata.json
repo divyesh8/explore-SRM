@@ -1,23 +1,51 @@
 {
   "id": "barch-b-block",
-  "name": "B.Arch 'B' Design Block",
-  "shortName": "B.Arch B Block",
+  "name": "B.Arch 'B' Studio Block",
+  "shortName": "B.Arch B Block (G+4)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826061,
-  "lon": 80.04433,
-  "x": 18.0,
-  "z": -196.0,
-  "width": 28.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.826585,
+  "lon": 80.044394,
+  "x": 23.0,
+  "z": -237.8,
+  "width": 25.0,
+  "depth": 17.5,
+  "rotY": 0.0531,
   "floors": 5,
   "floorLabel": "G + 4 (24,364 sq. ft.)",
   "height": 18.4,
+  "archPreset": "Academic block",
   "archType": "arch_studio",
   "palette": "brickConcrete",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -12.5,
+      -8.75
+    ],
+    [
+      12.5,
+      -8.75
+    ],
+    [
+      12.5,
+      -0.35
+    ],
+    [
+      -1.5,
+      -0.35
+    ],
+    [
+      -1.5,
+      8.75
+    ],
+    [
+      -12.5,
+      8.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 24364,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: separate Architecture Block - B (G+4, 24,364 sq. ft.)"
 }

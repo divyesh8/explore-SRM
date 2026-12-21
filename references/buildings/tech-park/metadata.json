@@ -1,23 +1,75 @@
 {
   "id": "tech-park",
-  "name": "SRM Tech Park (Tech Park 1)",
-  "shortName": "SRM Tech Park (G+15)",
+  "name": "SRM Tech Park \u2014 Tech Park I",
+  "shortName": "SRM Tech Park I (G+15)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.825132,
-  "lon": 80.044586,
-  "x": 38.0,
-  "z": -122.0,
-  "width": 64.0,
-  "depth": 40.0,
-  "rotY": 0.0,
+  "lat": 12.824718,
+  "lon": 80.045183,
+  "x": 84.6,
+  "z": -89.1,
+  "width": 60.0,
+  "depth": 36.0,
+  "rotY": 3.1007,
   "floors": 16,
   "floorLabel": "G + 15 (271,076 sq. ft.)",
   "height": 59.0,
+  "archPreset": "Technology tower",
   "archType": "tech_park_1",
   "palette": "yellowBluePink",
+  "footprintShape": "H",
+  "footprint": [
+    [
+      -30.0,
+      -18.0
+    ],
+    [
+      -13.2,
+      -18.0
+    ],
+    [
+      -13.2,
+      -6.48
+    ],
+    [
+      13.2,
+      -6.48
+    ],
+    [
+      13.2,
+      -18.0
+    ],
+    [
+      30.0,
+      -18.0
+    ],
+    [
+      30.0,
+      18.0
+    ],
+    [
+      13.2,
+      18.0
+    ],
+    [
+      13.2,
+      6.48
+    ],
+    [
+      -13.2,
+      6.48
+    ],
+    [
+      -13.2,
+      18.0
+    ],
+    [
+      -30.0,
+      18.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": 271076,
-  "notes": "Distinctive yellow-and-blue G+15 twin-atrium tower with pink architectural bands"
+  "notes": "Verified 12.82472 N, 80.04500 E; yellow/blue G+15 tower with pink horizontal bands & Ground Tech Park Canteen"
 }

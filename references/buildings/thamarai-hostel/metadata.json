@@ -1,21 +1,41 @@
 {
   "id": "thamarai-hostel",
-  "name": "Thamarai Women's Hostel (E-Block)",
-  "shortName": "Thamarai Hostel",
+  "name": "Thamarai Women's Hostel",
+  "shortName": "Thamarai Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820788,
-  "lon": 80.04625,
-  "x": 168.0,
-  "z": 224.0,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.820029,
+  "lon": 80.044414,
+  "x": 24.5,
+  "z": 284.4,
+  "width": 25.0,
+  "depth": 15.0,
+  "rotY": 0.0983,
   "floors": 7,
   "floorLabel": "G + 6 Women's Hostel",
   "height": 24.2,
+  "archPreset": "Hostel",
   "archType": "hostel_midrise",
   "palette": "pinkWhite",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -12.5,
+      -7.5
+    ],
+    [
+      12.5,
+      -7.5
+    ],
+    [
+      12.5,
+      7.5
+    ],
+    [
+      -12.5,
+      7.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

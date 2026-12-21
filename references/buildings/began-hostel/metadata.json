@@ -1,0 +1,43 @@
+{
+  "id": "began-hostel",
+  "name": "Began Men's Hostel",
+  "shortName": "Began Hostel (G+4)",
+  "zone": "Hostels",
+  "category": "Hostels",
+  "lat": 12.82444,
+  "lon": 80.049001,
+  "x": 383.0,
+  "z": -66.9,
+  "width": 26.0,
+  "depth": 15.5,
+  "rotY": 1.4624,
+  "floors": 5,
+  "floorLabel": "G + 4 Residential Hostel",
+  "height": 17.8,
+  "archPreset": "Hostel",
+  "archType": "hostel_midrise",
+  "palette": "creamGold",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -13.0,
+      -7.75
+    ],
+    [
+      13.0,
+      -7.75
+    ],
+    [
+      13.0,
+      7.75
+    ],
+    [
+      -13.0,
+      7.75
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Documented G+4 Began Hostel block in inner residential cluster"
+}

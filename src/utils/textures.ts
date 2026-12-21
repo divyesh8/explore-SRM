@@ -289,9 +289,9 @@ export function makeSignTexture(lines: string[], opts: { bg?: string; fg?: strin
   ctx.textBaseline = 'middle';
   const n = lines.length;
   lines.forEach((line, i) => {
-    const size = i === 0 ? Math.min(110, (w * 1.4) / Math.max(8, line.length)) : 54;
+    const size = i === 0 ? Math.min(96, (w * 1.18) / Math.max(8, line.length)) : Math.min(50, (w * 1.35) / Math.max(12, line.length));
     ctx.font = `${i === 0 ? '700' : '500'} ${size}px "Segoe UI", Arial, sans-serif`;
-    ctx.fillText(line, w / 2, (h - 22) * ((i + 1) / (n + 1)));
+    ctx.fillText(line, w / 2, (h - 22) * ((i + 1) / (n + 1)), w - 48);
   });
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;

@@ -1,23 +1,51 @@
 {
   "id": "mba-block",
   "name": "School of Management (MBA Block)",
-  "shortName": "MBA Block",
+  "shortName": "MBA Block (G+4)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.825107,
-  "lon": 80.04259,
-  "x": -118.0,
-  "z": -120.0,
-  "width": 38.0,
-  "depth": 22.0,
-  "rotY": 0.0,
+  "lat": 12.825564,
+  "lon": 80.042713,
+  "x": -108.4,
+  "z": -156.4,
+  "width": 40.0,
+  "depth": 25.0,
+  "rotY": -2.2295,
   "floors": 5,
   "floorLabel": "G + 4 (66,933 sq. ft.)",
   "height": 18.8,
+  "archPreset": "Academic block",
   "archType": "glass_office",
   "palette": "creamGold",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -20.0,
+      -12.5
+    ],
+    [
+      20.0,
+      -12.5
+    ],
+    [
+      20.0,
+      -0.5
+    ],
+    [
+      -2.4,
+      -0.5
+    ],
+    [
+      -2.4,
+      12.5
+    ],
+    [
+      -20.0,
+      12.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 66933,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: G+4, 66,933.34 sq. ft."
 }

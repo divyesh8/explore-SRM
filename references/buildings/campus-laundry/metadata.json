@@ -4,18 +4,38 @@
   "shortName": "Central Laundry",
   "zone": "Hostels",
   "category": "Facilities",
-  "lat": 12.821541,
-  "lon": 80.046813,
-  "x": 212.0,
-  "z": 164.0,
-  "width": 20.0,
-  "depth": 14.0,
-  "rotY": 0.0,
+  "lat": 12.823703,
+  "lon": 80.048782,
+  "x": 365.9,
+  "z": -8.2,
+  "width": 18.0,
+  "depth": 12.0,
+  "rotY": 0.1934,
   "floors": 2,
-  "floorLabel": "G + 1 Automated Laundry",
-  "height": 7.8,
+  "floorLabel": "G + 1 Automated Hostel Laundry",
+  "height": 7.6,
+  "archPreset": "Small administrative facility",
   "archType": "modern_lab",
   "palette": "sandBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -9.0,
+      -6.0
+    ],
+    [
+      9.0,
+      -6.0
+    ],
+    [
+      9.0,
+      6.0
+    ],
+    [
+      -9.0,
+      6.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Partially verified",
   "officialSqFt": null,

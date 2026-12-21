@@ -1,23 +1,43 @@
 {
   "id": "aquatic-complex",
-  "name": "SRM Aquatic Complex (Olympic Pool)",
-  "shortName": "Aquatic Complex",
+  "name": "Dr. T. R. Paarivendhar Aquatic Complex",
+  "shortName": "Aquatic Complex (Pool)",
   "zone": "Main Campus",
   "category": "Sports",
-  "lat": 12.826061,
-  "lon": 80.046096,
-  "x": 156.0,
-  "z": -196.0,
-  "width": 36.0,
-  "depth": 24.0,
-  "rotY": 0.0,
+  "lat": 12.823891,
+  "lon": 80.045349,
+  "x": 97.6,
+  "z": -23.2,
+  "width": 38.0,
+  "depth": 25.0,
+  "rotY": 0.3272,
   "floors": 1,
-  "floorLabel": "8-Lane Swimming Pool & Deck Canopy",
+  "floorLabel": "Olympic 8-Lane Swimming Pool & Spectator Deck",
   "height": 7.2,
+  "archPreset": "Cafeteria",
   "archType": "aquatic_pool",
   "palette": "cyanWhite",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -19.0,
+      -12.5
+    ],
+    [
+      19.0,
+      -12.5
+    ],
+    [
+      19.0,
+      12.5
+    ],
+    [
+      -19.0,
+      12.5
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "Verified ~12.8239 N, 80.0450-80.0455 E Olympic-standard swimming pool complex"
 }

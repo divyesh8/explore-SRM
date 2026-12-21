@@ -1,23 +1,59 @@
 {
   "id": "es-block",
-  "name": "Electrical Sciences Block (ESB)",
-  "shortName": "Electrical Sciences (ESB)",
+  "name": "Electrical Sciences Block (ES Block)",
+  "shortName": "Electrical Sciences (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822194,
-  "lon": 80.044919,
-  "x": 64.0,
-  "z": 112.0,
-  "width": 38.0,
-  "depth": 22.0,
-  "rotY": 0.0,
+  "lat": 12.822269,
+  "lon": 80.043792,
+  "x": -24.1,
+  "z": 106.0,
+  "width": 44.0,
+  "depth": 24.0,
+  "rotY": -0.5154,
   "floors": 4,
   "floorLabel": "G + 3 (55,483 sq. ft.)",
   "height": 15.6,
+  "archPreset": "Academic block",
   "archType": "courtyard_academic",
   "palette": "creamBlue",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -22.0,
+      -12.0
+    ],
+    [
+      22.0,
+      -12.0
+    ],
+    [
+      22.0,
+      12.0
+    ],
+    [
+      9.68,
+      12.0
+    ],
+    [
+      9.68,
+      -0.48
+    ],
+    [
+      -9.68,
+      -0.48
+    ],
+    [
+      -9.68,
+      12.0
+    ],
+    [
+      -22.0,
+      12.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 55483,
-  "notes": ""
+  "notes": "Official schedule: G+3, 55,483 sq. ft. U-courtyard electrical sciences block"
 }

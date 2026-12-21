@@ -1,3 +1,5 @@
+import { BUILDINGS, localToWorldXZ } from './campusMap';
+
 export interface CampusMission {
   id: string;
   title: string;
@@ -9,37 +11,37 @@ export const CAMPUS_MISSIONS: CampusMission[] = [
   {
     id: 'm-pink-gate-clock',
     title: 'Pink Arch Gate to Clock Tower',
-    description: 'Walk east through the pink-and-white SRM Main Arch Gate past Vendhar Square to the Clock Tower roundabout.',
+    description: 'Walk from SRM Main Arch Gate along College Road past Hi-Tech & Main Block to the Clock Tower roundabout.',
     targetLandmarkId: 'clock-tower',
   },
   {
     id: 'm-ub-canteen',
     title: 'University Building (G+15) & Canteen',
-    description: 'Enter the distinctive 15-storey University Building atrium and visit its Ground Floor Canteen.',
+    description: 'Enter the 15-storey University Building in Annexure II and visit its Ground Floor Canteen.',
     targetLandmarkId: 'university-building',
   },
   {
     id: 'm-standalone-library',
     title: 'SRM Central Library',
-    description: 'Walk east of University Building to enter the standalone glazed SRM Central Library reading hall.',
+    description: 'Walk a short distance from University Building to explore the standalone glazed SRM Central Library.',
     targetLandmarkId: 'central-library',
   },
   {
     id: 'm-java-food-court',
     title: 'Java Food Court',
-    description: 'Explore the 20-stall open-air Java Green Food Court near the Clock Tower.',
+    description: 'Explore the multi-stall open-air Java Green Food Court right beside the Clock Tower roundabout.',
     targetLandmarkId: 'java-food-court',
   },
   {
     id: 'm-tech-parks',
-    title: 'Tech Park 1 & Orange Tech Park 2',
-    description: 'Reach Annexure I to visit the yellow-blue-pink G+15 SRM Tech Park and adjacent orange Tech Park 2.',
+    title: 'Tech Park I & Orange Tech Park II',
+    description: 'Head north into Annexure I to visit SRM Tech Park I (with Tech Park Canteen) and separate orange Tech Park II.',
     targetLandmarkId: 'tech-park',
   },
   {
     id: 'm-hangars',
     title: 'Engineering Hangars',
-    description: 'Inspect the wide-span Mechanical & Aerospace Engineering Hangars in Main Campus.',
+    description: 'Inspect the wide-span Mechanical & Aerospace Engineering Hangars along the Main Campus workshop road.',
     targetLandmarkId: 'aerospace-hangar',
   },
 ];
@@ -51,15 +53,22 @@ export interface CollectibleDef {
   position: [number, number, number];
 }
 
+function bLocal(id: string, lx: number, y: number, lz: number): [number, number, number] {
+  const b = BUILDINGS.find((s) => s.id === id);
+  if (!b) return [0, y, 0];
+  const [wx, wz] = localToWorldXZ(b.position[0], b.position[2], b.rotY, lx, lz);
+  return [wx, y, wz];
+}
+
 export const CAMPUS_COLLECTIBLES: CollectibleDef[] = [
-  { id: 'col-potheri', name: 'Potheri Suburban Rail Pass', hint: 'On Potheri Station East Platform', position: [-523.5, 1.85, 136] },
-  { id: 'col-vendhar', name: 'Vendhar Square Emblem', hint: 'Under the Vendhar Square courtyard pergola', position: [-356, 1.15, 108] },
-  { id: 'col-java', name: 'Java Green Brass Davara', hint: 'Inside Java Food Court open dining courtyard', position: [-254, 1.15, 112] },
-  { id: 'col-library', name: 'Golden Library RFID Card', hint: 'Inside the standalone SRM Central Library', position: [-134, 1.35, 86] },
-  { id: 'col-audi', name: 'Milan Convocation Crest', hint: 'Inside Dr. T. P. Ganesan Auditorium Foyer', position: [-78, 1.55, -18] },
-  { id: 'col-tp1', name: 'Tech Park AI Core', hint: 'Inside SRM Tech Park Skylit Central Atrium', position: [38, 1.35, -116] },
-  { id: 'col-aero', name: 'Aerospace Wing Pin', hint: 'Beside the trainer aircraft in the Aerospace Hangar', position: [146, 1.25, 158] },
-  { id: 'col-aquatic', name: 'Aquatic Championship Medal', hint: 'On the SRM Aquatic Complex pool deck', position: [156, 1.2, -181] },
+  { id: 'col-potheri', name: 'Potheri Suburban Rail Pass', hint: 'On Potheri Station Platform 1', position: bLocal('potheri-station', 0, 1.85, 7.2) },
+  { id: 'col-vendhar', name: 'Vendhar Square Emblem', hint: 'Inside the Vendhar Square food courtyard', position: bLocal('vendhar-square', 0, 1.15, 3.5) },
+  { id: 'col-java', name: 'Java Green Brass Davara', hint: 'Inside Java Food Court open dining pavilion', position: bLocal('java-food-court', 0, 1.15, 4.0) },
+  { id: 'col-library', name: 'Golden Library RFID Card', hint: 'Inside the standalone SRM Central Library', position: bLocal('central-library', 0, 1.35, 3.5) },
+  { id: 'col-audi', name: 'Milan Convocation Crest', hint: 'Inside Dr. T. P. Ganesan Auditorium Foyer', position: bLocal('tp-ganesan-auditorium', 0, 1.55, 14.5) },
+  { id: 'col-tp1', name: 'Tech Park AI Core', hint: 'Inside SRM Tech Park I Skylit Central Atrium', position: bLocal('tech-park', 0, 1.35, 5.0) },
+  { id: 'col-aero', name: 'Aerospace Wing Pin', hint: 'Beside the trainer aircraft in the Aerospace Hangar', position: bLocal('aerospace-hangar', 0, 1.25, 6.0) },
+  { id: 'col-aquatic', name: 'Aquatic Championship Medal', hint: 'On Dr. T. R. Paarivendhar Aquatic Complex pool deck', position: bLocal('aquatic-complex', 0, 1.2, 10.6) },
 ];
 
 export interface DailyChallengeSummary {

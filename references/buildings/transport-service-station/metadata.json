@@ -4,18 +4,38 @@
   "shortName": "Transport Service Station",
   "zone": "Medical & Facilities",
   "category": "Transport",
-  "lat": 12.825458,
-  "lon": 80.047683,
-  "x": 280.0,
-  "z": -148.0,
-  "width": 36.0,
-  "depth": 22.0,
-  "rotY": 0.0,
+  "lat": 12.820257,
+  "lon": 80.047581,
+  "x": 272.0,
+  "z": 266.3,
+  "width": 34.0,
+  "depth": 20.0,
+  "rotY": 1.7173,
   "floors": 1,
-  "floorLabel": "Fleet Maintenance Bay",
-  "height": 7.5,
+  "floorLabel": "University Fleet Maintenance Bay",
+  "height": 7.4,
+  "archPreset": "Industrial hangar",
   "archType": "sawtooth_workshop",
   "palette": "transit",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -17.0,
+      -10.0
+    ],
+    [
+      17.0,
+      -10.0
+    ],
+    [
+      17.0,
+      10.0
+    ],
+    [
+      -17.0,
+      10.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Partially verified",
   "officialSqFt": null,

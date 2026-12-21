@@ -1,21 +1,49 @@
 {
   "id": "manoranjitham-hostel",
   "name": "Manoranjitham Hostel (K-Block)",
-  "shortName": "Manoranjitham Hostel",
+  "shortName": "Manoranjitham Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820788,
-  "lon": 80.045303,
-  "x": 94.0,
-  "z": 224.0,
-  "width": 30.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.819533,
+  "lon": 80.044276,
+  "x": 13.8,
+  "z": 324.0,
+  "width": 28.0,
+  "depth": 16.5,
+  "rotY": -3.0433,
   "floors": 10,
   "floorLabel": "G + 9 Hostel",
   "height": 34.0,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "ochre",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -14.0,
+      -8.25
+    ],
+    [
+      14.0,
+      -8.25
+    ],
+    [
+      14.0,
+      -0.33
+    ],
+    [
+      -1.68,
+      -0.33
+    ],
+    [
+      -1.68,
+      8.25
+    ],
+    [
+      -14.0,
+      8.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { CylinderCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { isOccupied } from '../../data/campusMap';
+import { isOccupied, localToWorldXZ, ORIENTED_GREEN_ZONES, ROAD_SEGMENTS, ROUNDABOUTS, WORLD_BOUNDS } from '../../data/campusMap';
 import { SOFT_COLLISION } from '../../game/PhysicsManager';
 import { useGameStore } from '../../store/gameStore';
 
@@ -94,47 +94,86 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
   const shadowsOn = graphics !== 'low';
 
   const { palms, shadeTrees, bushes } = useMemo(() => {
-    const rand = seeded(2028);
+    const rand = seeded(2031);
     const palmList: TreePlacement[] = [];
+    const bushList: TreePlacement[] = [];
 
     const tryAddPalm = (x: number, z: number) => {
-      if (!isOccupied(x, z, 1.2)) {
+      if (!isOccupied(x, z, 1.4) && !palmList.some((p) => Math.hypot(p.x - x, p.z - z) < 12)) {
         palmList.push({ x, z, scale: 0.94 + rand() * 0.18, rot: rand() * 6.28 });
       }
     };
 
-    // Royal Palms along Entrance Avenue & Central Boulevard verges (strictly checked against isOccupied!)
-    for (let x = -456; x <= 220; x += 18) {
-      tryAddPalm(x, 124.8);
-      tryAddPalm(x, 147.2);
+    // Royal Palms & Median Shrubs placed cleanly along the true diagonal/curved median avenues!
+    for (const seg of ROAD_SEGMENTS) {
+      if (!seg.median || seg.length < 36) continue;
+      const ux = (seg.x2 - seg.x1) / seg.length;
+      const uz = (seg.z2 - seg.z1) / seg.length;
+      const nx = -uz;
+      const nz = ux;
+      const vergeOffset = seg.width * 0.5 + 3.8;
+      const pCount = Math.floor((seg.length - 20) / 24);
+      for (let i = 1; i <= pCount; i++) {
+        const d = 10 + i * 24;
+        const bx = seg.x1 + ux * d;
+        const bz = seg.z1 + uz * d;
+        tryAddPalm(bx + nx * vergeOffset, bz + nz * vergeOffset);
+        tryAddPalm(bx - nx * vergeOffset, bz - nz * vergeOffset);
+      }
+      // Planted median shrubs on raised central kerb
+      const sCount = Math.floor((seg.length - 26) / 9);
+      for (let i = 0; i <= sCount; i++) {
+        const d = 13 + i * 9;
+        const sx = seg.x1 + ux * d;
+        const sz = seg.z1 + uz * d;
+        if (!ROUNDABOUTS.some((rb) => Math.hypot(sx - rb.x, sz - rb.z) < rb.outerR + 3)) {
+          bushList.push({ x: sx, z: sz, scale: 0.82, rot: rand() * 6.28 });
+        }
+      }
     }
-    // Tech Park Boulevard palms
-    for (let x = -160; x <= 175; x += 18) {
-      tryAddPalm(x, -90.5);
-      tryAddPalm(x, -73.5);
+
+    // Ring of shrubs around Clock Tower Roundabout central island
+    const clockRb = ROUNDABOUTS.find((rb) => rb.id === 'clock-tower-roundabout');
+    if (clockRb) {
+      for (let a = 0; a < 12; a++) {
+        const ang = (a / 12) * Math.PI * 2;
+        bushList.push({
+          x: clockRb.x + Math.cos(ang) * (clockRb.innerR - 0.5),
+          z: clockRb.z + Math.sin(ang) * (clockRb.innerR - 0.5),
+          scale: 0.86,
+          rot: ang,
+        });
+      }
     }
 
     const shadeList: TreePlacement[] = [];
-    const targetTrees = graphics === 'low' ? 65 : graphics === 'medium' ? 115 : 165;
-    let tries = 0;
-    while (shadeList.length < targetTrees && tries < 2200) {
-      tries++;
-      const x = -465 + rand() * 810;
-      const z = -265 + rand() * 540;
-      if (isOccupied(x, z, 3.8)) continue;
-      if (shadeList.some((t) => Math.hypot(t.x - x, t.z - z) < 12)) continue;
-      if (palmList.some((t) => Math.hypot(t.x - x, t.z - z) < 6)) continue;
-      shadeList.push({ x, z, scale: 0.9 + rand() * 0.4, rot: rand() * Math.PI * 2 });
+
+    // Landscaped shade trees inside SRM Campus Park (keeping the crossing 2.6m stone footpaths clear!)
+    const park = ORIENTED_GREEN_ZONES.find((g) => g.id === 'campus-park');
+    if (park) {
+      for (const [lx, lz] of [
+        [-15, -9], [-15, 9], [15, -9], [15, 9],
+        [-7, -9], [7, -9], [-7, 9], [7, 9],
+      ] as const) {
+        const [tx, tz] = localToWorldXZ(park.x, park.z, park.rotY, lx, lz);
+        if (!isOccupied(tx, tz, 1.5)) {
+          shadeList.push({ x: tx, z: tz, scale: 1.0 + rand() * 0.25, rot: rand() * Math.PI * 2 });
+        }
+      }
     }
 
-    // Planted median shrubs (never on asphalt carriageways)
-    const bushList: TreePlacement[] = [];
-    for (let x = -452; x <= -310; x += 6) bushList.push({ x, z: 136, scale: 0.85, rot: rand() * 6.28 });
-    for (let x = -260; x <= -30; x += 7) bushList.push({ x, z: 136, scale: 0.85, rot: rand() * 6.28 });
-    for (let x = -6; x <= 178; x += 7) bushList.push({ x, z: 136, scale: 0.85, rot: rand() * 6.28 });
-    for (let a = 0; a < 12; a++) {
-      const ang = (a / 12) * Math.PI * 2;
-      bushList.push({ x: -285 + Math.cos(ang) * 7.8, z: 136 + Math.sin(ang) * 7.8, scale: 0.88, rot: ang });
+    const targetTrees = graphics === 'low' ? 75 : graphics === 'medium' ? 130 : 185;
+    let tries = 0;
+    const bw = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1 - 40;
+    const bd = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1 - 40;
+    while (shadeList.length < targetTrees && tries < 2800) {
+      tries++;
+      const x = WORLD_BOUNDS.x1 + 20 + rand() * bw;
+      const z = WORLD_BOUNDS.z1 + 20 + rand() * bd;
+      if (isOccupied(x, z, 3.8)) continue;
+      if (shadeList.some((t) => Math.hypot(t.x - x, t.z - z) < 13)) continue;
+      if (palmList.some((t) => Math.hypot(t.x - x, t.z - z) < 7)) continue;
+      shadeList.push({ x, z, scale: 0.9 + rand() * 0.38, rot: rand() * Math.PI * 2 });
     }
 
     return { palms: palmList, shadeTrees: shadeList, bushes: bushList };
@@ -199,10 +238,10 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
       {includePhysics && (
         <RigidBody type="fixed" colliders={false}>
           {palms.map((t, i) => (
-            <CylinderCollider key={`p-${i}`} args={[2.2, 0.26 * t.scale]} position={[t.x, 2.2, t.z]} collisionGroups={SOFT_COLLISION} />
+            <CylinderCollider key={`p-${i}`} args={[3.5, 0.28]} position={[t.x, 3.5, t.z]} collisionGroups={SOFT_COLLISION} />
           ))}
           {shadeTrees.map((t, i) => (
-            <CylinderCollider key={`s-${i}`} args={[1.8, 0.34 * t.scale]} position={[t.x, 1.8, t.z]} collisionGroups={SOFT_COLLISION} />
+            <CylinderCollider key={`s-${i}`} args={[2.0, 0.38]} position={[t.x, 2.0, t.z]} collisionGroups={SOFT_COLLISION} />
           ))}
         </RigidBody>
       )}

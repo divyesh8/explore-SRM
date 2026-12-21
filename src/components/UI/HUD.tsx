@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { LANDMARKS } from '../../data/landmarks';
+import { worldToGeo } from '../../data/campusCoordinates';
+import { LANDMARKS } from '../../data/campusLandmarks';
 import { CAMPUS_COLLECTIBLES, CAMPUS_MISSIONS, getDailyChallenges } from '../../data/missions';
-import { triggerWaveEmote } from '../../game/GameManager';
+import { playerState, triggerWaveEmote } from '../../game/GameManager';
 import { isTouchDevice } from '../../game/input';
 import { releaseLock, requestLock } from '../../hooks/useGameInput';
 import { useGameStore } from '../../store/gameStore';
@@ -53,6 +54,10 @@ export function HUD() {
   const setNavTarget = useGameStore((s) => s.setNavTarget);
   const cameraMode = useGameStore((s) => s.cameraMode);
   const toggleCameraMode = useGameStore((s) => s.toggleCameraMode);
+  const alignmentDebug = useGameStore((s) => s.alignmentDebug);
+  const toggleAlignmentDebug = useGameStore((s) => s.toggleAlignmentDebug);
+  const topDownCamera = useGameStore((s) => s.topDownCamera);
+  const toggleTopDownCamera = useGameStore((s) => s.toggleTopDownCamera);
   const timeOfDay = useGameStore((s) => s.settings.timeOfDay);
   const showFps = useGameStore((s) => s.settings.showFps);
   const paused = useGameStore((s) => s.paused);
@@ -61,7 +66,19 @@ export function HUD() {
 
   const [locked, setLocked] = useState(Boolean(document.pointerLockElement));
   const [missionsOpen, setMissionsOpen] = useState(false);
+  const [coordsTick, setCoordsTick] = useState({ x: 0, z: 0, lat: 12.8236, lon: 80.0441 });
   const touch = isTouchDevice();
+
+  useEffect(() => {
+    if (!alignmentDebug && !topDownCamera) return;
+    const id = window.setInterval(() => {
+      const px = playerState.position.x;
+      const pz = playerState.position.z;
+      const g = worldToGeo(px, pz);
+      setCoordsTick({ x: Math.round(px), z: Math.round(pz), lat: g.lat, lon: g.lon });
+    }, 200);
+    return () => window.clearInterval(id);
+  }, [alignmentDebug, topDownCamera]);
 
   useEffect(() => {
     const onLock = () => setLocked(Boolean(document.pointerLockElement));
@@ -192,6 +209,26 @@ export function HUD() {
               <FpsBadge />
             </div>
           )}
+
+          {(alignmentDebug || topDownCamera) && (
+            <div className="pointer-events-auto rounded-xl border border-cyan-400/50 bg-slate-950/90 px-3 py-2 font-mono text-[10px] text-cyan-100 shadow-lg backdrop-blur">
+              <div className="flex items-center justify-between font-bold text-cyan-300">
+                <span>ALIGNMENT INSPECTOR</span>
+                <span className="text-amber-300">NORTH ↑ (-Z)</span>
+              </div>
+              <div className="mt-1 text-slate-200">
+                Player: ({coordsTick.x}m, {coordsTick.z}m) • {coordsTick.lat.toFixed(5)}°N, {coordsTick.lon.toFixed(5)}°E
+              </div>
+              <div className="mt-1 text-[9px] text-slate-400">
+                Cyan: Roads • Yellow: Footprints • Orange: BBox • Green: Entrance Dir • Pink: Wall
+              </div>
+              {topDownCamera && (
+                <div className="mt-1 text-[9px] text-amber-200">
+                  Top-Down Mode: WASD pan • Scroll zoom • T exit
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Top-Center Discovery & Mission Toasts */}
@@ -237,6 +274,33 @@ export function HUD() {
               title="Switch Camera Perspective (V)"
             >
               {cameraMode === 'third' ? '3rd [V]' : '1st [V]'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                toggleTopDownCamera();
+                if (!topDownCamera) releaseLock();
+              }}
+              className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur transition ${
+                topDownCamera
+                  ? 'border-cyan-400 bg-cyan-500/25 text-cyan-100'
+                  : 'border-white/15 bg-slate-950/75 text-slate-200 hover:border-cyan-400/60'
+              }`}
+              title="Top-Down Alignment Inspection Camera (T)"
+            >
+              Top [T]
+            </button>
+            <button
+              type="button"
+              onClick={toggleAlignmentDebug}
+              className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur transition ${
+                alignmentDebug
+                  ? 'border-cyan-400 bg-cyan-500/25 text-cyan-100'
+                  : 'border-white/15 bg-slate-950/75 text-slate-200 hover:border-cyan-400/60'
+              }`}
+              title="Toggle Alignment Debug Overlay (F3)"
+            >
+              Grid [F3]
             </button>
             <button
               type="button"

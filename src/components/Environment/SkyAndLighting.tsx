@@ -88,6 +88,7 @@ const SHADOW_RES: Record<GraphicsQuality, number> = {
 export function SkyAndLighting({ followPlayer = true }: { followPlayer?: boolean }) {
   const timeOfDay = useGameStore((s) => s.settings.timeOfDay);
   const graphics = useGameStore((s) => s.settings.graphics);
+  const topDownCamera = useGameStore((s) => s.topDownCamera);
   const preset = PRESETS[timeOfDay];
 
   const sunRef = useRef<THREE.DirectionalLight>(null);
@@ -109,8 +110,10 @@ export function SkyAndLighting({ followPlayer = true }: { followPlayer?: boolean
 
   return (
     <>
-      <color attach="background" args={[preset.fogColor]} />
-      <fog attach="fog" args={[preset.fogColor, preset.fogNear, graphics === 'low' ? preset.fogFar * 0.8 : preset.fogFar]} />
+      <color attach="background" args={[topDownCamera ? '#162018' : preset.fogColor]} />
+      {!topDownCamera && (
+        <fog attach="fog" args={[preset.fogColor, preset.fogNear, graphics === 'low' ? preset.fogFar * 0.8 : preset.fogFar]} />
+      )}
 
       <Sky
         distance={4500}

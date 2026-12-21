@@ -1,0 +1,43 @@
+{
+  "id": "campus-gymnasium",
+  "name": "SRM Central Student Gymnasium",
+  "shortName": "Campus Gymnasium",
+  "zone": "Main Campus",
+  "category": "Sports",
+  "lat": 12.823673,
+  "lon": 80.047299,
+  "x": 250.0,
+  "z": -5.8,
+  "width": 20.0,
+  "depth": 14.0,
+  "rotY": -0.2366,
+  "floors": 2,
+  "floorLabel": "G + 1 Strength & Conditioning Gym",
+  "height": 8.0,
+  "archPreset": "Small administrative facility",
+  "archType": "modern_lab",
+  "palette": "sandBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -10.0,
+      -7.0
+    ],
+    [
+      10.0,
+      -7.0
+    ],
+    [
+      10.0,
+      7.0
+    ],
+    [
+      -10.0,
+      7.0
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "Partially verified",
+  "officialSqFt": null,
+  "notes": ""
+}

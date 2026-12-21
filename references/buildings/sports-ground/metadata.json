@@ -1,23 +1,43 @@
 {
   "id": "sports-ground",
-  "name": "SRM Main Sports Ground & Stadium Bleachers",
-  "shortName": "Sports Ground",
+  "name": "SRM Sports Ground Pavilion & Covered Bleachers",
+  "shortName": "Sports Ground Pavilion",
   "zone": "Main Campus",
   "category": "Sports",
-  "lat": 12.82365,
-  "lon": 80.045968,
-  "x": 146.0,
-  "z": -4.0,
-  "width": 62.0,
-  "depth": 46.0,
-  "rotY": 0.0,
+  "lat": 12.822364,
+  "lon": 80.046363,
+  "x": 176.9,
+  "z": 98.5,
+  "width": 34.0,
+  "depth": 11.0,
+  "rotY": -0.2608,
   "floors": 1,
-  "floorLabel": "Football/Athletics Turf & Covered Stand",
-  "height": 18.5,
-  "archType": "sports_arena",
+  "floorLabel": "Athletics & Football Field Grandstand",
+  "height": 8.8,
+  "archPreset": "Small administrative facility",
+  "archType": "sports_pavilion",
   "palette": "park",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -17.0,
+      -5.5
+    ],
+    [
+      17.0,
+      -5.5
+    ],
+    [
+      17.0,
+      5.5
+    ],
+    [
+      -17.0,
+      5.5
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "Perimeter pavilion overlooking the open Sports Ground field"
 }

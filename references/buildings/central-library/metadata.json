@@ -1,23 +1,59 @@
 {
   "id": "central-library",
-  "name": "SRM Central Library Building",
-  "shortName": "Central Library",
+  "name": "SRM Central Library",
+  "shortName": "SRM Library (G+3)",
   "zone": "Annexure II",
   "category": "Landmarks",
-  "lat": 12.822571,
-  "lon": 80.042385,
-  "x": -134.0,
-  "z": 82.0,
-  "width": 32.0,
-  "depth": 26.0,
-  "rotY": 0.0,
+  "lat": 12.823462,
+  "lon": 80.042862,
+  "x": -96.8,
+  "z": 11.0,
+  "width": 34.0,
+  "depth": 25.0,
+  "rotY": -0.1225,
   "floors": 4,
-  "floorLabel": "G + 3 Standalone Library",
+  "floorLabel": "G + 3 Standalone Central Library",
   "height": 16.8,
+  "archPreset": "Academic block",
   "archType": "central_library",
   "palette": "libraryGlass",
+  "footprintShape": "T",
+  "footprint": [
+    [
+      -17.0,
+      -12.5
+    ],
+    [
+      17.0,
+      -12.5
+    ],
+    [
+      17.0,
+      -1.0
+    ],
+    [
+      7.14,
+      -1.0
+    ],
+    [
+      7.14,
+      12.5
+    ],
+    [
+      -7.14,
+      12.5
+    ],
+    [
+      -7.14,
+      -1.0
+    ],
+    [
+      -17.0,
+      -1.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Recognizable separate glazed library structure a short walk east of University Building"
+  "notes": "Verified Plus Code R2FR+CXX; standalone library a short walk (~65m) ESE of University Building"
 }

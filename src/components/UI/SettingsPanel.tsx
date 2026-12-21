@@ -3,6 +3,10 @@ import { useGameStore, type GraphicsQuality, type TimeOfDay } from '../../store/
 export function SettingsPanel({ onClose }: { onClose?: () => void }) {
   const settings = useGameStore((s) => s.settings);
   const setSettings = useGameStore((s) => s.setSettings);
+  const alignmentDebug = useGameStore((s) => s.alignmentDebug);
+  const toggleAlignmentDebug = useGameStore((s) => s.toggleAlignmentDebug);
+  const topDownCamera = useGameStore((s) => s.topDownCamera);
+  const toggleTopDownCamera = useGameStore((s) => s.toggleTopDownCamera);
 
   const graphicsOpts: { id: GraphicsQuality; label: string; hint: string }[] = [
     { id: 'low', label: 'Low', hint: 'Integrated GPUs • No dynamic shadows' },
@@ -135,6 +139,39 @@ export function SettingsPanel({ onClose }: { onClose?: () => void }) {
             <span>Show FPS Counter</span>
             <span className="font-bold">{settings.showFps ? 'ON' : 'OFF'}</span>
           </button>
+        </div>
+
+        {/* Developer Alignment Inspection Settings (Phase 9) */}
+        <div className="border-t border-white/10 pt-3.5">
+          <div className="text-[11px] font-bold tracking-wider text-cyan-300 uppercase">
+            Developer Alignment Inspection
+          </div>
+          <p className="mt-0.5 text-[11px] text-slate-400">
+            Verify WGS84 coordinates, road centrelines, footprints, bounding boxes & orientations
+          </p>
+          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={toggleAlignmentDebug}
+              className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-medium transition ${
+                alignmentDebug ? 'border-cyan-400/70 bg-cyan-400/15 text-cyan-100' : 'border-white/10 bg-white/5 text-slate-300'
+              }`}
+            >
+              <span>Alignment Debug [F3]</span>
+              <span className="font-bold">{alignmentDebug ? 'ON' : 'OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTopDownCamera}
+              className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-medium transition ${
+                topDownCamera ? 'border-cyan-400/70 bg-cyan-400/15 text-cyan-100' : 'border-white/10 bg-white/5 text-slate-300'
+              }`}
+            >
+              <span>Top-Down View [T]</span>
+              <span className="font-bold">{topDownCamera ? 'ON' : 'OFF'}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

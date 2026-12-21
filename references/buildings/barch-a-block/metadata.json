@@ -1,23 +1,43 @@
 {
   "id": "barch-a-block",
-  "name": "B.Arch 'A' Studio Block",
-  "shortName": "B.Arch A Block",
+  "name": "B.Arch 'A' Design Studio Block",
+  "shortName": "B.Arch A Block (G+5)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826061,
-  "lon": 80.043818,
-  "x": -22.0,
-  "z": -196.0,
-  "width": 26.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.826543,
+  "lon": 80.043825,
+  "x": -21.5,
+  "z": -234.4,
+  "width": 22.0,
+  "depth": 15.5,
+  "rotY": 0.0531,
   "floors": 6,
   "floorLabel": "G + 5 (20,726 sq. ft.)",
   "height": 21.8,
+  "archPreset": "Academic block",
   "archType": "arch_studio",
   "palette": "terracottaCream",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -11.0,
+      -7.75
+    ],
+    [
+      11.0,
+      -7.75
+    ],
+    [
+      11.0,
+      7.75
+    ],
+    [
+      -11.0,
+      7.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 20726,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: separate Architecture Block - A (G+5, 20,726 sq. ft.)"
 }

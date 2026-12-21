@@ -1,23 +1,43 @@
 {
   "id": "abdul-kalam-block",
   "name": "Dr. A.P.J. Abdul Kalam Block",
-  "shortName": "Dr. Abdul Kalam Block",
+  "shortName": "Dr. Abdul Kalam Block (G+1)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822922,
-  "lon": 80.045661,
-  "x": 122.0,
-  "z": 54.0,
-  "width": 20.0,
-  "depth": 14.0,
-  "rotY": 0.0,
+  "lat": 12.822061,
+  "lon": 80.042593,
+  "x": -117.8,
+  "z": 122.6,
+  "width": 18.0,
+  "depth": 12.0,
+  "rotY": -2.6699,
   "floors": 2,
   "floorLabel": "G + 1 (4,470 sq. ft.)",
-  "height": 8.4,
+  "height": 8.2,
+  "archPreset": "Laboratory",
   "archType": "modern_lab",
   "palette": "creamBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -9.0,
+      -6.0
+    ],
+    [
+      9.0,
+      -6.0
+    ],
+    [
+      9.0,
+      6.0
+    ],
+    [
+      -9.0,
+      6.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 4470,
-  "notes": ""
+  "notes": "Official schedule: G+1, 4,470 sq. ft. low-rise institutional structure"
 }

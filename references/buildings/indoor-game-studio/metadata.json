@@ -4,18 +4,38 @@
   "shortName": "Indoor Game Studio",
   "zone": "Main Campus",
   "category": "Sports",
-  "lat": 12.826061,
-  "lon": 80.045533,
-  "x": 112.0,
-  "z": -196.0,
-  "width": 28.0,
-  "depth": 20.0,
-  "rotY": 0.0,
+  "lat": 12.823811,
+  "lon": 80.04685,
+  "x": 214.9,
+  "z": -16.8,
+  "width": 26.0,
+  "depth": 18.0,
+  "rotY": -0.2366,
   "floors": 2,
-  "floorLabel": "Indoor Courts & Fitness Hall",
+  "floorLabel": "Indoor Courts & Table Tennis Hall",
   "height": 10.5,
+  "archPreset": "Industrial hangar",
   "archType": "barrel_hangar",
   "palette": "creamGold",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -13.0,
+      -9.0
+    ],
+    [
+      13.0,
+      -9.0
+    ],
+    [
+      13.0,
+      9.0
+    ],
+    [
+      -13.0,
+      9.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Partially verified",
   "officialSqFt": null,

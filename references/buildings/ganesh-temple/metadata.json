@@ -4,20 +4,56 @@
   "shortName": "Ganesh Temple",
   "zone": "Transit & Frontage",
   "category": "Facilities",
-  "lat": 12.821541,
-  "lon": 80.038572,
-  "x": -432.0,
-  "z": 164.0,
-  "width": 14.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.820514,
+  "lon": 80.038128,
+  "x": -466.7,
+  "z": 245.8,
+  "width": 15.0,
+  "depth": 13.0,
+  "rotY": -2.1872,
   "floors": 1,
-  "floorLabel": "Dravidian Gopuram Shrine",
-  "height": 10.2,
+  "floorLabel": "Dravidian Pillared Shrine & Gopuram",
+  "height": 10.0,
+  "archPreset": "Small administrative facility",
   "archType": "temple_gopuram",
   "palette": "temple",
+  "footprintShape": "T",
+  "footprint": [
+    [
+      -7.5,
+      -6.5
+    ],
+    [
+      7.5,
+      -6.5
+    ],
+    [
+      7.5,
+      -0.52
+    ],
+    [
+      3.15,
+      -0.52
+    ],
+    [
+      3.15,
+      6.5
+    ],
+    [
+      -3.15,
+      6.5
+    ],
+    [
+      -3.15,
+      -0.52
+    ],
+    [
+      -7.5,
+      -0.52
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Traditional South Indian pillared mandapam & stepped gopuram near entrance"
+  "notes": "Traditional South Indian pillared mandapam & gopuram near Main Arch Gate"
 }

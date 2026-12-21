@@ -1,23 +1,43 @@
 {
   "id": "mechanical-hangar",
   "name": "Mechanical Engineering Hangar",
-  "shortName": "Mechanical Hangar",
+  "shortName": "Mechanical Hangar (G+1)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821541,
-  "lon": 80.045431,
-  "x": 104.0,
-  "z": 164.0,
-  "width": 34.0,
-  "depth": 22.0,
-  "rotY": 0.0,
+  "lat": 12.820662,
+  "lon": 80.043313,
+  "x": -61.5,
+  "z": 234.0,
+  "width": 45.0,
+  "depth": 24.0,
+  "rotY": -2.7993,
   "floors": 2,
-  "floorLabel": "G + 1 Barrel-Vault Workshop (28,554 sq. ft.)",
+  "floorLabel": "G + 1 Industrial Workshop (28,554 sq. ft.)",
   "height": 11.5,
+  "archPreset": "Industrial hangar",
   "archType": "barrel_hangar",
   "palette": "hangarBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -22.5,
+      -12.0
+    ],
+    [
+      22.5,
+      -12.0
+    ],
+    [
+      22.5,
+      12.0
+    ],
+    [
+      -22.5,
+      12.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": 28554,
-  "notes": "Large-span curved industrial engineering workshop hangar with high bay doors"
+  "notes": "Wide-span barrel-vault industrial workshop hangar with high rolling bay doors"
 }

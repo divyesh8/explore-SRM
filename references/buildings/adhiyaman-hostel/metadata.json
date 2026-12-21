@@ -1,21 +1,41 @@
 {
   "id": "adhiyaman-hostel",
   "name": "Adhiyaman Men's Hostel",
-  "shortName": "Adhiyaman Hostel",
+  "shortName": "Adhiyaman Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820562,
-  "lon": 80.040978,
-  "x": -244.0,
-  "z": 242.0,
-  "width": 32.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.819189,
+  "lon": 80.042135,
+  "x": -153.6,
+  "z": 351.4,
+  "width": 30.0,
+  "depth": 16.5,
+  "rotY": -3.0715,
   "floors": 10,
   "floorLabel": "G + 9 Men's Hostel",
   "height": 34.0,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "creamBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -15.0,
+      -8.25
+    ],
+    [
+      15.0,
+      -8.25
+    ],
+    [
+      15.0,
+      8.25
+    ],
+    [
+      -15.0,
+      8.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

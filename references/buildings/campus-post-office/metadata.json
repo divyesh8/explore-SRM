@@ -1,0 +1,43 @@
+{
+  "id": "campus-post-office",
+  "name": "SRM Campus Post Office",
+  "shortName": "Post Office",
+  "zone": "Annexure II",
+  "category": "Facilities",
+  "lat": 12.822927,
+  "lon": 80.042603,
+  "x": -117.0,
+  "z": 53.6,
+  "width": 10.5,
+  "depth": 8.5,
+  "rotY": 3.0191,
+  "floors": 1,
+  "floorLabel": "Ground India Post Branch",
+  "height": 4.4,
+  "archPreset": "Small administrative facility",
+  "archType": "pavilion_small",
+  "palette": "terracottaCream",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -5.25,
+      -4.25
+    ],
+    [
+      5.25,
+      -4.25
+    ],
+    [
+      5.25,
+      4.25
+    ],
+    [
+      -5.25,
+      4.25
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Compact standalone India Post facility"
+}

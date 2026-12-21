@@ -1,10 +1,17 @@
 """
-SRM LIFE Phase 2 — Complete 85-Structure glTF 2.0 (.glb) Architectural Compiler.
+SRM LIFE — Complete 89-Structure glTF 2.0 (.glb) Architectural Compiler.
 
-Reads `STRUCTURES` from `campus_registry_data.py` and builds an individual,
-architecturally distinct binary `.glb` model in `public/models/buildings/<id>.glb`
+Reads `STRUCTURES` from `campus_registry_data.py` and compiles an individual,
+proportion-accurate binary `.glb` model in `public/models/buildings/<id>.glb`
 plus analytical Rapier physics colliders in `src/data/generatedBuildingColliders.ts`
-for EVERY SINGLE ONE of the 85 SRM KTR buildings and facilities.
+for EVERY SINGLE ONE of the 89 SRM KTR buildings and facilities.
+
+Crucial Alignment Guarantee:
+  - Every building's local dimensions strictly respect `(s["width"], s["depth"], s["height"])`.
+  - Every building's main entrance steps, portico, and doors face `local +Z` (`+depth/2`),
+    which `road_site()` aligns 1:1 to face the fronting road and pedestrian access path!
+  - Irregular polygon footprints (`L`, `U`, `H`, `T`, `TRAP`, `OCT`) produce genuinely
+    distinct multi-wing 3D silhouettes across all 10 Phase 8 Indian university presets.
 """
 import json
 import math
@@ -13,18 +20,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from campus_registry_data import STRUCTURES, ROOT
-from generate_campus_glbs import MATERIALS, MeshBuilder
+from generate_campus_glbs import MATERIALS, MeshBuilder, build_clock_tower
 
-# Extend PBR material palette with iconic SRM Phase 2 architectural colours!
 MATERIALS.update({
-    "srmPink":      ((0.85, 0.36, 0.49, 1.0), 0.04, 0.72, (0.0, 0.0, 0.0)),
-    "tpYellow":     ((0.91, 0.73, 0.24, 1.0), 0.06, 0.68, (0.0, 0.0, 0.0)),
-    "tpOrange":     ((0.87, 0.42, 0.17, 1.0), 0.08, 0.64, (0.0, 0.0, 0.0)),
-    "poolWater":    ((0.12, 0.66, 0.84, 1.0), 0.35, 0.12, (0.02, 0.12, 0.18)),
-    "hangarBlue":   ((0.24, 0.42, 0.60, 1.0), 0.45, 0.48, (0.0, 0.0, 0.0)),
-    "ballast":      ((0.36, 0.35, 0.34, 1.0), 0.05, 0.94, (0.0, 0.0, 0.0)),
-    "gopuramGold":  ((0.88, 0.68, 0.26, 1.0), 0.35, 0.45, (0.05, 0.03, 0.0)),
-    "domeGreen":    ((0.14, 0.48, 0.32, 1.0), 0.18, 0.52, (0.0, 0.0, 0.0)),
+    "srmPink":      ((0.84, 0.37, 0.49, 1.0), 0.04, 0.74, (0.0, 0.0, 0.0)),
+    "tpYellow":     ((0.90, 0.73, 0.25, 1.0), 0.05, 0.70, (0.0, 0.0, 0.0)),
+    "tpOrange":     ((0.85, 0.43, 0.19, 1.0), 0.06, 0.68, (0.0, 0.0, 0.0)),
+    "poolWater":    ((0.14, 0.63, 0.82, 1.0), 0.30, 0.15, (0.01, 0.08, 0.12)),
+    "hangarBlue":   ((0.24, 0.42, 0.60, 1.0), 0.42, 0.50, (0.0, 0.0, 0.0)),
+    "ballast":      ((0.36, 0.35, 0.34, 1.0), 0.04, 0.94, (0.0, 0.0, 0.0)),
+    "gopuramGold":  ((0.86, 0.67, 0.26, 1.0), 0.30, 0.48, (0.03, 0.02, 0.0)),
+    "domeGreen":    ((0.15, 0.48, 0.32, 1.0), 0.15, 0.55, (0.0, 0.0, 0.0)),
+    "chalkGreen":   ((0.14, 0.29, 0.20, 1.0), 0.02, 0.88, (0.0, 0.0, 0.0)),
 })
 
 PALETTES = {
@@ -63,431 +70,509 @@ OUT_COLLIDER_TS = os.path.join(ROOT, "src", "data", "generatedBuildingColliders.
 
 
 # ==============================================================================
-# HERO BESPOKE LANDMARK BUILDERS
+# HERO BESPOKE LANDMARK BUILDERS (All Entrances Aligned to Local +Z!)
 # ==============================================================================
 
 def build_pink_arch_gate(s):
-    """Iconic Pink-and-White SRM Main Arch Gate + University Emblem + Security + Founder Statue."""
+    """Iconic Pink-and-White SRM Main Arch Gate straddling arch-gate-avenue (road along local X)."""
     b = MeshBuilder()
-    # Spans N-S across Entrance Avenue (z_local = -14 .. +14)
     for side in (-1, 1):
         zi = side * 8.2
         zo = side * 12.6
-        # Stepped pink-and-white twin main pillars
         b.box(0, 0.6, zi, 2.8, 1.2, 2.6, "granite", collide=True)
         b.box(0, 4.8, zi, 2.4, 7.6, 2.2, "srmPink", collide=True)
         b.box(0, 4.8, zi, 2.65, 7.0, 1.4, "offwhite")
         b.box(0, 8.85, zi, 2.9, 0.45, 2.6, "offwhite")
-        # Pedestrian side archway pillars
         b.box(0, 3.5, zo, 2.0, 7.0, 1.8, "srmPink", collide=True)
         b.box(0, 3.5, zo, 2.2, 6.2, 1.0, "offwhite")
         b.box(0, 5.5, (zi + zo) * 0.5, 1.8, 0.9, 4.4, "srmPink", collide=True)
         b.box(0, 6.05, (zi + zo) * 0.5, 2.0, 0.25, 4.6, "offwhite")
 
-    # Central median pier + Founder Statue pedestal slightly inside gate (+X = +7.5m)
-    b.box(0, 0.35, 0, 6.0, 0.7, 1.5, "granite", collide=True)
+    # Central median pier + Statue plinth inside gate (+X)
+    b.box(0, 0.35, 0, 5.6, 0.7, 1.4, "granite", collide=True)
     b.box(0, 4.4, 0, 1.8, 8.1, 1.15, "offwhite", collide=True)
-    # Ceremonial Statue Plinth inside median garden (+9.5m East)
-    b.cyl(9.5, 0.65, 0, 1.1, 1.35, 1.3, "redGranite", segs=12, collide=True)
-    b.cyl(9.5, 1.85, 0, 0.32, 0.38, 1.2, "gold", segs=10)
-    b.cyl(9.5, 2.6, 0, 0.22, 0.22, 0.36, "gold", segs=10)
+    b.cyl(8.5, 0.65, 0, 1.0, 1.25, 1.3, "redGranite", segs=12, collide=True)
+    b.cyl(8.5, 1.85, 0, 0.32, 0.38, 1.2, "gold", segs=10)
 
-    # Sweeping Pink-and-White Twin-Arch Fascia & Circular SRM Emblem Crown
+    # Twin-Arch Fascia & Circular SRM Emblem
     b.box(0, 8.9, 0, 2.6, 1.85, 20.8, "srmPink", collide=True)
     b.box(0, 9.98, 0, 3.0, 0.42, 22.0, "offwhite")
     b.box(0, 7.85, 0, 2.8, 0.3, 20.2, "offwhite")
-    # Decorative arched soffits over left & right carriageways
     for zc in (-4.1, 4.1):
         b.box(0, 7.35, zc, 2.1, 0.7, 5.4, "srmPink")
-    # Circular SRM Crest Medallion at summit (y = 10.9m)
     b.cyl(0, 10.9, 0, 1.45, 1.45, 0.45, "offwhite", segs=20, rot=(0, 0, math.pi * 0.5))
     b.cyl(0, 10.9, 0, 1.15, 1.15, 0.52, "srmBlue", segs=20, rot=(0, 0, math.pi * 0.5))
     b.cyl(0, 10.9, 0, 0.72, 0.72, 0.58, "gold", segs=16, rot=(0, 0, math.pi * 0.5))
-
-    # Security booth on South-East side
-    b.minmax(3.2, 0, 12.0, 7.2, 3.0, 15.6, "offwhite", collide=True)
-    b.minmax(3.0, 3.0, 11.8, 7.4, 3.3, 15.8, "srmPink")
-    b.box(5.2, 1.65, 11.95, 2.4, 1.2, 0.1, "glassBlue")
     return b
 
 
 def build_potheri_station(s):
-    """Potheri Suburban Railway Station: twin tracks, platforms 1 & 2, canopy & FOB bridge!"""
+    """Potheri Suburban Railway Station (86m along local X parallel to rail/GST Road, +Z faces GST Road!)."""
     b = MeshBuilder()
-    # Dual railway tracks along Z (-46 .. +46)
-    b.minmax(-5.5, 0.0, -46.0, 5.5, 0.22, 46.0, "ballast")
-    for tx in (-2.6, 2.6):
-        for rail_off in (-0.72, 0.72):
-            b.box(tx + rail_off, 0.30, 0.0, 0.12, 0.14, 92.0, "steel")
-        for sz in range(-44, 45, 2):
-            b.box(tx, 0.23, sz, 2.1, 0.08, 0.32, "concrete")
+    W, D = s["width"], s["depth"]  # 86 x 22
+    HX = W * 0.5
+    # Dual railway tracks running along local X (-HX .. +HX)
+    b.minmax(-HX, 0.0, -4.6, HX, 0.22, 4.6, "ballast")
+    for tz in (-2.2, 2.2):
+        for rail_off in (-0.68, 0.68):
+            b.box(0.0, 0.30, tz + rail_off, W, 0.12, 0.12, "steel")
+        for sx in range(int(-HX) + 2, int(HX), 2):
+            b.box(sx, 0.23, tz, 0.32, 0.08, 1.9, "concrete")
 
-    # West & East Raised EMU Platforms (East platform faces GST Road & SRM Arch Gate!)
-    for px in (-8.4, 8.4):
-        b.minmax(px - 2.6, 0.0, -42.0, px + 2.6, 0.95, 42.0, "concrete", collide=True)
-        b.minmax(px - 2.55, 0.95, -42.0, px + 2.55, 1.0, 42.0, "gold")
-        # Pitched railway platform shelter roof
-        for col_z in range(-32, 36, 11):
-            b.cyl(px, 2.7, col_z, 0.12, 0.14, 3.5, "darkSteel", collide=True)
-        b.box(px, 4.55, 0.0, 5.6, 0.16, 72.0, "srmBlue", rot=(0, 0, 0.12 if px > 0 else -0.12))
+    # Platform 1 (+Z facing GST Road / SRM Arch Gate) & Platform 2 (-Z)
+    for pz in (-7.4, 7.4):
+        b.minmax(-HX + 2.0, 0.0, pz - 2.4, HX - 2.0, 0.95, pz + 2.4, "concrete", collide=True)
+        b.minmax(-HX + 2.2, 0.95, pz - 2.35, HX - 2.2, 1.0, pz + 2.35, "gold")
+        for col_x in range(-32, 36, 11):
+            b.cyl(col_x, 2.7, pz, 0.12, 0.14, 3.5, "darkSteel", collide=True)
+        b.box(0.0, 4.5, pz, W - 14.0, 0.16, 5.2, "srmBlue", rot=(0.10 if pz > 0 else -0.10, 0, 0))
 
-    # Station Ticket Office on East Platform + Climbable Access Stairs from GST Road
-    b.stairs(12.6, 0.0, 0.0, 0.95, 1.6, 5, 6.0, "-x", mat="concrete")
-    b.minmax(6.4, 0.95, -18.0, 10.8, 3.9, -8.0, "cream", collide=True)
-    b.box(10.85, 2.3, -13.0, 0.08, 1.2, 4.5, "glassDark")
+    # Front Station Ticket Office & Climbable Stairs on +Z facing GST Road & SRM Main Arch Gate!
+    b.stairs(0.0, 11.4, 0.0, 0.95, 1.6, 5, 7.0, "-z", mat="concrete")
+    b.minmax(-18.0, 0.95, 5.4, -7.5, 3.85, 9.6, "cream", collide=True)
+    b.box(-12.75, 2.25, 9.65, 4.6, 1.2, 0.08, "glassDark")
 
-    # Elevated Pedestrian Foot-Overbridge (FOB) Truss spanning across the tracks!
-    for fz in (-5.5, -1.5):
-        b.cyl(-8.4, 3.8, fz, 0.22, 0.24, 5.8, "steel", collide=True)
-        b.cyl(8.4, 3.8, fz, 0.22, 0.24, 5.8, "steel", collide=True)
-    b.minmax(-9.5, 6.4, -6.2, 9.5, 6.75, -0.8, "concrete")
-    b.minmax(-9.5, 6.75, -6.2, 9.5, 8.9, -6.0, "steel")
-    b.minmax(-9.5, 6.75, -1.0, 9.5, 8.9, -0.8, "steel")
-    b.minmax(-9.7, 8.9, -6.4, 9.7, 9.15, -0.6, "srmBlue")
+    # Pedestrian Foot-Overbridge (FOB) spanning across Z over the tracks
+    for fx in (6.0, 10.0):
+        b.cyl(fx, 3.8, -7.4, 0.22, 0.24, 5.8, "steel", collide=True)
+        b.cyl(fx, 3.8, 7.4, 0.22, 0.24, 5.8, "steel", collide=True)
+    b.minmax(5.4, 6.4, -8.8, 10.6, 6.75, 8.8, "concrete")
+    b.minmax(5.4, 6.75, -8.8, 5.6, 8.85, 8.8, "steel")
+    b.minmax(10.4, 6.75, -8.8, 10.6, 8.85, 8.8, "steel")
+    b.minmax(5.2, 8.85, -9.0, 10.8, 9.12, 9.0, "srmBlue")
     return b
 
 
 def build_distinctive_ub(s):
-    """
-    University Administrative Building (G+15 = 16 levels, 58.5m tall).
-    Non-rectangular stepped H/Chevron multi-wing tower:
-      - Angled/stepped East & West 15-storey wings + recessed glazed central atrium tower + semicircular North apse!
-      - Enterable Ground Floor Central Atrium + Enterable Ground Floor UB Canteen (West Wing)
-      - Elevator Lobby with 5th & 8th Floor Food Outlets directory!
-    """
+    """University Administrative Building (G+15 = 58.5m, H-footprint, Ground UB Canteen + 5F/8F food concourses)."""
     b = MeshBuilder()
     G_Y = 0.50
     POD_H = 7.4
-    # Stepped podium plinth
-    b.minmax(-35.0, 0.0, -19.0, 35.0, G_Y, 19.0, "granite", collide=True)
-    b.minmax(-34.5, G_Y, -18.5, 34.5, G_Y + 0.03, 18.5, "tileFloor")
-    # South & North Entrance Steps
-    b.stairs(0.0, 21.8, 0.0, G_Y, 2.8, 4, 11.0, "-z", mat="granite")
-    b.stairs(0.0, -21.8, 0.0, G_Y, 2.8, 4, 9.0, "+z", mat="granite")
+    b.minmax(-34.0, 0.0, -18.5, 34.0, G_Y, 18.5, "granite", collide=True)
+    b.minmax(-33.5, G_Y, -18.0, 33.5, G_Y + 0.03, 18.0, "tileFloor")
+    b.stairs(0.0, 21.2, 0.0, G_Y, 2.7, 4, 11.0, "-z", mat="granite")
+    b.stairs(0.0, -21.2, 0.0, G_Y, 2.7, 4, 9.0, "+z", mat="granite")
 
-    # Grand Semicircular/Colonnaded South Portico Canopy
-    for px in (-6.8, -2.4, 2.4, 6.8):
-        b.cyl(px, 4.1, 22.2, 0.36, 0.42, 8.2, "offwhite", segs=12, collide=True)
-    b.minmax(-8.8, 8.0, 18.6, 8.8, 8.6, 23.4, "offwhite", collide=True)
-    b.minmax(-9.0, 8.6, 18.5, 9.0, 9.2, 23.6, "srmBlue")
+    for px in (-6.6, -2.2, 2.2, 6.6):
+        b.cyl(px, 4.1, 21.5, 0.36, 0.42, 8.2, "offwhite", segs=12, collide=True)
+    b.minmax(-8.6, 8.0, 18.2, 8.6, 8.6, 22.6, "offwhite", collide=True)
+    b.minmax(-8.8, 8.6, 18.1, 8.8, 9.15, 22.8, "srmBlue")
 
-    # Ground Podium Walls (open entrance South at x=-4..+4 and North at x=-3.5..+3.5)
-    b.wall_with_portal(-35, 18.8, 35, 18.8, G_Y, POD_H, 0.36, "cream",
-                       openings=[(12, 14, 1.0, 5.8, "glassBlue"), (35, 8.2, 0.0, 4.2, None), (58, 14, 1.0, 5.8, "glassBlue")])
-    b.wall_with_portal(-35, -18.8, 35, -18.8, G_Y, POD_H, 0.36, "cream",
-                       openings=[(12, 14, 1.0, 5.8, "glassBlue"), (35, 7.2, 0.0, 4.0, None), (58, 14, 1.0, 5.8, "glassBlue")])
-    b.wall_with_portal(-34.8, -19, -34.8, 19, G_Y, POD_H, 0.36, "cream",
-                       openings=[(10, 12, 1.0, 5.8, "glassBlue"), (28, 12, 1.0, 5.8, "glassBlue")])
-    b.wall_with_portal(34.8, -19, 34.8, 19, G_Y, POD_H, 0.36, "cream",
-                       openings=[(10, 12, 1.0, 5.8, "glassBlue"), (28, 12, 1.0, 5.8, "glassBlue")])
+    b.wall_with_portal(-34, 18.3, 34, 18.3, G_Y, POD_H, 0.36, "cream",
+                       openings=[(12, 13, 1.0, 5.8, "glassBlue"), (34, 8.2, 0.0, 4.2, None), (56, 13, 1.0, 5.8, "glassBlue")])
+    b.wall_with_portal(-34, -18.3, 34, -18.3, G_Y, POD_H, 0.36, "cream",
+                       openings=[(12, 13, 1.0, 5.8, "glassBlue"), (34, 7.2, 0.0, 4.0, None), (56, 13, 1.0, 5.8, "glassBlue")])
+    b.wall_with_portal(-33.8, -18.5, -33.8, 18.5, G_Y, POD_H, 0.36, "cream",
+                       openings=[(9.5, 11, 1.0, 5.8, "glassBlue"), (27.5, 11, 1.0, 5.8, "glassBlue")])
+    b.wall_with_portal(33.8, -18.5, 33.8, 18.5, G_Y, POD_H, 0.36, "cream",
+                       openings=[(9.5, 11, 1.0, 5.8, "glassBlue"), (27.5, 11, 1.0, 5.8, "glassBlue")])
 
-    # Walkable Ground Floor UB Canteen in West Wing (x: -34..-11, entered via wide portal at x = -11)
-    b.wall_with_portal(-11.0, -18.5, -11.0, 18.5, G_Y, POD_H, 0.28, "offwhite",
-                       openings=[(9, 8, 1.0, 4.5, "glassBlue"), (19, 6.4, 0.0, 3.5, None), (29, 8, 1.0, 4.5, "glassBlue")])
-    # UB Ground Floor Canteen food counter + dining tables!
-    b.box(-31.5, G_Y + 0.56, 0.0, 1.3, 1.12, 14.0, "terracotta", collide=True)
-    b.box(-31.5, G_Y + 1.15, 0.0, 1.5, 0.07, 14.3, "granite")
-    for tx in (-24.5, -18.0):
-        for tz in (-9.0, 0.0, 9.0):
-            b.box(tx, G_Y + 0.76, tz, 2.4, 0.07, 1.1, "wood", collide=True)
-            b.box(tx, G_Y + 0.45, tz - 0.85, 2.1, 0.05, 0.35, "srmBlue", collide=True)
-            b.box(tx, G_Y + 0.45, tz + 0.85, 2.1, 0.05, 0.35, "srmBlue", collide=True)
+    # Walkable Ground Floor UB Canteen (West Wing)
+    b.wall_with_portal(-11.0, -18.0, -11.0, 18.0, G_Y, POD_H, 0.28, "offwhite",
+                       openings=[(8.5, 7.5, 1.0, 4.5, "glassBlue"), (18.0, 6.4, 0.0, 3.5, None), (27.5, 7.5, 1.0, 4.5, "glassBlue")])
+    b.box(-30.5, G_Y + 0.56, 0.0, 1.3, 1.12, 13.5, "terracotta", collide=True)
+    b.box(-30.5, G_Y + 1.15, 0.0, 1.5, 0.07, 13.8, "granite")
+    for tx in (-23.8, -17.5):
+        for tz in (-8.5, 0.0, 8.5):
+            b.box(tx, G_Y + 0.76, tz, 2.3, 0.07, 1.1, "wood", collide=True)
+            b.box(tx, G_Y + 0.45, tz - 0.82, 2.0, 0.05, 0.34, "srmBlue", collide=True)
+            b.box(tx, G_Y + 0.45, tz + 0.82, 2.0, 0.05, 0.34, "srmBlue", collide=True)
 
-    # East Administrative Wing Divider & Atrium Elevator Bank (with 5F & 8F Canteen access!)
-    b.wall_with_portal(11.0, -18.5, 11.0, 18.5, G_Y, POD_H, 0.28, "offwhite",
-                       openings=[(11, 10, 1.1, 4.5, "glassBlue"), (27, 10, 1.1, 4.5, "glassBlue")])
-    b.box(0.0, G_Y + 0.56, 4.5, 4.8, 1.12, 1.4, "darkWood", collide=True)
-    b.minmax(-7.5, G_Y, -9.5, 7.5, G_Y + 4.4, -7.2, "granite", collide=True)
-    for ex in (-4.8, -1.6, 1.6, 4.8):
-        b.box(ex, G_Y + 1.25, -7.15, 1.4, 2.5, 0.06, "steel")
-        b.box(ex, G_Y + 1.25, -9.55, 1.4, 2.5, 0.06, "steel")
+    b.wall_with_portal(11.0, -18.0, 11.0, 18.0, G_Y, POD_H, 0.28, "offwhite",
+                       openings=[(10.5, 9.5, 1.1, 4.5, "glassBlue"), (26.5, 9.5, 1.1, 4.5, "glassBlue")])
+    b.box(0.0, G_Y + 0.56, 4.5, 4.6, 1.12, 1.3, "darkWood", collide=True)
+    b.minmax(-7.2, G_Y, -9.2, 7.2, G_Y + 4.4, -7.0, "granite", collide=True)
+    for ex in (-4.6, -1.5, 1.5, 4.6):
+        b.box(ex, G_Y + 1.25, -6.95, 1.35, 2.5, 0.06, "steel")
 
-    # Podium Ceiling Slab (leaving Central Atrium Skylight Void open!)
-    b.minmax(-35.0, 7.9, -19.0, -11.0, 8.3, 19.0, "concrete", collide=True)
-    b.minmax(11.0, 7.9, -19.0, 35.0, 8.3, 19.0, "concrete", collide=True)
-    b.minmax(-11.0, 7.9, -19.0, 11.0, 8.3, -7.0, "concrete", collide=True)
+    b.minmax(-34.0, 7.9, -18.5, -11.0, 8.3, 18.5, "concrete", collide=True)
+    b.minmax(11.0, 7.9, -18.5, 34.0, 8.3, 18.5, "concrete", collide=True)
+    b.minmax(-11.0, 7.9, -18.5, 11.0, 8.3, -6.8, "concrete", collide=True)
 
-    # NON-RECTANGULAR STEPPED G+15 UPPER TOWER MASSING (14 upper storeys = 16 total levels, 58.5m!)
+    # Stepped H-wing G+15 upper tower massing
     y0 = 8.3
     fh = 3.45
     top_y = y0 + 14 * fh
-    # Recessed Central Spine + Semicircular Cylindrical North Core + Stepped Forward/Back Twin Wings!
-    b.minmax(-12.0, y0, -13.0, 12.0, top_y + 2.5, 9.0, "offwhite")
-    b.cyl(0.0, y0 + 7 * fh + 1.2, -13.5, 8.5, 8.5, 14 * fh + 2.4, "glassBlue", segs=16)
-    # West Stepped Wing (front projection + stepped outer setback)
-    b.minmax(-25.5, y0, -17.5, -11.5, top_y, 17.5, "cream")
-    b.minmax(-34.2, y0, -12.5, -25.5, top_y - 3 * fh, 12.5, "sand")
-    # East Stepped Wing
-    b.minmax(11.5, y0, -17.5, 25.5, top_y, 17.5, "cream")
-    b.minmax(25.5, y0, -12.5, 34.2, top_y - 3 * fh, 12.5, "sand")
-    # Central Structural Glass Curtain Wall
-    b.box(0.0, y0 + 7 * fh, 9.15, 19.0, 13.5 * fh, 0.25, "glassBlue")
+    b.minmax(-11.8, y0, -12.5, 11.8, top_y + 2.4, 8.8, "offwhite")
+    b.cyl(0.0, y0 + 7 * fh + 1.2, -13.0, 8.2, 8.2, 14 * fh + 2.4, "glassBlue", segs=16)
+    b.minmax(-25.0, y0, -17.2, -11.2, top_y, 17.2, "cream")
+    b.minmax(-33.4, y0, -12.0, -25.0, top_y - 3 * fh, 12.0, "sand")
+    b.minmax(11.2, y0, -17.2, 25.0, top_y, 17.2, "cream")
+    b.minmax(25.0, y0, -12.0, 33.4, top_y - 3 * fh, 12.0, "sand")
+    b.box(0.0, y0 + 7 * fh, 8.95, 18.6, 13.5 * fh, 0.24, "glassBlue")
 
     for f in range(14):
         fy = y0 + f * fh
-        # Highlight 5th & 8th Floor Food Concourse Terraces with glazed balcony bands!
         band_mat = "srmPink" if f in (3, 6) else "offwhite"
-        b.minmax(-26.0, fy + 2.5, -18.0, -11.2, fy + 2.75, 18.0, band_mat)
-        b.minmax(11.2, fy + 2.5, -18.0, 26.0, fy + 2.75, 18.0, band_mat)
-        b.box(-18.5, fy + 1.55, 17.56, 12.0, 1.4, 0.14, "glassBlue")
-        b.box(18.5, fy + 1.55, 17.56, 12.0, 1.4, 0.14, "glassBlue")
-        b.box(-18.5, fy + 1.55, -17.56, 12.0, 1.4, 0.14, "glassBlue")
-        b.box(18.5, fy + 1.55, -17.56, 12.0, 1.4, 0.14, "glassBlue")
+        b.minmax(-25.4, fy + 2.5, -17.6, -11.0, fy + 2.74, 17.6, band_mat)
+        b.minmax(11.0, fy + 2.5, -17.6, 25.4, fy + 2.74, 17.6, band_mat)
+        b.box(-18.2, fy + 1.55, 17.26, 11.6, 1.4, 0.14, "glassBlue")
+        b.box(18.2, fy + 1.55, 17.26, 11.6, 1.4, 0.14, "glassBlue")
+        b.box(-18.2, fy + 1.55, -17.26, 11.6, 1.4, 0.14, "glassBlue")
+        b.box(18.2, fy + 1.55, -17.26, 11.6, 1.4, 0.14, "glassBlue")
         if f < 11:
-            b.minmax(-34.6, fy + 2.5, -12.9, -25.5, fy + 2.72, 12.9, "offwhite")
-            b.minmax(25.5, fy + 2.5, -12.9, 34.6, fy + 2.72, 12.9, "offwhite")
-            b.box(-34.25, fy + 1.55, 0.0, 0.14, 1.4, 21.0, "glassBlue")
-            b.box(34.25, fy + 1.55, 0.0, 0.14, 1.4, 21.0, "glassBlue")
+            b.minmax(-33.8, fy + 2.5, -12.4, -25.0, fy + 2.72, 12.4, "offwhite")
+            b.minmax(25.0, fy + 2.5, -12.4, 33.8, fy + 2.72, 12.4, "offwhite")
+            b.box(-33.45, fy + 1.55, 0.0, 0.14, 1.4, 20.0, "glassBlue")
+            b.box(33.45, fy + 1.55, 0.0, 0.14, 1.4, 20.0, "glassBlue")
 
-    b.minmax(-26.2, top_y, -18.0, 26.2, top_y + 1.3, 18.0, "srmBlue")
-    b.minmax(-12.5, top_y + 2.5, -13.5, 12.5, top_y + 4.2, 9.5, "srmBlue")
-    b.box(0.0, top_y + 3.35, 9.6, 14.0, 1.0, 0.2, "gold")
+    b.minmax(-25.6, top_y, -17.6, 25.6, top_y + 1.3, 17.6, "srmBlue")
+    b.minmax(-12.2, top_y + 2.4, -13.0, 12.2, top_y + 4.0, 9.2, "srmBlue")
     return b
 
 
 def build_standalone_library(s):
-    """Separate Recognizable G+3 SRM Central Library Structure with Enterable Reading Hall & Bookshelves!"""
+    """Standalone G+3 SRM Central Library (T-shaped massing, +Z entrance, RFID gates & book stacks)."""
     b = MeshBuilder()
-    W, D = s["width"], s["depth"]  # 32 x 26
+    W, D = s["width"], s["depth"]  # 34 x 25
     X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
     G_Y = 0.45
     GH = 4.6
 
     b.minmax(X1, 0.0, Z1, X2, G_Y, Z2, "granite", collide=True)
     b.minmax(X1 + 0.3, G_Y, Z1 + 0.3, X2 - 0.3, G_Y + 0.03, Z2 - 0.3, "tileFloor")
-    # South Entrance Steps & Cantilevered Glass-and-Blue Library Canopy
-    b.stairs(0.0, Z2 + 2.4, 0.0, G_Y, 2.4, 3, 8.0, "-z", mat="granite")
-    b.minmax(-6.5, 4.4, Z2 - 0.2, 6.5, 4.9, Z2 + 3.6, "srmBlue", collide=True)
-    b.cyl(-5.4, 2.2, Z2 + 2.9, 0.26, 0.30, 4.4, "offwhite", collide=True)
-    b.cyl(5.4, 2.2, Z2 + 2.9, 0.26, 0.30, 4.4, "offwhite", collide=True)
+    b.stairs(0.0, Z2 + 2.2, 0.0, G_Y, 2.2, 3, 8.0, "-z", mat="granite")
+    b.minmax(-6.5, 4.4, Z2 - 0.2, 6.5, 4.9, Z2 + 3.4, "srmBlue", collide=True)
+    b.cyl(-5.4, 2.2, Z2 + 2.7, 0.26, 0.30, 4.4, "offwhite", collide=True)
+    b.cyl(5.4, 2.2, Z2 + 2.7, 0.26, 0.30, 4.4, "offwhite", collide=True)
 
-    # Walkable Ground Reading Room Walls
     b.wall_with_portal(X1, Z2 - 0.2, X2, Z2 - 0.2, G_Y, GH, 0.32, "offwhite",
-                       openings=[(6.5, 8.0, 0.9, 3.8, "glassCyan"), (16.0, 6.0, 0.0, 3.4, None), (25.5, 8.0, 0.9, 3.8, "glassCyan")])
+                       openings=[(7.0, 8.5, 0.9, 3.8, "glassCyan"), (W * 0.5, 6.0, 0.0, 3.4, None), (W - 7.0, 8.5, 0.9, 3.8, "glassCyan")])
     b.wall_with_portal(X1, Z1 + 0.2, X2, Z1 + 0.2, G_Y, GH, 0.32, "offwhite",
-                       openings=[(8, 10, 0.9, 3.8, "glassCyan"), (24, 10, 0.9, 3.8, "glassCyan")])
+                       openings=[(8.5, 10, 0.9, 3.8, "glassCyan"), (W - 8.5, 10, 0.9, 3.8, "glassCyan")])
     b.wall_with_portal(X1 + 0.2, Z1, X1 + 0.2, Z2, G_Y, GH, 0.32, "offwhite",
-                       openings=[(7, 8, 0.9, 3.8, "glassCyan"), (19, 8, 0.9, 3.8, "glassCyan")])
+                       openings=[(6.5, 8, 0.9, 3.8, "glassCyan"), (D - 6.5, 8, 0.9, 3.8, "glassCyan")])
     b.wall_with_portal(X2 - 0.2, Z1, X2 - 0.2, Z2, G_Y, GH, 0.32, "offwhite",
-                       openings=[(7, 8, 0.9, 3.8, "glassCyan"), (19, 8, 0.9, 3.8, "glassCyan")])
+                       openings=[(6.5, 8, 0.9, 3.8, "glassCyan"), (D - 6.5, 8, 0.9, 3.8, "glassCyan")])
 
-    # Interior RFID Gates, Circulation Desk, 8 Tall Book Stacks & Reading Tables!
     for gx in (-1.8, -0.6, 0.6, 1.8):
         b.box(gx, G_Y + 0.55, Z2 - 2.4, 0.1, 1.1, 0.9, "acpSilver", collide=True)
-    b.box(-7.5, G_Y + 0.55, Z2 - 4.2, 4.2, 1.1, 1.1, "darkWood", collide=True)
-    for sx in (-11.5, -7.2, -2.8, 2.8, 7.2, 11.5):
-        b.box(sx, G_Y + 1.25, -5.5, 0.78, 2.5, 6.2, "darkWood", collide=True)
+    b.box(-7.8, G_Y + 0.55, Z2 - 4.2, 4.2, 1.1, 1.1, "darkWood", collide=True)
+    for sx in (-12.0, -7.4, -2.8, 2.8, 7.4, 12.0):
+        b.box(sx, G_Y + 1.25, -5.0, 0.78, 2.5, 6.0, "darkWood", collide=True)
         for sy in (0.55, 1.05, 1.55, 2.05):
-            b.box(sx, G_Y + sy, -5.5, 0.84, 0.34, 5.9, "bookMulti")
-    for tx in (6.5, 11.5):
-        for tz in (3.0, 7.5):
-            b.box(tx, G_Y + 0.76, tz, 3.6, 0.08, 1.4, "wood", collide=True)
-            b.box(tx, G_Y + 0.45, tz - 0.9, 3.2, 0.05, 0.35, "srmBlue", collide=True)
+            b.box(sx, G_Y + sy, -5.0, 0.84, 0.34, 5.7, "bookMulti")
+    for tx in (6.8, 11.8):
+        for tz in (2.8, 7.0):
+            b.box(tx, G_Y + 0.76, tz, 3.4, 0.08, 1.35, "wood", collide=True)
+            b.box(tx, G_Y + 0.45, tz - 0.88, 3.0, 0.05, 0.34, "srmBlue", collide=True)
 
-    # Upper 3 Cantilevered Glazed Reading Floors (G+3 -> y = 5.05 .. 16.5m) with vertical sun-breaker louvres
-    b.minmax(X1 - 0.8, 5.05, Z1 - 0.8, X2 + 0.8, 5.45, Z2 + 0.8, "concrete", collide=True)
-    b.minmax(X1 - 0.6, 5.45, Z1 - 0.6, X2 + 0.6, 16.2, Z2 + 0.6, "offwhite")
-    b.box(0.0, 10.8, Z2 + 0.66, W - 2.0, 9.6, 0.16, "glassCyan")
-    b.box(0.0, 10.8, Z1 - 0.66, W - 2.0, 9.6, 0.16, "glassCyan")
-    b.box(X1 - 0.66, 10.8, 0.0, 0.16, 9.6, D - 2.0, "glassCyan")
-    b.box(X2 + 0.66, 10.8, 0.0, 0.16, 9.6, D - 2.0, "glassCyan")
-    for lx in range(int(X1) + 2, int(X2), 3):
-        b.box(lx, 10.8, Z2 + 0.9, 0.24, 10.2, 0.55, "srmBlue")
-        b.box(lx, 10.8, Z1 - 0.9, 0.24, 10.2, 0.55, "srmBlue")
-    b.minmax(X1 - 0.9, 16.2, Z1 - 0.9, X2 + 0.9, 17.0, Z2 + 0.9, "srmBlue")
+    # T-shaped cantilevered upper reading stack levels
+    b.minmax(X1 - 0.6, 5.05, Z1 - 0.6, X2 + 0.6, 5.45, Z1 + D * 0.56, "concrete", collide=True)
+    b.minmax(-W * 0.28, 5.05, Z1 + D * 0.56, W * 0.28, 5.45, Z2 + 0.6, "concrete", collide=True)
+    b.minmax(X1 - 0.5, 5.45, Z1 - 0.5, X2 + 0.5, 16.0, Z1 + D * 0.55, "offwhite")
+    b.minmax(-W * 0.27, 5.45, Z1 + D * 0.55, W * 0.27, 16.0, Z2 + 0.5, "offwhite")
+    b.box(0.0, 10.7, Z2 + 0.56, W * 0.50, 9.5, 0.16, "glassCyan")
+    b.box(0.0, 10.7, Z1 - 0.56, W - 2.0, 9.5, 0.16, "glassCyan")
+    for lx in range(int(-W * 0.24), int(W * 0.25) + 1, 3):
+        b.box(lx, 10.7, Z2 + 0.8, 0.22, 10.0, 0.5, "srmBlue")
+    b.minmax(X1 - 0.7, 16.0, Z1 - 0.7, X2 + 0.7, 16.8, Z1 + D * 0.56, "srmBlue")
+    b.minmax(-W * 0.28, 16.0, Z1 + D * 0.56, W * 0.28, 16.8, Z2 + 0.7, "srmBlue")
     return b
 
 
 def build_java_food_court_v2(s):
-    """Java Green Food Court: Open-air multi-stall food street (10 individual stalls + dining courtyard!)."""
+    """Multi-Stall Open-Air Food Court Complex (scales for both Java Green 36x24 and Main Entrance Food Joint 22x13!)."""
     b = MeshBuilder()
-    W, D = s["width"], s["depth"]  # 36 x 24
+    W, D = s["width"], s["depth"]
     X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
     FY = 0.25
     b.minmax(X1, 0.0, Z1, X2, FY, Z2, "granite", collide=True)
     b.minmax(X1 + 0.2, FY, Z1 + 0.2, X2 - 0.2, FY + 0.03, Z2 - 0.2, "redTile")
-    b.stairs(0.0, Z2 + 1.4, 0.0, FY, 1.4, 2, 10.0, "-z", mat="granite")
-    b.stairs(X1 - 1.4, 0.0, 0.0, FY, 1.4, 2, 8.0, "+x", mat="granite")
+    b.stairs(0.0, Z2 + 1.3, 0.0, FY, 1.3, 2, min(9.0, W * 0.42), "-z", mat="granite")
 
-    # Twin-Bay Forest-Green Tropical Trussed Roofs + Central Open Sky Courtyard
-    for cx in (-16.5, -5.5, 5.5, 16.5):
-        for cz in (-11.2, 0.0, 11.2):
-            b.cyl(cx, FY + 2.3, cz, 0.14, 0.16, 4.6, "darkSteel", collide=True)
-    for rz in (-6.0, 6.0):
-        b.box(0.0, FY + 5.0, rz - 2.8, W + 2.0, 0.14, 6.2, "javaGreen", rot=(0.18, 0, 0))
-        b.box(0.0, FY + 5.0, rz + 2.8, W + 2.0, 0.14, 6.2, "javaGreen", rot=(-0.18, 0, 0))
+    # Forest-green pitched open-air food court canopies
+    n_cols = 4 if W >= 30 else 3
+    for i in range(n_cols):
+        cx = X1 + 1.5 + i * ((W - 3.0) / (n_cols - 1))
+        for cz in (Z1 + 1.2, 0.0, Z2 - 1.2):
+            b.cyl(cx, FY + 2.2, cz, 0.13, 0.15, 4.4, "darkSteel", collide=True)
+    b.box(0.0, FY + 4.7, -D * 0.22, W + 1.2, 0.14, D * 0.48, "javaGreen", rot=(0.15, 0, 0))
+    b.box(0.0, FY + 4.7, D * 0.22, W + 1.2, 0.14, D * 0.48, "javaGreen", rot=(-0.15, 0, 0))
 
-    # 10 Distinct Individual Food Stall Booths (6 along North row, 2 along West, 2 along East!)
+    # Row of individual food stalls along rear (-Z) + side wings
     stall_mats = ["terracotta", "javaGreen", "tpYellow", "srmPink", "srmBlue", "tpOrange"]
-    b.minmax(X1 + 0.3, FY, Z1 + 0.2, X2 - 0.3, FY + 4.0, Z1 + 2.2, "cream", collide=True)
-    for i, sx in enumerate((-14.0, -8.4, -2.8, 2.8, 8.4, 14.0)):
+    b.minmax(X1 + 0.3, FY, Z1 + 0.2, X2 - 0.3, FY + 3.8, Z1 + 2.0, "cream", collide=True)
+    n_stalls = max(3, int((W - 4.0) // 5.4))
+    sw = (W - 4.0) / n_stalls
+    for i in range(n_stalls):
+        sx = X1 + 2.0 + (i + 0.5) * sw
         m = stall_mats[i % len(stall_mats)]
-        b.box(sx, FY + 0.55, Z1 + 3.4, 4.8, 1.1, 0.9, m, collide=True)
-        b.box(sx, FY + 1.13, Z1 + 3.4, 5.0, 0.06, 1.05, "granite")
-        b.box(sx, FY + 3.1, Z1 + 2.3, 4.6, 0.72, 0.12, m)
-    for i, sz in enumerate((-3.2, 3.2)):
-        b.box(X1 + 1.8, FY + 0.55, sz, 0.9, 1.1, 4.8, stall_mats[(i + 2) % 6], collide=True)
-        b.box(X2 - 1.8, FY + 0.55, sz, 0.9, 1.1, 4.8, stall_mats[(i + 4) % 6], collide=True)
+        b.box(sx, FY + 0.55, Z1 + 3.0, sw * 0.86, 1.1, 0.85, m, collide=True)
+        b.box(sx, FY + 1.12, Z1 + 3.0, sw * 0.90, 0.06, 1.0, "granite")
+        b.box(sx, FY + 3.0, Z1 + 2.1, sw * 0.84, 0.68, 0.12, m)
 
-    # Central Student Dining Tables & Benches
-    for tx in (-9.5, -3.2, 3.2, 9.5):
-        for tz in (-1.5, 4.2, 8.8):
-            b.box(tx, FY + 0.76, tz, 2.2, 0.07, 0.95, "wood", collide=True)
+    # Open-air dining tables in courtyard
+    t_cols = max(2, int((W - 8.0) // 6.2))
+    for i in range(t_cols):
+        tx = X1 + 4.5 + (i + 0.5) * ((W - 9.0) / t_cols)
+        for tz in (0.2, D * 0.28):
+            b.box(tx, FY + 0.75, tz, 2.0, 0.07, 0.9, "wood", collide=True)
             b.cyl(tx, FY + 0.38, tz, 0.08, 0.1, 0.74, "darkSteel")
-            b.box(tx, FY + 0.44, tz - 0.78, 1.9, 0.05, 0.32, "javaGreen", collide=True)
+            b.box(tx, FY + 0.44, tz - 0.72, 1.7, 0.05, 0.30, "javaGreen", collide=True)
     return b
 
 
 def build_vendhar_square(s):
-    """Vendhar Square — Separate Open Courtyard Food & Student Hangout Plaza (distinct from Java!)."""
+    """Vendhar Square — Separate U-Courtyard Food & Commercial Plaza (+Z entrance)."""
     b = MeshBuilder()
-    W, D = s["width"], s["depth"]  # 36 x 26
+    W, D = s["width"], s["depth"]
     X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
     b.minmax(X1, 0.0, Z1, X2, 0.22, Z2, "redGranite", collide=True)
     b.minmax(X1 + 0.4, 0.22, Z1 + 0.4, X2 - 0.4, 0.25, Z2 - 0.4, "tileFloor")
-    b.stairs(0.0, Z2 + 1.2, 0.0, 0.22, 1.2, 2, 12.0, "-z", mat="granite")
+    b.stairs(0.0, Z2 + 1.2, 0.0, 0.22, 1.2, 2, 11.0, "-z", mat="granite")
 
-    # U-shaped Contemporary Brick & Cream Food Kiosk Pavilions framing an Open Hangout Courtyard!
-    b.minmax(X1 + 0.5, 0.22, Z1 + 0.5, X2 - 0.5, 4.2, Z1 + 5.0, "cream", collide=True)
-    b.minmax(X1 + 0.3, 4.2, Z1 + 0.3, X2 - 0.3, 4.7, Z1 + 5.6, "srmPink")
-    for kx, mat in ((-11.0, "tpOrange"), (-3.6, "srmBlue"), (3.6, "terracotta"), (11.0, "javaGreen")):
-        b.box(kx, 0.78, Z1 + 5.8, 5.4, 1.1, 0.9, mat, collide=True)
-        b.box(kx, 3.2, Z1 + 5.1, 5.2, 0.8, 0.12, mat)
+    # U-shaped rear & side food outlets framing open +Z courtyard
+    b.minmax(X1 + 0.5, 0.22, Z1 + 0.5, X2 - 0.5, 4.2, Z1 + 4.8, "cream", collide=True)
+    b.minmax(X1 + 0.5, 0.22, Z1 + 4.8, X1 + 5.2, 4.0, Z2 - 2.5, "cream", collide=True)
+    b.minmax(X2 - 5.2, 0.22, Z1 + 4.8, X2 - 0.5, 4.0, Z2 - 2.5, "cream", collide=True)
+    b.minmax(X1 + 0.3, 4.2, Z1 + 0.3, X2 - 0.3, 4.65, Z1 + 5.3, "srmPink")
+    for kx, mat in ((-10.0, "tpOrange"), (-3.3, "srmBlue"), (3.3, "terracotta"), (10.0, "javaGreen")):
+        b.box(kx, 0.78, Z1 + 5.5, 5.0, 1.1, 0.85, mat, collide=True)
+        b.box(kx, 3.2, Z1 + 4.9, 4.8, 0.78, 0.12, mat)
 
-    # Central Timber Shade Pergola & Umbrella Hangout Tables
-    for px in (-8.0, 0.0, 8.0):
-        b.cyl(px, 2.2, 2.5, 0.14, 0.14, 3.9, "darkWood", collide=True)
-        b.cyl(px, 3.95, 2.5, 2.4, 2.6, 0.45, "srmPink", segs=8)
-        b.cyl(px, 0.98, 2.5, 1.15, 1.15, 0.07, "wood", collide=True)
+    for px in (-6.5, 0.0, 6.5):
+        b.cyl(px, 2.2, 3.0, 0.14, 0.14, 3.9, "darkWood", collide=True)
+        b.cyl(px, 3.95, 3.0, 2.2, 2.4, 0.42, "srmPink", segs=8)
+        b.cyl(px, 0.98, 3.0, 1.1, 1.1, 0.07, "wood", collide=True)
     return b
 
 
 def build_tech_park_yellow_blue_pink(s):
     """
-    SRM Tech Park (G+15 = 16 storeys, 59m tall, 64m x 40m).
-    Distinctive YELLOW-AND-BLUE tower with PINK ARCHITECTURAL BANDS + Enterable Skylit Central Atrium!
+    SRM Tech Park I (G+15 = 59m, 60m x 36m):
+    Yellow-and-blue twin-wing tower with pink architectural bands, +Z entrance,
+    skylit central atrium, West Wing Tech Park Ground Floor Canteen, and East Wing AI/CSE Lab!
     """
     b = MeshBuilder()
-    W, D = s["width"], s["depth"]  # 64 x 40
+    W, D = s["width"], s["depth"]  # 60 x 36
     X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
     G_Y = 0.48
     POD_H = 6.6
 
     b.minmax(X1, 0.0, Z1, X2, G_Y, Z2, "granite", collide=True)
     b.minmax(X1 + 0.35, G_Y, Z1 + 0.35, X2 - 0.35, G_Y + 0.03, Z2 - 0.35, "tileFloor")
-    b.stairs(0.0, Z2 + 2.6, 0.0, G_Y, 2.6, 4, 10.0, "-z", mat="granite")
+    b.stairs(0.0, Z2 + 2.4, 0.0, G_Y, 2.4, 4, 10.0, "-z", mat="granite")
 
-    # Signature Pink & Yellow Entrance Portico Canopy
-    for cx in (-6.0, 6.0):
-        b.cyl(cx, 4.4, Z2 + 3.8, 0.30, 0.35, 8.8, "offwhite", collide=True)
-    b.minmax(-9.5, 8.6, Z2 - 0.2, 9.5, 9.3, Z2 + 4.8, "srmPink", collide=True)
+    for cx in (-5.8, 5.8):
+        b.cyl(cx, 4.4, Z2 + 3.4, 0.30, 0.35, 8.8, "offwhite", collide=True)
+    b.minmax(-9.0, 8.6, Z2 - 0.2, 9.0, 9.3, Z2 + 4.4, "srmPink", collide=True)
 
-    # Enterable Ground Atrium & East Computing Lab Walls
     b.wall_with_portal(X1, Z2 - 0.2, X2, Z2 - 0.2, G_Y, POD_H, 0.35, "tpYellow",
-                       openings=[(10, 12, 0.9, 5.4, "glassBlue"), (32, 8.0, 0.0, 4.2, None), (54, 12, 0.9, 5.4, "glassBlue")])
+                       openings=[(10, 11, 0.9, 5.4, "glassBlue"), (W * 0.5, 8.0, 0.0, 4.2, None), (W - 10, 11, 0.9, 5.4, "glassBlue")])
     b.wall_with_portal(X1, Z1 + 0.2, X2, Z1 + 0.2, G_Y, POD_H, 0.35, "tpYellow",
-                       openings=[(12, 16, 0.9, 5.4, "glassBlue"), (32, 12, 0.9, 5.4, "glassCyan"), (52, 16, 0.9, 5.4, "glassBlue")])
+                       openings=[(11, 14, 0.9, 5.4, "glassBlue"), (W * 0.5, 11, 0.9, 5.4, "glassCyan"), (W - 11, 14, 0.9, 5.4, "glassBlue")])
     b.wall_with_portal(X1 + 0.2, Z1, X1 + 0.2, Z2, G_Y, POD_H, 0.35, "tpYellow",
-                       openings=[(10, 14, 0.9, 5.4, "glassBlue"), (30, 14, 0.9, 5.4, "glassBlue")])
+                       openings=[(9, 12, 0.9, 5.4, "glassBlue"), (D - 9, 12, 0.9, 5.4, "glassBlue")])
     b.wall_with_portal(X2 - 0.2, Z1, X2 - 0.2, Z2, G_Y, POD_H, 0.35, "tpYellow",
-                       openings=[(10, 14, 0.9, 5.4, "glassBlue"), (30, 14, 0.9, 5.4, "glassBlue")])
+                       openings=[(9, 12, 0.9, 5.4, "glassBlue"), (D - 9, 12, 0.9, 5.4, "glassBlue")])
 
-    # Atrium interior partitions + CSE/AI Workstation Lab (East Wing)
-    b.wall_with_portal(-10.5, Z1 + 0.4, -10.5, Z2 - 0.4, G_Y, POD_H, 0.26, "offwhite",
-                       openings=[(12, 10, 1.0, 4.4, "glassBlue"), (28, 10, 1.0, 4.4, "glassBlue")])
-    b.wall_with_portal(10.5, Z1 + 0.4, 10.5, Z2 - 0.4, G_Y, POD_H, 0.26, "offwhite",
-                       openings=[(10, 8, 1.0, 4.4, "glassBlue"), (22, 5.2, 0.0, 3.4, None), (33, 8, 1.0, 4.4, "glassBlue")])
-    b.cyl(0.0, G_Y + 0.32, 1.5, 2.4, 2.6, 0.64, "granite", segs=16, collide=True)
-    for rx in (17.0, 24.0):
-        for rz in (-9.0, 6.0):
-            b.box(rx, G_Y + 0.76, rz, 1.3, 0.07, 4.4, "offwhite", collide=True)
-            b.box(rx, G_Y + 1.08, rz, 0.08, 0.35, 3.2, "glowScreen")
+    # West Wing: Walkable Ground-Floor Tech Park Canteen!
+    b.wall_with_portal(-10.0, Z1 + 0.4, -10.0, Z2 - 0.4, G_Y, POD_H, 0.26, "offwhite",
+                       openings=[(8, 7, 1.0, 4.4, "glassBlue"), (D * 0.5, 5.4, 0.0, 3.4, None), (D - 8, 7, 1.0, 4.4, "glassBlue")])
+    b.box(X1 + 2.2, G_Y + 0.56, 0.0, 1.2, 1.12, 12.0, "srmPink", collide=True)
+    for tx in (-22.0, -15.5):
+        for tz in (-7.0, 0.0, 7.0):
+            b.box(tx, G_Y + 0.76, tz, 2.2, 0.07, 1.0, "wood", collide=True)
+            b.box(tx, G_Y + 0.44, tz - 0.78, 1.9, 0.05, 0.32, "srmBlue", collide=True)
 
-    b.minmax(X1, 7.08, Z1, -10.5, 7.45, Z2, "concrete", collide=True)
-    b.minmax(10.5, 7.08, Z1, X2, 7.45, Z2, "concrete", collide=True)
-    b.minmax(-10.5, 7.08, Z1, 10.5, 7.45, -13.0, "concrete", collide=True)
+    # East Wing: Walkable CSE / AI Computing Lab!
+    b.wall_with_portal(10.0, Z1 + 0.4, 10.0, Z2 - 0.4, G_Y, POD_H, 0.26, "offwhite",
+                       openings=[(8, 7, 1.0, 4.4, "glassBlue"), (D * 0.5, 5.2, 0.0, 3.4, None), (D - 8, 7, 1.0, 4.4, "glassBlue")])
+    b.cyl(0.0, G_Y + 0.32, 1.5, 2.2, 2.4, 0.64, "granite", segs=16, collide=True)
+    for rx in (16.0, 22.5):
+        for rz in (-7.5, 5.5):
+            b.box(rx, G_Y + 0.76, rz, 1.25, 0.07, 4.2, "offwhite", collide=True)
+            b.box(rx, G_Y + 1.08, rz, 0.08, 0.34, 3.0, "glowScreen")
 
-    # Upper G+15 Twin Yellow-and-Blue Slabs with Signature Pink Architectural Bands!
+    b.minmax(X1, 7.08, Z1, -10.0, 7.45, Z2, "concrete", collide=True)
+    b.minmax(10.0, 7.08, Z1, X2, 7.45, Z2, "concrete", collide=True)
+    b.minmax(-10.0, 7.08, Z1, 10.0, 7.45, Z1 + 6.5, "concrete", collide=True)
+
     y0 = 7.45
     fh = 3.55
     for side in (-1, 1):
-        wx1 = 10.5 if side > 0 else X1 + 0.4
-        wx2 = X2 - 0.4 if side > 0 else -10.5
+        wx1 = 10.0 if side > 0 else X1 + 0.4
+        wx2 = X2 - 0.4 if side > 0 else -10.0
         cx = (wx1 + wx2) * 0.5
         b.minmax(wx1, y0, Z1 + 0.4, wx2, y0 + 14 * fh, Z2 - 0.4, "tpYellow")
-        # Deep blue structural curtain-wall bays flanked by yellow pilasters
-        b.box(cx, y0 + 7 * fh, Z2 - 0.32, 15.6, 13.6 * fh, 0.22, "glassBlue")
-        b.box(cx, y0 + 7 * fh, Z1 + 0.32, 15.6, 13.6 * fh, 0.22, "glassBlue")
-        b.box(side * (W * 0.5 - 0.32), y0 + 7 * fh, 0.0, 0.22, 13.6 * fh, D - 6.0, "glassBlue")
+        b.box(cx, y0 + 7 * fh, Z2 - 0.32, 14.5, 13.6 * fh, 0.22, "glassBlue")
+        b.box(cx, y0 + 7 * fh, Z1 + 0.32, 14.5, 13.6 * fh, 0.22, "glassBlue")
+        b.box(side * (W * 0.5 - 0.32), y0 + 7 * fh, 0.0, 0.22, 13.6 * fh, D - 5.5, "glassBlue")
 
     for f in range(14):
         fy = y0 + f * fh
-        # Distinctive Pink Architectural Horizontal Bands every 3rd level + crown!
         band_mat = "srmPink" if (f % 3 == 0 or f == 13) else "offwhite"
-        b.minmax(X1 - 0.25, fy + 3.15, Z1 - 0.25, -10.2, fy + 3.5, Z2 + 0.25, band_mat)
-        b.minmax(10.2, fy + 3.15, Z1 - 0.25, X2 + 0.25, fy + 3.5, Z2 + 0.25, band_mat)
+        b.minmax(X1 - 0.25, fy + 3.15, Z1 - 0.25, -9.8, fy + 3.5, Z2 + 0.25, band_mat)
+        b.minmax(9.8, fy + 3.15, Z1 - 0.25, X2 + 0.25, fy + 3.5, Z2 + 0.25, band_mat)
         if f % 3 == 1:
-            b.minmax(-10.5, fy, -3.5, 10.5, fy + 0.45, 4.5, "srmPink")
-            b.minmax(-10.5, fy + 0.45, 4.3, 10.5, fy + 1.4, 4.5, "glassCyan")
+            b.minmax(-10.0, fy, -3.2, 10.0, fy + 0.45, 4.2, "srmPink")
+            b.minmax(-10.0, fy + 0.45, 4.0, 10.0, fy + 1.4, 4.2, "glassCyan")
 
     top_y = y0 + 14 * fh
-    b.minmax(X1 - 0.4, top_y, Z1 - 0.4, X2 + 0.4, top_y + 1.6, Z1 + 7.0, "srmPink")
-    b.minmax(X1 - 0.4, top_y, Z1 - 0.4, -10.2, top_y + 1.6, Z2 + 0.4, "srmPink")
-    b.minmax(10.2, top_y, Z1 - 0.4, X2 + 0.4, top_y + 1.6, Z2 + 0.4, "srmPink")
-    b.minmax(-10.2, top_y + 0.6, Z1 + 7.0, 10.2, top_y + 0.85, Z2 - 0.5, "glassCyan")
+    b.minmax(X1 - 0.4, top_y, Z1 - 0.4, X2 + 0.4, top_y + 1.5, Z1 + 6.5, "srmPink")
+    b.minmax(X1 - 0.4, top_y, Z1 - 0.4, -9.8, top_y + 1.5, Z2 + 0.4, "srmPink")
+    b.minmax(9.8, top_y, Z1 - 0.4, X2 + 0.4, top_y + 1.5, Z2 + 0.4, "srmPink")
+    b.minmax(-9.8, top_y + 0.6, Z1 + 6.5, 9.8, top_y + 0.85, Z2 - 0.5, "glassCyan")
     return b
 
 
 def build_tech_park_2_orange(s):
-    """Tech Park 2 (G+15): Separate Distinctive ORANGE Tower beside Tech Park 1!"""
+    """Tech Park II (G+15 = 57.5m): Separate L-stepped Orange Tower (+Z entrance)."""
     b = MeshBuilder()
-    W, D, H = s["width"], s["depth"], s["height"]  # 52 x 38 x 58.5
-    b.minmax(-W * 0.5, 0.0, -D * 0.5, W * 0.5, 0.5, D * 0.5, "acpDark", collide=True)
-    b.minmax(-W * 0.5 + 0.4, 0.5, -D * 0.5 + 0.4, W * 0.5 - 0.4, H - 1.8, D * 0.5 - 0.4, "tpOrange", collide=True)
-    # Recessed stepped glass atrium notch on front & rear faces giving TP2 its own unmistakable silhouette
-    b.box(0.0, H * 0.5, D * 0.5 - 0.25, 14.0, H - 4.0, 0.4, "glassCyan")
-    b.box(0.0, H * 0.5, -D * 0.5 + 0.25, 14.0, H - 4.0, 0.4, "glassCyan")
+    W, D, H = s["width"], s["depth"], s["height"]  # 46 x 30 x 57.5
+    X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
+    b.minmax(X1, 0.0, Z1, X2, 0.5, Z2, "acpDark", collide=True)
+    # Stepped L-wing massing so Tech Park II has its own distinct non-boxy footprint
+    b.minmax(X1 + 0.4, 0.5, Z1 + 0.4, X2 - 0.4, H - 1.8, Z1 + D * 0.58, "tpOrange", collide=True)
+    b.minmax(X1 + 0.4, 0.5, Z1 + D * 0.58, X1 + W * 0.62, H - 1.8, Z2 - 0.4, "tpOrange", collide=True)
+    b.box(X1 + W * 0.31, H * 0.5, Z2 - 0.28, W * 0.48, H - 4.0, 0.35, "glassCyan")
+    b.box(0.0, H * 0.5, Z1 + 0.28, W - 4.0, H - 4.0, 0.35, "glassCyan")
     for f in range(16):
-        fy = 0.5 + f * 3.52
-        b.minmax(-W * 0.5 - 0.15, fy + 2.9, -D * 0.5 - 0.15, W * 0.5 + 0.15, fy + 3.22, D * 0.5 + 0.15, "offwhite")
-        for wx in (-17.5, 17.5):
-            b.box(wx, fy + 1.6, D * 0.5 - 0.3, 13.5, 1.45, 0.16, "glassBlue")
-            b.box(wx, fy + 1.6, -D * 0.5 + 0.3, 13.5, 1.45, 0.16, "glassBlue")
-        b.box(-W * 0.5 + 0.3, fy + 1.6, 0.0, 0.16, 1.45, D - 6.0, "glassBlue")
-        b.box(W * 0.5 - 0.3, fy + 1.6, 0.0, 0.16, 1.45, D - 6.0, "glassBlue")
-    b.stairs(0.0, D * 0.5 + 2.4, 0.0, 0.5, 2.4, 3, 9.0, "-z", mat="granite")
-    b.minmax(-8.5, 5.0, D * 0.5 - 0.2, 8.5, 5.5, D * 0.5 + 4.2, "tpOrange", collide=True)
-    b.minmax(-W * 0.5 - 0.3, H - 1.8, -D * 0.5 - 0.3, W * 0.5 + 0.3, H, D * 0.5 + 0.3, "tpOrange")
+        fy = 0.5 + f * 3.48
+        b.minmax(X1 - 0.12, fy + 2.85, Z1 - 0.12, X2 + 0.12, fy + 3.16, Z1 + D * 0.60, "offwhite")
+        b.minmax(X1 - 0.12, fy + 2.85, Z1 + D * 0.58, X1 + W * 0.64, fy + 3.16, Z2 + 0.12, "offwhite")
+    b.stairs(X1 + W * 0.31, Z2 + 2.2, 0.0, 0.5, 2.2, 3, 8.5, "-z", mat="granite")
+    b.minmax(X1 + W * 0.31 - 7.5, 4.9, Z2 - 0.3, X1 + W * 0.31 + 7.5, 5.4, Z2 + 3.8, "tpOrange", collide=True)
+    b.minmax(X1 - 0.25, H - 1.8, Z1 - 0.25, X2 + 0.25, H, Z1 + D * 0.60, "tpOrange")
+    b.minmax(X1 - 0.25, H - 1.8, Z1 + D * 0.58, X1 + W * 0.64, H, Z2 + 0.25, "tpOrange")
+    return b
+
+
+def build_auditorium_plus_z(s):
+    """
+    Dr. T. P. Ganesan Auditorium (56m wide x 44m deep, G+2 = 20.5m):
+      - Wide horizontal massing facing +Z (front entrance onto Tech Park & Auditorium Concourse!)
+      - Monumental 8-pillar front colonnade & enterable foyer
+      - Twin sweeping exterior ramps on left & right flanks rising from +Z toward -Z
+      - Two smaller Mini-Hall volumes (Mini Hall I & II) nested directly beneath the ramps!
+    """
+    b = MeshBuilder()
+    W, D = s["width"], s["depth"]  # 56 x 44
+    G_Y = 0.60
+    HX = W * 0.5 - 5.2  # Main hall half-width = 22.8m; ramps occupy ±(22.8..27.6m) within 56m footprint!
+    Z1, Z2 = -D * 0.5, D * 0.5  # -22 .. +22
+
+    # Main auditorium plinth & front (+Z) grand staircase
+    b.minmax(-HX, 0.0, Z1, HX, G_Y, Z2 - 2.0, "granite", collide=True)
+    b.minmax(-HX + 0.3, G_Y, Z2 - 10.5, HX - 0.3, G_Y + 0.03, Z2 - 2.2, "tileFloor")
+    b.stairs(0.0, Z2 + 1.4, 0.0, G_Y, 3.4, 5, 17.0, "-z", mat="granite")
+
+    # 8-Column Monumental Front Portico Colonnade on +Z
+    for cx in (-17.5, -12.5, -7.5, -2.5, 2.5, 7.5, 12.5, 17.5):
+        b.cyl(cx, G_Y + 5.8, Z2 - 2.5, 0.50, 0.58, 11.6, "offwhite", segs=14, collide=True)
+    b.minmax(-HX - 0.6, G_Y + 11.6, Z2 - 11.0, HX + 0.6, G_Y + 12.9, Z2 - 1.4, "cream", collide=True)
+    b.minmax(-HX - 0.9, G_Y + 12.9, Z2 - 11.2, HX + 0.9, G_Y + 13.5, Z2 - 1.1, "terracotta")
+
+    # Walkable Front Foyer Wall (z = Z2 - 4.8) with wide open center portal
+    b.wall_with_portal(
+        -HX + 0.3, Z2 - 4.8, HX - 0.3, Z2 - 4.8, G_Y, 8.8, 0.32, "cream",
+        openings=[
+            (9.5, 10.0, 0.9, 7.0, "glassBlue"),
+            (HX - 0.3, 7.2, 0.0, 3.8, None),
+            (2 * HX - 10.1, 10.0, 0.9, 7.0, "glassBlue"),
+        ],
+    )
+    # Main Acoustic Auditorium Hall & Stepped Rear Stage Fly-Tower (z = Z1 .. Z2 - 10.5)
+    b.minmax(-HX + 0.2, G_Y, Z1 + 0.2, HX - 0.2, 15.8, Z2 - 10.5, "sand", collide=True)
+    for dx in (-7.5, 0.0, 7.5):
+        b.box(dx, G_Y + 1.6, Z2 - 10.42, 3.0, 3.2, 0.16, "darkWood")
+        b.box(dx, G_Y + 3.4, Z2 - 10.38, 3.2, 0.36, 0.20, "gold")
+    b.minmax(-HX - 0.3, 15.8, Z1 + 8.0, HX + 0.3, 17.3, Z2 - 10.2, "cream")
+    b.minmax(-HX + 2.5, 15.8, Z1, HX - 2.5, 20.0, Z1 + 9.0, "cream")
+    b.minmax(-HX + 2.2, 20.0, Z1 - 0.2, HX - 2.2, 20.5, Z1 + 9.2, "srmBlue")
+
+    # Twin Front Exterior Ramps on Left & Right Flanks + Two Smaller Mini-Hall Volumes Beneath Ramps!
+    for side in (-1, 1):
+        rx = side * (HX + 2.5)
+        # Climbable ramp rising from front (+Z = +18) toward rear (-Z = -4) up to y = 5.0m
+        b.stairs(rx, 18.0, 0.0, 5.0, 22.0, 22, 4.4, "-z", mat="concrete", solid=True)
+        b.box(rx + side * 2.25, 3.0, 7.0, 0.24, 1.05, 22.2, "offwhite", rot=(-math.atan2(5.0, 22.0), 0, 0))
+        # Mini Hall I & Mini Hall II volumes nested directly beneath the high ramp landing (z = -17 .. -4)!
+        b.minmax(rx - 2.3, 0.0, -17.5, rx + 2.3, 5.0, -4.0, "cream", collide=True)
+        b.minmax(rx - 2.4, 5.0, -17.7, rx + 2.4, 5.9, -3.8, "terracotta", collide=True)
+        b.box(rx + side * 2.34, 1.35, -10.5, 0.12, 2.5, 2.8, "darkWood")
+        b.box(rx + side * 2.36, 3.05, -10.5, 0.12, 0.55, 4.0, "srmBlue")
+    return b
+
+
+def build_crc_tower_plus_z(s):
+    """
+    CRC Block — Class Room Complex (G+8 = 9 levels, 33.8m tall, 28m x 17m = ~413 m2/floor, official 40,018 sq.ft.).
+    Noticeably taller vertical academic tower than G+3 Main Block, with +Z entrance verandah & Smart Classroom CRC-101!
+    """
+    b = MeshBuilder()
+    W, D, H = s["width"], s["depth"], s["height"]  # 28 x 17 x 33.8
+    X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
+    G_Y = 0.45
+    GH = 3.7
+
+    b.minmax(X1, 0.0, Z1, X2, G_Y, Z2, "granite", collide=True)
+    b.minmax(X1 + 0.25, G_Y, Z1 + 0.25, X2 - 0.25, G_Y + 0.03, Z2 - 0.25, "tileFloor")
+    b.stairs(0.0, Z2 + 2.0, 0.0, G_Y, 2.0, 3, 6.5, "-z", mat="granite")
+    b.minmax(-4.5, 3.85, Z2 - 0.2, 4.5, 4.3, Z2 + 2.8, "srmBlue", collide=True)
+
+    # Walkable Ground Floor Classroom CRC-101 & Verandah facing +Z
+    b.wall_with_portal(X1, Z2 - 0.2, X2, Z2 - 0.2, G_Y, GH, 0.30, "sand",
+                       openings=[(5.5, 6.5, 0.9, 3.0, "glassBlue"), (W * 0.5, 4.6, 0.0, 3.1, None), (W - 5.5, 6.5, 0.9, 3.0, "glassBlue")])
+    b.wall_with_portal(X1, Z1 + 0.2, X2, Z1 + 0.2, G_Y, GH, 0.30, "sand",
+                       openings=[(7.0, 8.0, 0.9, 3.0, "glassBlue"), (W - 7.0, 8.0, 0.9, 3.0, "glassBlue")])
+    b.wall_with_portal(X1 + 0.2, Z1, X1 + 0.2, Z2, G_Y, GH, 0.30, "sand",
+                       openings=[(D * 0.5, 9.0, 0.9, 3.0, "glassBlue")])
+    b.wall_with_portal(X2 - 0.2, Z1, X2 - 0.2, Z2, G_Y, GH, 0.30, "sand",
+                       openings=[(D * 0.5, 9.0, 0.9, 3.0, "glassBlue")])
+
+    # Lecture Hall CRC-101 chalkboard & student desks inside ground floor
+    b.box(-7.5, G_Y + 1.8, Z1 + 0.38, 6.0, 1.5, 0.10, "chalkGreen")
+    for row_z in (-3.2, 0.2, 3.4):
+        b.box(-7.5, G_Y + 0.72, row_z, 5.2, 0.07, 0.75, "wood", collide=True)
+        b.box(-7.5, G_Y + 0.44, row_z + 0.6, 5.0, 0.05, 0.32, "srmBlue", collide=True)
+
+    # Upper 8 Floors (G+8 -> 9 levels total, strong vertical tower proportions + T-shaped rear stair core!)
+    b.minmax(X1, G_Y + GH, Z1, X2, G_Y + GH + 0.35, Z2, "concrete", collide=True)
+    y0 = G_Y + GH + 0.35
+    ufh = (H - y0 - 0.9) / 8.0
+    b.minmax(X1 + 0.25, y0, Z1 + 0.25, X2 - 0.25, H - 0.9, Z2 - 0.25, "sand", collide=True)
+    b.minmax(-4.2, 0.45, Z1 - 2.6, 4.2, H + 0.8, Z1 + 0.3, "terracotta", collide=True)
+
+    for f in range(8):
+        fy = y0 + f * ufh
+        b.minmax(X1 - 0.2, fy + ufh * 0.74, Z1 - 0.2, X2 + 0.2, fy + ufh * 0.84, Z2 + 0.2, "offwhite")
+        for wx in (-9.5, -3.2, 3.2, 9.5):
+            b.box(wx, fy + ufh * 0.45, Z2 - 0.20, 4.2, ufh * 0.44, 0.12, "glassBlue")
+            b.box(wx, fy + ufh * 0.45, Z1 + 0.20, 4.2, ufh * 0.44, 0.12, "glassBlue")
+        b.box(X1 + 0.20, fy + ufh * 0.45, 0.0, 0.12, ufh * 0.44, D - 4.0, "glassBlue")
+        b.box(X2 - 0.20, fy + ufh * 0.45, 0.0, 0.12, ufh * 0.44, D - 4.0, "glassBlue")
+
+    b.minmax(X1 - 0.25, H - 0.9, Z1 - 0.25, X2 + 0.25, H, Z2 + 0.25, "terracotta")
     return b
 
 
 def build_barrel_hangar(s):
-    """Mechanical Hangar / Indoor Arena: Wide-span curved barrel-vault industrial workshop!"""
+    """Mechanical Hangar / Indoor Arena: Wide-span curved barrel-vault industrial workshop (+Z bay doors!)."""
     b = MeshBuilder()
     W, D, H = s["width"], s["depth"], s["height"]
     main_m, acc_m, base_m, glass_m = PALETTES[s["palette"]]
     b.minmax(-W * 0.5, 0.0, -D * 0.5, W * 0.5, 0.28, D * 0.5, "concrete", collide=True)
+    wall_h = H * 0.58
 
     if s["enterable"]:
-        # Walkable high-bay engineering hangar with heavy machine tools inside!
-        wall_h = H * 0.58
-        b.wall_with_portal(-W * 0.5, -D * 0.5 + 0.2, W * 0.5, -D * 0.5 + 0.2, 0.28, wall_h, 0.32, main_m,
-                           openings=[(W * 0.5, 9.0, 0.0, wall_h - 0.6, None)])  # Open North Hangar Bay!
-        b.minmax(-W * 0.5, 0.28, D * 0.5 - 0.35, W * 0.5, wall_h + 0.28, D * 0.5, main_m, collide=True)
+        # Wide industrial workshop doors open on +Z facing the fronting road!
+        b.wall_with_portal(-W * 0.5, D * 0.5 - 0.2, W * 0.5, D * 0.5 - 0.2, 0.28, wall_h, 0.32, main_m,
+                           openings=[(W * 0.5, 11.0, 0.0, wall_h - 0.5, None)])
+        b.minmax(-W * 0.5, 0.28, -D * 0.5, W * 0.5, wall_h + 0.28, -D * 0.5 + 0.35, main_m, collide=True)
         b.minmax(-W * 0.5, 0.28, -D * 0.5, -W * 0.5 + 0.35, wall_h + 0.28, D * 0.5, main_m, collide=True)
         b.minmax(W * 0.5 - 0.35, 0.28, -D * 0.5, W * 0.5, wall_h + 0.28, D * 0.5, main_m, collide=True)
-        # Interior CNC / Hydraulic Lathe Machinery & Overhead Gantry Crane Beam
         b.box(0.0, wall_h - 0.3, 0.0, W - 1.2, 0.4, 0.5, "gold")
-        for mx in (-9.0, 0.0, 9.0):
-            b.box(mx, 1.1, 3.5, 3.4, 1.6, 2.2, "acpSilver", collide=True)
-            b.box(mx, 1.5, 3.5, 1.2, 1.1, 2.35, "srmBlue")
+        for mx in (-12.0, 0.0, 12.0):
+            b.box(mx, 1.1, -3.5, 3.6, 1.6, 2.2, "acpSilver", collide=True)
+            b.box(mx, 1.5, -3.5, 1.2, 1.1, 2.35, "srmBlue")
     else:
-        wall_h = H * 0.58
         b.minmax(-W * 0.5, 0.28, -D * 0.5, W * 0.5, wall_h, D * 0.5, main_m, collide=True)
+        b.box(0.0, 2.2, D * 0.5 + 0.06, 6.0, 3.6, 0.12, "acpDark")
 
-    # Clerestory glazing strips + Segmented Curved Barrel-Vault Steel Roof
-    b.box(0.0, wall_h * 0.72, -D * 0.5 - 0.05, W - 12.0, 1.3, 0.12, glass_m)
-    b.box(0.0, wall_h * 0.72, D * 0.5 + 0.05, W - 4.0, 1.3, 0.12, glass_m)
+    # Minimal high clerestory workshop strip (not ordinary classroom windows!) + wide barrel-vault roof
+    b.box(0.0, wall_h * 0.80, -D * 0.5 - 0.05, W - 6.0, 0.95, 0.12, glass_m)
     segs = 9
     arch_r = W * 0.52
     for i in range(segs):
@@ -496,285 +581,276 @@ def build_barrel_hangar(s):
         am = (a0 + a1) * 0.5
         seg_w = 2.0 * arch_r * math.sin((a1 - a0) * 0.5) + 0.25
         cx = math.sin(am) * arch_r
-        cy = wall_h + (math.cos(am) - math.cos(0.95)) * arch_r * 0.55
-        b.box(cx, cy, 0.0, seg_w, 0.22, D + 1.0, acc_m, rot=(0, 0, -am * 0.58))
+        cy = wall_h + (math.cos(am) - math.cos(0.95)) * arch_r * 0.50
+        b.box(cx, cy, 0.0, seg_w, 0.22, D + 1.0, acc_m, rot=(0, 0, -am * 0.55))
     return b
 
 
 def build_truss_aerospace_hangar(s):
-    """Aerospace Engineering Hangar: Wide-span pitched steel-truss hangar with Trainer Aircraft inside!"""
+    """Aerospace Engineering Hangar: Wide-span pitched steel-truss aircraft hangar (+Z bay doors!)."""
     b = MeshBuilder()
-    W, D, H = s["width"], s["depth"], s["height"]  # 36 x 22 x 12.2
+    W, D, H = s["width"], s["depth"], s["height"]  # 45 x 24 x 12.2
     wall_h = 7.2
     b.minmax(-W * 0.5, 0.0, -D * 0.5, W * 0.5, 0.28, D * 0.5, "concrete", collide=True)
-    # Wide-span sliding aircraft doors open on North (-Z) side!
-    b.wall_with_portal(-W * 0.5, -D * 0.5 + 0.25, W * 0.5, -D * 0.5 + 0.25, 0.28, wall_h, 0.35, "acpSilver",
-                       openings=[(W * 0.5, 15.0, 0.0, 5.8, None)])
-    # Stacked steel sliding hangar door leaves parked on left & right jambs
-    b.box(-11.0, 3.1, -D * 0.5 - 0.1, 5.2, 5.7, 0.25, "srmBlue")
-    b.box(11.0, 3.1, -D * 0.5 - 0.1, 5.2, 5.7, 0.25, "srmBlue")
-    b.minmax(-W * 0.5, 0.28, D * 0.5 - 0.35, W * 0.5, wall_h + 0.28, D * 0.5, "acpSilver", collide=True)
+    # Wide sliding aircraft hangar doors open on +Z facing road!
+    b.wall_with_portal(-W * 0.5, D * 0.5 - 0.25, W * 0.5, D * 0.5 - 0.25, 0.28, wall_h, 0.35, "acpSilver",
+                       openings=[(W * 0.5, 16.0, 0.0, 5.8, None)])
+    b.box(-12.5, 3.1, D * 0.5 + 0.1, 6.0, 5.7, 0.25, "srmBlue")
+    b.box(12.5, 3.1, D * 0.5 + 0.1, 6.0, 5.7, 0.25, "srmBlue")
+    b.minmax(-W * 0.5, 0.28, -D * 0.5, W * 0.5, wall_h + 0.28, -D * 0.5 + 0.35, "acpSilver", collide=True)
     b.minmax(-W * 0.5, 0.28, -D * 0.5, -W * 0.5 + 0.35, wall_h + 0.28, D * 0.5, "acpSilver", collide=True)
     b.minmax(W * 0.5 - 0.35, 0.28, -D * 0.5, W * 0.5, wall_h + 0.28, D * 0.5, "acpSilver", collide=True)
 
-    # Pitched Wide-Span Steel Truss Roof
-    slope = 0.22
-    b.box(-W * 0.25, wall_h + 2.1, 0.0, W * 0.54, 0.24, D + 1.2, "srmBlue", rot=(0, 0, slope))
-    b.box(W * 0.25, wall_h + 2.1, 0.0, W * 0.54, 0.24, D + 1.2, "srmBlue", rot=(0, 0, -slope))
-    for tz in (-7.0, 0.0, 7.0):
+    slope = 0.19
+    b.box(-W * 0.25, wall_h + 2.2, 0.0, W * 0.54, 0.24, D + 1.2, "srmBlue", rot=(0, 0, slope))
+    b.box(W * 0.25, wall_h + 2.2, 0.0, W * 0.54, 0.24, D + 1.2, "srmBlue", rot=(0, 0, -slope))
+    for tz in (-7.5, 0.0, 7.5):
         b.box(0.0, wall_h + 0.2, tz, W - 0.8, 0.28, 0.25, "steel")
 
-    # 3D Trainer Jet / Research Aircraft parked inside the Aerospace Hangar!
-    b.cyl(0.0, 1.85, 1.5, 0.65, 0.72, 9.2, "offwhite", segs=12, rot=(math.pi * 0.5, 0, 0), collide=True)
-    b.cyl(0.0, 1.85, -3.7, 0.08, 0.65, 1.4, "crimson", segs=12, rot=(-math.pi * 0.5, 0, 0))
-    b.box(0.0, 2.35, -1.2, 0.85, 0.52, 2.2, "glassCyan")
-    b.box(0.0, 1.85, 1.2, 11.4, 0.14, 2.1, "offwhite", collide=True)  # Main wings!
-    b.box(0.0, 1.86, 1.2, 11.5, 0.12, 0.45, "crimson")
-    b.box(0.0, 2.95, 5.4, 0.14, 1.8, 1.5, "srmBlue")  # Vertical tail fin!
-    b.box(0.0, 2.05, 5.5, 3.8, 0.12, 1.1, "offwhite")  # Horizontal stabilizer
+    # Trainer Aircraft facing +Z hangar apron!
+    b.cyl(0.0, 1.85, -1.5, 0.65, 0.72, 9.2, "offwhite", segs=12, rot=(math.pi * 0.5, 0, 0), collide=True)
+    b.cyl(0.0, 1.85, 3.7, 0.08, 0.65, 1.4, "crimson", segs=12, rot=(math.pi * 0.5, 0, 0))
+    b.box(0.0, 2.35, 1.2, 0.85, 0.52, 2.2, "glassCyan")
+    b.box(0.0, 1.85, -1.2, 11.4, 0.14, 2.1, "offwhite", collide=True)
+    b.box(0.0, 2.95, -5.4, 0.14, 1.8, 1.5, "srmBlue")
+    b.box(0.0, 2.05, -5.5, 3.8, 0.12, 1.1, "offwhite")
     return b
 
 
 def build_aquatic_pool(s):
-    """SRM Aquatic Complex: Sunken shimmering 8-lane Olympic pool, lane ropes, starting blocks & spectator canopy!"""
+    """Dr. T. R. Paarivendhar Aquatic Complex: Olympic 8-lane swimming pool, starting blocks & canopy."""
     b = MeshBuilder()
-    W, D = s["width"], s["depth"]  # 36 x 24
-    # Perimeter tiled pool deck
+    W, D = s["width"], s["depth"]  # 38 x 25
     b.minmax(-W * 0.5, 0.0, -D * 0.5, W * 0.5, 0.35, -D * 0.5 + 4.0, "tileFloor", collide=True)
     b.minmax(-W * 0.5, 0.0, D * 0.5 - 3.5, W * 0.5, 0.35, D * 0.5, "tileFloor", collide=True)
     b.minmax(-W * 0.5, 0.0, -D * 0.5, -W * 0.5 + 4.0, 0.35, D * 0.5, "tileFloor", collide=True)
     b.minmax(W * 0.5 - 4.0, 0.0, -D * 0.5, W * 0.5, 0.35, D * 0.5, "tileFloor", collide=True)
-    # Shimmering Cyan Swimming Pool Basin (blocked from walking across water)
+    b.stairs(0.0, D * 0.5 + 1.2, 0.0, 0.35, 1.2, 2, 8.0, "-z", mat="granite")
     b.minmax(-W * 0.5 + 4.0, 0.0, -D * 0.5 + 4.0, W * 0.5 - 4.0, 0.24, D * 0.5 - 3.5, "poolWater")
     b.add_collider(0.0, 1.0, 0.25, W * 0.5 - 4.1, 1.0, D * 0.5 - 3.8)
-    # Floating lane ropes & diving starting blocks
     for lz in range(-6, 8, 2):
         b.box(0.0, 0.27, lz, W - 8.4, 0.05, 0.08, "gold" if lz == 0 else "offwhite")
         b.box(-W * 0.5 + 3.5, 0.58, lz, 0.65, 0.45, 0.55, "srmBlue")
-    # North Locker Pavilion & Spectator Shade Canopy
     b.minmax(-W * 0.5 + 1.0, 0.35, -D * 0.5 + 0.4, W * 0.5 - 1.0, 3.8, -D * 0.5 + 3.4, "offwhite", collide=True)
     b.minmax(-W * 0.5 + 0.6, 3.8, -D * 0.5 + 0.2, W * 0.5 - 0.6, 4.25, -D * 0.5 + 4.6, "srmBlue")
     return b
 
 
-def build_temple_gopuram(s):
-    """SRM Sri Ganesh Temple: Pillared granite mandapam & stepped Dravidian Gopuram tower with kalasams!"""
+def build_sports_pavilion(s):
+    """SRM Sports Ground Covered Grandstand & Changing Pavilion (34m x 11m, overlooks sports turf)."""
     b = MeshBuilder()
-    b.minmax(-6.5, 0.0, -8.5, 6.5, 0.55, 8.5, "redGranite", collide=True)
-    # Open Pillared Mandapam Porch
-    for px in (-4.8, -1.8, 1.8, 4.8):
-        for pz in (-7.2, -3.5):
+    W, D = s["width"], s["depth"]
+    X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
+    b.minmax(X1, 0.0, Z1, X2, 0.4, Z2, "concrete", collide=True)
+    # Tiered spectator seating steps facing -Z (toward the sports field behind) + road access on +Z
+    for tier in range(4):
+        ty = 0.4 + tier * 0.65
+        b.minmax(X1 + 1.0, ty, Z1 + tier * 1.6, X2 - 1.0, ty + 0.65, Z2 - 1.5, "cream", collide=True)
+    for cx in range(int(X1) + 2, int(X2), 8):
+        b.cyl(cx, 4.4, Z2 - 1.0, 0.20, 0.24, 6.2, "steel", collide=True)
+    b.box(0.0, 7.6, 0.0, W + 1.2, 0.24, D + 1.6, "srmBlue", rot=(-0.14, 0, 0))
+    return b
+
+
+def build_temple_gopuram(s):
+    """SRM Sri Ganesh Temple: Pillared mandapam facing +Z & stepped Dravidian Gopuram tower."""
+    b = MeshBuilder()
+    b.minmax(-6.5, 0.0, -6.2, 6.5, 0.55, 6.2, "redGranite", collide=True)
+    b.stairs(0.0, 7.2, 0.0, 0.55, 1.0, 3, 4.8, "-z", mat="granite")
+    for px in (-4.6, -1.6, 1.6, 4.6):
+        for pz in (2.2, 5.2):
             b.cyl(px, 2.2, pz, 0.24, 0.28, 3.3, "cream", collide=True)
-    b.minmax(-5.6, 3.85, -8.0, 5.6, 4.3, 0.0, "cream", collide=True)
-    # Inner Sanctum Garbhagriha & 5-Tier Stepped Dravidian Gopuram Vimana!
-    b.minmax(-4.6, 0.55, 0.0, 4.6, 4.3, 7.6, "cream", collide=True)
+    b.minmax(-5.4, 3.85, 0.0, 5.4, 4.3, 5.8, "cream", collide=True)
+    b.minmax(-4.5, 0.55, -5.6, 4.5, 4.3, 0.2, "cream", collide=True)
     for tier in range(5):
-        tw = 7.6 - tier * 1.15
-        td = 6.6 - tier * 0.95
-        ty = 4.3 + tier * 1.15
-        b.box(0.0, ty + 0.45, 3.6, tw, 0.9, td, "gopuramGold" if tier % 2 == 0 else "terracotta")
-        b.box(0.0, ty + 0.98, 3.6, tw + 0.35, 0.2, td + 0.35, "cream")
+        tw = 7.4 - tier * 1.1
+        td = 5.4 - tier * 0.78
+        ty = 4.3 + tier * 1.1
+        b.box(0.0, ty + 0.45, -2.7, tw, 0.9, td, "gopuramGold" if tier % 2 == 0 else "terracotta")
+        b.box(0.0, ty + 0.96, -2.7, tw + 0.3, 0.18, td + 0.3, "cream")
     for kx in (-0.8, 0.0, 0.8):
-        b.cyl(kx, 10.45, 3.6, 0.04, 0.22, 0.65, "gold", segs=8)
+        b.cyl(kx, 10.1, -2.7, 0.04, 0.20, 0.6, "gold", segs=8)
     return b
 
 
 def build_mosque_dome(s):
-    """Campus Mosque: Arched white prayer hall, emerald dome & tall corner minaret."""
+    """Campus Masjid & Prayer Hall (+Z entrance, white arches, green dome & minaret)."""
     b = MeshBuilder()
-    b.minmax(-7.5, 0.0, -7.5, 7.5, 0.4, 7.5, "granite", collide=True)
-    b.minmax(-6.8, 0.4, -6.5, 6.8, 5.2, 6.5, "offwhite", collide=True)
-    b.minmax(-7.1, 5.2, -6.8, 7.1, 5.6, 6.8, "domeGreen")
-    b.cyl(0.0, 6.8, 0.0, 0.6, 3.8, 2.5, "domeGreen", segs=16)
-    b.cyl(0.0, 8.4, 0.0, 0.04, 0.14, 0.8, "gold", segs=8)
-    # Corner Minaret
-    b.cyl(6.2, 6.2, -6.0, 0.68, 0.82, 11.6, "offwhite", segs=12, collide=True)
-    b.cyl(6.2, 10.6, -6.0, 1.05, 1.05, 0.35, "domeGreen", segs=12)
-    b.cyl(6.2, 12.6, -6.0, 0.06, 0.72, 1.4, "domeGreen", segs=12)
+    b.minmax(-7.2, 0.0, -6.8, 7.2, 0.4, 6.8, "granite", collide=True)
+    b.stairs(0.0, 7.6, 0.0, 0.4, 0.9, 2, 5.0, "-z", mat="granite")
+    b.minmax(-6.6, 0.4, -6.2, 6.6, 5.2, 6.2, "offwhite", collide=True)
+    b.minmax(-6.9, 5.2, -6.5, 6.9, 5.6, 6.5, "domeGreen")
+    b.cyl(0.0, 6.8, 0.0, 0.6, 3.6, 2.4, "domeGreen", segs=16)
+    b.cyl(5.8, 6.0, 5.5, 0.65, 0.80, 11.2, "offwhite", segs=12, collide=True)
+    b.cyl(5.8, 12.2, 5.5, 0.06, 0.70, 1.3, "domeGreen", segs=12)
     return b
 
 
 def build_church_steeple(s):
-    """Campus Chapel / Church: Steep gabled nave, lancet windows & bell steeple with cross."""
+    """Campus Chapel / Church (+Z entrance steeple & gabled nave)."""
     b = MeshBuilder()
-    b.minmax(-7.5, 0.0, -9.5, 7.5, 0.4, 9.5, "granite", collide=True)
-    b.minmax(-6.5, 0.4, -8.5, 6.5, 5.4, 8.5, "cream", collide=True)
-    b.box(-3.5, 6.9, 0.0, 7.6, 0.28, 18.0, "terracotta", rot=(0, 0, 0.48))
-    b.box(3.5, 6.9, 0.0, 7.6, 0.28, 18.0, "terracotta", rot=(0, 0, -0.48))
-    # Front Bell Steeple & Cross
-    b.minmax(-2.2, 0.4, -9.2, 2.2, 10.2, -5.8, "offwhite", collide=True)
-    b.cyl(0.0, 11.5, -7.5, 0.08, 2.3, 2.6, "terracotta", segs=4, rot=(0, math.pi * 0.25, 0))
-    b.box(0.0, 13.3, -7.5, 0.16, 1.3, 0.16, "gold")
-    b.box(0.0, 13.5, -7.5, 0.85, 0.16, 0.16, "gold")
-    return b
-
-
-def build_campus_park(s):
-    """SRM Campus Park: Landscaped lawns, circular amphitheatre seating steps & timber shade pavilion."""
-    b = MeshBuilder()
-    W, D = s["width"], s["depth"]
-    b.minmax(-W * 0.5, 0.0, -D * 0.5, W * 0.5, 0.08, D * 0.5, "turf")
-    b.minmax(-2.2, 0.08, -D * 0.5, 2.2, 0.12, D * 0.5, "tileFloor")
-    b.minmax(-W * 0.5, 0.08, -2.2, W * 0.5, 0.12, 2.2, "tileFloor")
-    # Central Gazebo Pavilion
-    b.cyl(0.0, 0.2, 0.0, 5.4, 5.8, 0.4, "granite", segs=12, collide=True)
-    for a in range(6):
-        ang = (a / 6) * math.tau
-        b.cyl(math.cos(ang) * 4.4, 2.1, math.sin(ang) * 4.4, 0.16, 0.18, 3.6, "offwhite", collide=True)
-    b.cyl(0.0, 4.4, 0.0, 0.3, 5.6, 1.3, "terracotta", segs=12)
+    b.minmax(-7.2, 0.0, -8.2, 7.2, 0.4, 8.2, "granite", collide=True)
+    b.stairs(0.0, 9.0, 0.0, 0.4, 0.9, 2, 5.0, "-z", mat="granite")
+    b.minmax(-6.2, 0.4, -7.6, 6.2, 5.2, 7.6, "cream", collide=True)
+    b.box(-3.3, 6.7, 0.0, 7.2, 0.28, 16.0, "terracotta", rot=(0, 0, 0.48))
+    b.box(3.3, 6.7, 0.0, 7.2, 0.28, 16.0, "terracotta", rot=(0, 0, -0.48))
+    b.minmax(-2.1, 0.4, 4.8, 2.1, 10.0, 8.0, "offwhite", collide=True)
+    b.cyl(0.0, 11.3, 6.4, 0.08, 2.2, 2.5, "terracotta", segs=4, rot=(0, math.pi * 0.25, 0))
+    b.box(0.0, 13.0, 6.4, 0.16, 1.2, 0.16, "gold")
+    b.box(0.0, 13.2, 6.4, 0.80, 0.16, 0.16, "gold")
     return b
 
 
 # ==============================================================================
-# TAILORED PARAMETRIC ARCHITECTURAL ARCHETYPE BUILDERS (Distinct Silhouette/Roof/Bays)
+# PHASE 8 — 10 INDIAN UNIVERSITY ARCHITECTURAL PRESETS + POLYGON WING MASSING
 # ==============================================================================
+
+def _extrude_wing_boxes(shape: str, w: float, d: float) -> list[tuple[float, float, float, float]]:
+    """Decompose L, U, H, T, or RECT footprint into exact non-overlapping (x1, z1, x2, z2) wing boxes."""
+    hw, hd = w * 0.5, d * 0.5
+    if shape == "L":
+        ix = -hw + w * 0.44
+        iz = -hd + d * 0.48
+        return [(-hw, -hd, hw, iz), (-hw, iz, ix, hd)]
+    if shape == "U":
+        wx = hw - w * 0.28
+        cz = hd - d * 0.52
+        return [(-hw, -hd, hw, cz), (-hw, cz, -wx, hd), (wx, cz, hw, hd)]
+    if shape == "H":
+        wx = hw - w * 0.28
+        bz = d * 0.18
+        return [(-hw, -hd, -wx, hd), (wx, -hd, hw, hd), (-wx, -bz, wx, bz)]
+    if shape == "T":
+        sx = w * 0.21
+        bz = -hd + d * 0.46
+        return [(-hw, -hd, hw, bz), (-sx, bz, sx, hd)]
+    return [(-hw, -hd, hw, hd)]
+
+
+def _decorate_wing_windows(b: MeshBuilder, x1: float, z1: float, x2: float, z2: float, FL: int, fh: float, glass_m: str, acc_m: str):
+    w = x2 - x1
+    d = z2 - z1
+    for f in range(FL):
+        fy = 0.45 + f * fh
+        # Concrete chajja sunshade band
+        b.minmax(x1 - 0.18, fy + fh * 0.73, z1 - 0.18, x2 + 0.18, fy + fh * 0.81, z2 + 0.18,
+                 acc_m if f == FL - 1 else "offwhite")
+        n_wx = max(1, int((w - 1.6) // 3.8))
+        sp_x = (w - 1.6) / n_wx
+        for wi in range(n_wx):
+            wx = x1 + 0.8 + (wi + 0.5) * sp_x
+            b.box(wx, fy + fh * 0.46, z2 + 0.04, sp_x * 0.64, fh * 0.42, 0.10, glass_m)
+            b.box(wx, fy + fh * 0.46, z1 - 0.04, sp_x * 0.64, fh * 0.42, 0.10, glass_m)
+        n_wz = max(1, int((d - 1.6) // 3.8))
+        sp_z = (d - 1.6) / n_wz
+        for wi in range(n_wz):
+            wz = z1 + 0.8 + (wi + 0.5) * sp_z
+            b.box(x1 - 0.04, fy + fh * 0.46, wz, 0.10, fh * 0.42, sp_z * 0.64, glass_m)
+            b.box(x2 + 0.04, fy + fh * 0.46, wz, 0.10, fh * 0.42, sp_z * 0.64, glass_m)
+
 
 def build_tailored_structure(s):
     """
-    Generates unique, dimension-exact, floor-exact 3D architecture for each academic,
-    hostel, hospital, workshop, or facility block based on its `archType` and `palette`.
+    Phase 8 Preset Builder — Clean, believable Indian university architecture with:
+      - Exact multi-wing polygon massing (`L`, `U`, `H`, `T`, `RECT`)
+      - Floor-count-accurate heights, chajjas, repeated windows, parapets, and balconies
+      - Main entrance steps, doors, and portico ALWAYS facing `local +Z` (fronting road)!
     """
     b = MeshBuilder()
     W, D, H, FL = s["width"], s["depth"], s["height"], max(1, s["floors"])
     arch = s["archType"].strip()
+    preset = s["archPreset"]
+    shape = s.get("footprintShape", "RECT")
     main_m, acc_m, base_m, glass_m = PALETTES.get(s["palette"], ("cream", "srmBlue", "granite", "glassBlue"))
     X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
-    fh = (H - 0.5) / FL
+    fh = (H - 0.45) / FL
 
-    # Plinth & Entrance Steps
-    b.minmax(X1, 0.0, Z1, X2, 0.45, Z2, base_m, collide=True)
-    b.stairs(0.0, Z1 - 1.8, 0.0, 0.45, 1.8, 3, min(7.0, W * 0.35), "+z", mat="granite")
+    wings = _extrude_wing_boxes(shape, W - 0.4, D - 0.4)
+
+    # Determine front entrance X position on the wing reaching furthest toward +Z
+    front_wing = max(wings, key=lambda wb: wb[3])
+    ent_x = (front_wing[0] + front_wing[2]) * 0.5
+    ent_z = front_wing[3]
+    ent_w = min(6.4, (front_wing[2] - front_wing[0]) * 0.45)
+
+    # Grounded plinth across every wing + Front (+Z) entrance steps
+    for wx1, wz1, wx2, wz2 in wings:
+        b.minmax(wx1 - 0.2, 0.0, wz1 - 0.2, wx2 + 0.2, 0.45, wz2 + 0.2, base_m, collide=True)
+    b.stairs(ent_x, ent_z + 1.5, 0.0, 0.45, 1.5, 3, max(2.4, ent_w), "-z", mat="granite")
+
+    if arch == "bus_terminus":
+        for px in range(int(X1) + 3, int(X2), 7):
+            b.cyl(px, 2.6, 0.0, 0.18, 0.22, 4.8, "steel", collide=True)
+        b.box(0.0, 5.1, 0.0, W + 1.2, 0.26, D + 1.2, "srmBlue", rot=(-0.08, 0, 0))
+        return b
 
     if arch == "sawtooth_workshop":
-        # Industrial engineering workshop with sawtooth north-light skylights & roller shutter bay!
-        b.minmax(X1 + 0.2, 0.45, Z1 + 0.2, X2 - 0.2, H - 1.4, Z2 - 0.2, main_m, collide=True)
-        b.box(0.0, 2.2, Z1 + 0.14, min(6.5, W * 0.35), 3.4, 0.12, "acpDark")
+        # Industrial laboratory / workshop preset (sawtooth roof skylights + rolling door on +Z!)
+        b.minmax(X1 + 0.2, 0.45, Z1 + 0.2, X2 - 0.2, H - 1.3, Z2 - 0.2, main_m, collide=True)
+        b.box(0.0, 2.15, Z2 - 0.14, min(6.5, W * 0.34), 3.3, 0.12, "acpDark")
         bays = max(2, int(W // 7))
         bw = (W - 1.0) / bays
         for i in range(bays):
             bx = X1 + 0.5 + (i + 0.5) * bw
-            b.box(bx, H - 0.7, 0.0, bw * 0.92, 1.5, D - 1.2, acc_m, rot=(0, 0, 0.24))
-            b.box(bx + bw * 0.42, H - 0.7, 0.0, 0.18, 1.3, D - 1.6, glass_m)
+            b.box(bx, H - 0.65, 0.0, bw * 0.92, 1.4, D - 1.0, acc_m, rot=(0, 0, 0.22))
+            b.box(bx + bw * 0.42, H - 0.65, 0.0, 0.16, 1.2, D - 1.4, glass_m)
         return b
 
     if arch == "arch_studio":
-        # Architecture / B.Arch Studio: brick lower floors + cantilevered upper concrete studio + skylights!
+        # Architecture / B.Arch studio buildings (brick lower + cantilevered concrete studio + north-light monitors)
         split_y = 0.45 + H * 0.48
-        b.minmax(X1 + 0.3, 0.45, Z1 + 0.3, X2 - 1.8, split_y, Z2 - 0.3, main_m, collide=True)
-        b.minmax(X1 + 1.8, split_y, Z1 - 0.4, X2 + 0.8, H - 0.8, Z2 + 0.6, acc_m, collide=True)
-        for f in range(FL):
-            fy = 0.45 + f * fh
-            b.box(0.0, fy + fh * 0.55, Z1 - (0.45 if fy >= split_y else -0.25), W - 5.0, fh * 0.52, 0.15, glass_m)
-            b.box(0.0, fy + fh * 0.55, Z2 + (0.65 if fy >= split_y else -0.25), W - 5.0, fh * 0.52, 0.15, glass_m)
-        for sx in (-W * 0.25, W * 0.2):
-            b.box(sx, H - 0.2, 0.0, W * 0.32, 1.2, D * 0.7, "offwhite", rot=(0, 0, 0.22))
+        for wx1, wz1, wx2, wz2 in wings:
+            b.minmax(wx1, 0.45, wz1, wx2, split_y, wz2, main_m, collide=True)
+            b.minmax(wx1 - 0.35, split_y, wz1 - 0.35, wx2 + 0.35, H - 0.7, wz2 + 0.35, acc_m, collide=True)
+            _decorate_wing_windows(b, wx1, wz1, wx2, wz2, FL, fh, glass_m, "offwhite")
+        b.box(ent_x, 1.75, ent_z + 0.06, min(3.2, ent_w * 0.7), 2.5, 0.12, "darkWood")
+        b.minmax(ent_x - ent_w * 0.55, 3.3, ent_z - 0.1, ent_x + ent_w * 0.55, 3.65, ent_z + 2.0, "offwhite", collide=True)
         return b
 
-    if arch in ("hostel_tower", "hostel_midrise"):
-        # Residential Hostel Architecture: U/H indentation + individual floor balcony grids & railings!
-        b.minmax(X1 + 0.3, 0.45, Z1 + 0.3, X2 - 0.3, H, Z2 - 0.3, "cream", collide=True)
-        # Projecting side residential wings for non-boxy silhouette
-        wing_w = W * 0.28
-        b.minmax(X1 + 0.2, 0.45, Z1 - 0.9, X1 + wing_w, H + 0.4, Z2 + 0.9, main_m, collide=True)
-        b.minmax(X2 - wing_w, 0.45, Z1 - 0.9, X2 - 0.2, H + 0.4, Z2 + 0.9, main_m, collide=True)
-        for f in range(FL):
-            fy = 0.45 + f * fh
-            # White balcony slab & railing band across every residential level!
-            b.minmax(X1 - 0.05, fy + 0.95, Z1 - 1.0, X2 + 0.05, fy + 1.12, Z1 + 0.35, "offwhite")
-            b.minmax(X1 - 0.05, fy + 0.95, Z2 - 0.35, X2 + 0.05, fy + 1.12, Z2 + 1.0, "offwhite")
-            b.box(0.0, fy + fh * 0.58, Z1 + 0.24, W - 2.4, fh * 0.42, 0.14, glass_m)
-            b.box(0.0, fy + fh * 0.58, Z2 - 0.24, W - 2.4, fh * 0.42, 0.14, glass_m)
-        # Warden entry canopy & rooftop water tanks
-        b.minmax(-3.8, 3.5, Z1 - 2.6, 3.8, 3.9, Z1 + 0.3, acc_m, collide=True)
-        b.cyl(-W * 0.22, H + 1.1, 0.0, 1.5, 1.5, 2.0, "offwhite", segs=10)
-        b.cyl(W * 0.22, H + 1.1, 0.0, 1.5, 1.5, 2.0, "offwhite", segs=10)
+    if preset == "Hostel":
+        # Residential Hostel preset: multi-wing footprint + floor-by-floor balconies & rooftop water tanks
+        for wx1, wz1, wx2, wz2 in wings:
+            b.minmax(wx1, 0.45, wz1, wx2, H, wz2, main_m, collide=True)
+            for f in range(FL):
+                fy = 0.45 + f * fh
+                b.minmax(wx1 - 0.35, fy + 0.92, wz2 - 0.1, wx2 + 0.35, fy + 1.10, wz2 + 0.75, "offwhite")
+                b.minmax(wx1 - 0.35, fy + 0.92, wz1 - 0.75, wx2 + 0.35, fy + 1.10, wz1 + 0.1, "offwhite")
+            _decorate_wing_windows(b, wx1, wz1, wx2, wz2, FL, fh, glass_m, acc_m)
+            b.minmax(wx1 - 0.2, H, wz1 - 0.2, wx2 + 0.2, H + 0.75, wz2 + 0.2, acc_m)
+        b.box(ent_x, 1.7, ent_z + 0.06, min(2.8, ent_w * 0.7), 2.4, 0.12, "darkWood")
+        b.minmax(ent_x - 3.4, 3.4, ent_z - 0.2, ent_x + 3.4, 3.8, ent_z + 2.2, acc_m, collide=True)
+        b.cyl(wings[0][0] + 3.0, H + 1.0, (wings[0][1] + wings[0][3]) * 0.5, 1.3, 1.3, 1.8, "offwhite", segs=10)
         return b
 
     if arch == "hospital_wing":
-        # Multi-wing Hospital Complex with central taller clinical tower, ambulance porch & Red Cross!
-        b.minmax(X1 + 0.3, 0.45, Z1 + 0.3, X2 - 0.3, H - fh, Z2 - 0.3, main_m, collide=True)
-        b.minmax(-W * 0.24, 0.45, Z1 - 0.8, W * 0.24, H + 1.8, Z2 + 0.8, "offwhite", collide=True)
-        for f in range(FL):
-            fy = 0.45 + f * fh
-            b.minmax(X1, fy + fh * 0.72, Z1, X2, fy + fh * 0.82, Z2, acc_m)
-            b.box(0.0, fy + fh * 0.48, Z1 + 0.22, W - 3.0, fh * 0.38, 0.14, glass_m)
-            b.box(0.0, fy + fh * 0.48, Z2 - 0.22, W - 3.0, fh * 0.38, 0.14, glass_m)
-        # Drive-through ambulance canopy + Red Medical Cross
-        b.minmax(-6.0, 4.1, Z1 - 4.4, 6.0, 4.6, Z1 + 0.2, acc_m, collide=True)
-        b.box(0.0, H + 0.6, Z1 - 0.88, 2.2, 0.68, 0.16, "crimson")
-        b.box(0.0, H + 0.6, Z1 - 0.88, 0.68, 2.2, 0.16, "crimson")
+        # Multi-wing Hospital Complex with central clinical core, +Z ambulance canopy & medical cross
+        for wx1, wz1, wx2, wz2 in wings:
+            b.minmax(wx1, 0.45, wz1, wx2, H, wz2, main_m, collide=True)
+            _decorate_wing_windows(b, wx1, wz1, wx2, wz2, FL, fh, glass_m, acc_m)
+            b.minmax(wx1 - 0.2, H, wz1 - 0.2, wx2 + 0.2, H + 0.85, wz2 + 0.2, acc_m)
+        b.minmax(-5.5, 0.45, -4.5, 5.5, H + 2.0, 4.5, "offwhite", collide=True)
+        b.minmax(ent_x - 5.2, 4.0, ent_z - 0.2, ent_x + 5.2, 4.5, ent_z + 3.8, acc_m, collide=True)
+        b.box(ent_x, H + 0.9, ent_z + 0.1, 2.1, 0.62, 0.16, "crimson")
+        b.box(ent_x, H + 0.9, ent_z + 0.1, 0.62, 2.1, 0.16, "crimson")
         return b
 
-    if arch == "bus_terminus":
-        # Covered Transit Bus Bays
-        b.minmax(X1, 0.0, Z1, X2, 0.3, Z2, "concrete", collide=True)
-        for px in range(int(X1) + 3, int(X2), 7):
-            b.cyl(px, 2.6, 0.0, 0.18, 0.22, 4.8, "steel", collide=True)
-        b.box(0.0, 5.1, 0.0, W + 1.5, 0.28, D + 1.5, "srmBlue", rot=(0.08, 0, 0))
-        return b
+    # General Academic Block / Research Building / Laboratory / Cafeteria / Small Administrative Facility
+    for idx, (wx1, wz1, wx2, wz2) in enumerate(wings):
+        b.minmax(wx1, 0.45, wz1, wx2, H, wz2, main_m, collide=True)
+        _decorate_wing_windows(b, wx1, wz1, wx2, wz2, FL, fh, glass_m, acc_m)
+        b.minmax(wx1 - 0.2, H, wz1 - 0.2, wx2 + 0.2, H + 0.78, wz2 + 0.2, acc_m)
+        # Vertical sun-breaker pilaster divisions on major academic / research / lab blocks
+        if preset in ("Academic block", "Research building", "Laboratory") and (wx2 - wx1) >= 20:
+            step = max(4, int((wx2 - wx1) // 7))
+            for vx in range(int(wx1) + 3, int(wx2) - 2, step):
+                b.box(vx, H * 0.52, wz2 + 0.12, 0.28, H - 0.9, 0.38, acc_m)
+                b.box(vx, H * 0.52, wz1 - 0.12, 0.28, H - 0.9, 0.38, acc_m)
 
-    if arch == "hotel_complex":
-        # SRM Hotel: Stepped L/Courtyard hospitality facade with grand porte-cochere & warm gold accents
-        b.minmax(X1 + 0.3, 0.45, Z1 + 0.3, X2 - 0.3, H, Z2 - 0.3, main_m, collide=True)
-        b.minmax(-7.0, 4.4, Z2 - 0.2, 7.0, 5.0, Z2 + 4.8, acc_m, collide=True)
-        b.cyl(-5.8, 2.2, Z2 + 4.0, 0.28, 0.32, 4.4, "offwhite", collide=True)
-        b.cyl(5.8, 2.2, Z2 + 4.0, 0.28, 0.32, 4.4, "offwhite", collide=True)
-        for f in range(FL):
-            fy = 0.45 + f * fh
-            b.minmax(X1, fy + fh * 0.78, Z1, X2, fy + fh * 0.88, Z2, acc_m)
-            b.box(0.0, fy + fh * 0.48, Z2 - 0.22, W - 4.0, fh * 0.42, 0.15, glass_m)
-            b.box(0.0, fy + fh * 0.48, Z1 + 0.22, W - 4.0, fh * 0.42, 0.15, glass_m)
-        return b
-
-    # Academic / Research / Mess / Retail Blocks (`courtyard_academic`, `stepped_fins`, `research_tower`, `glass_office`, etc.)
-    b.minmax(X1 + 0.3, 0.45, Z1 + 0.3, X2 - 0.3, H, Z2 - 0.3, main_m, collide=True)
-    if arch in ("courtyard_academic", "research_tower"):
-        # Projecting end stairwell towers for authentic Indian college block massing
-        tw = min(6.5, W * 0.22)
-        b.minmax(X1, 0.45, Z1 - 0.6, X1 + tw, H + 1.6, Z2 + 0.6, acc_m, collide=True)
-        b.minmax(X2 - tw, 0.45, Z1 - 0.6, X2, H + 1.6, Z2 + 0.6, acc_m, collide=True)
-
-    if arch in ("stepped_fins", "glass_office"):
-        # Vertical architectural sun-breaker fins across facade
-        step = max(3, int(W // 9))
-        for vx in range(int(X1) + 3, int(X2) - 2, step):
-            b.box(vx, H * 0.5, Z1 + 0.08, 0.32, H - 1.0, 0.55, acc_m)
-            b.box(vx, H * 0.5, Z2 - 0.08, 0.32, H - 1.0, 0.55, acc_m)
-
-    for f in range(FL):
-        fy = 0.45 + f * fh
-        # South Indian Chajja sunshade band
-        b.minmax(X1 - 0.25, fy + fh * 0.72, Z1 - 0.25, X2 + 0.25, fy + fh * 0.80, Z2 + 0.25,
-                 acc_m if f == FL - 1 else "offwhite")
-        # Individual window bays along front & back
-        n_win = max(2, int((W - 4.0) // 4.2))
-        win_spacing = (W - 4.0) / n_win
-        for wi in range(n_win):
-            wx = X1 + 2.0 + (wi + 0.5) * win_spacing
-            b.box(wx, fy + fh * 0.46, Z1 + 0.24, win_spacing * 0.68, fh * 0.42, 0.14, glass_m)
-            b.box(wx, fy + fh * 0.46, Z2 - 0.24, win_spacing * 0.68, fh * 0.42, 0.14, glass_m)
-        b.box(X1 + 0.24, fy + fh * 0.46, 0.0, 0.14, fh * 0.42, D - 3.5, glass_m)
-        b.box(X2 - 0.24, fy + fh * 0.46, 0.0, 0.14, fh * 0.42, D - 3.5, glass_m)
-
-    # Entrance portico canopy + roof parapet
-    b.minmax(-min(5.0, W * 0.25), 3.8, Z1 - 2.4, min(5.0, W * 0.25), 4.25, Z1 + 0.3, acc_m, collide=True)
-    b.minmax(X1 - 0.2, H, Z1 - 0.2, X2 + 0.2, H + 0.85, Z2 + 0.2, acc_m)
+    # Entrance doors & portico canopy on +Z facing road
+    b.box(ent_x, 1.7, ent_z + 0.06, min(3.0, ent_w * 0.72), 2.4, 0.12, "darkWood")
+    canopy_y = min(H - 0.5, 3.7)
+    b.minmax(ent_x - ent_w * 0.55, canopy_y, ent_z - 0.2, ent_x + ent_w * 0.55, canopy_y + 0.38, ent_z + 2.1, acc_m, collide=True)
     return b
-
-
-def adapt_existing_hero(fn_name, s):
-    from generate_campus_glbs import (
-        build_clock_tower,
-        build_tp_ganesan_auditorium,
-        build_crc_academic_block,
-        build_sports_arena,
-    )
-    return {
-        "clock_tower": build_clock_tower,
-        "auditorium": build_tp_ganesan_auditorium,
-        "crc_enterable": build_crc_academic_block,
-        "sports_arena": build_sports_arena,
-    }[fn_name]()
 
 
 HERO_DISPATCH = {
@@ -782,17 +858,16 @@ HERO_DISPATCH = {
     "railway_station": build_potheri_station,
     "university_building": build_distinctive_ub,
     "central_library": build_standalone_library,
-    "clock_tower": lambda s: adapt_existing_hero("clock_tower", s),
+    "clock_tower": lambda s: build_clock_tower(),
     "java_food_court": build_java_food_court_v2,
     "vendhar_square": build_vendhar_square,
     "tech_park_1": build_tech_park_yellow_blue_pink,
     "tech_park_2": build_tech_park_2_orange,
-    "auditorium": lambda s: adapt_existing_hero("auditorium", s),
-    "campus_park": build_campus_park,
-    "crc_enterable": lambda s: adapt_existing_hero("crc_enterable", s),
+    "auditorium": build_auditorium_plus_z,
+    "crc_enterable": build_crc_tower_plus_z,
     "barrel_hangar": build_barrel_hangar,
     "truss_hangar": build_truss_aerospace_hangar,
-    "sports_arena": lambda s: adapt_existing_hero("sports_arena", s),
+    "sports_pavilion": build_sports_pavilion,
     "aquatic_pool": build_aquatic_pool,
     "temple_gopuram": build_temple_gopuram,
     "mosque_dome": build_mosque_dome,
@@ -826,7 +901,11 @@ def main():
     with open(OUT_COLLIDER_TS, "w", encoding="utf-8") as fp:
         fp.write("\n".join(ts_lines))
 
-    print(f"SUCCESS: Compiled {len(STRUCTURES)} individual .glb models | Total size: {total_bytes/1024/1024:.2f} MB | Total colliders: {sum(len(v) for v in collider_map.values())}")
+    print(
+        f"SUCCESS: Compiled {len(STRUCTURES)} individual .glb models | "
+        f"Total size: {total_bytes / 1024 / 1024:.2f} MB | "
+        f"Total colliders: {sum(len(v) for v in collider_map.values())}"
+    )
 
 
 if __name__ == "__main__":

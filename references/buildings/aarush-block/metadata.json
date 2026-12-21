@@ -1,0 +1,43 @@
+{
+  "id": "aarush-block",
+  "name": "Aarush Student Innovation Block",
+  "shortName": "Aarush Block (G+2)",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.821322,
+  "lon": 80.04094,
+  "x": -247.0,
+  "z": 181.5,
+  "width": 8.5,
+  "depth": 6.5,
+  "rotY": -2.7302,
+  "floors": 3,
+  "floorLabel": "G + 2 (780 sq. ft.)",
+  "height": 10.6,
+  "archPreset": "Small administrative facility",
+  "archType": "pavilion_small",
+  "palette": "creamGold",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -4.25,
+      -3.25
+    ],
+    [
+      4.25,
+      -3.25
+    ],
+    [
+      4.25,
+      3.25
+    ],
+    [
+      -4.25,
+      3.25
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 780,
+  "notes": "Official schedule: G+2, 780 sq. ft. small low-rise institutional structure"
+}

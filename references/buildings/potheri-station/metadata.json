@@ -4,20 +4,40 @@
   "shortName": "Potheri Station",
   "zone": "Transit & Frontage",
   "category": "Transport",
-  "lat": 12.821893,
-  "lon": 80.037293,
-  "x": -532.0,
-  "z": 136.0,
-  "width": 22.0,
-  "depth": 92.0,
-  "rotY": 0.0,
+  "lat": 12.821884,
+  "lon": 80.038123,
+  "x": -467.1,
+  "z": 136.7,
+  "width": 86.0,
+  "depth": 22.0,
+  "rotY": 0.9531,
   "floors": 2,
-  "floorLabel": "Platforms 1 & 2 + FOB",
+  "floorLabel": "Platforms 1 & 2 + Pedestrian FOB",
   "height": 9.5,
+  "archPreset": "Small administrative facility",
   "archType": "railway_station",
   "palette": "station",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -43.0,
+      -11.0
+    ],
+    [
+      43.0,
+      -11.0
+    ],
+    [
+      43.0,
+      11.0
+    ],
+    [
+      -43.0,
+      11.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Wikipedia 12.82167 N, 80.03722 E across GST Road from SRM Main Arch Gate"
+  "notes": "Verified 12.8214 N, 80.0376 E along ~35.2 deg NE Chennai-Chengalpattu rail line across GST Road"
 }

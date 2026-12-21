@@ -1,5 +1,13 @@
-import { CAMPUS_STRUCTURES, type CampusStructure, type MapCategory } from './buildings';
-import { ROAD_CENTRELINES, ROUNDABOUTS } from './campusRoads';
+import { CAMPUS_STRUCTURES, type ArchitecturalPreset, type CampusStructure, type MapCategory } from './buildings';
+import {
+  CAMPUS_WALL_SEGMENTS,
+  ORIENTED_GREEN_ZONES,
+  ORIENTED_PARKING_ZONES,
+  RAILWAY_CORRIDOR,
+  ROAD_CENTRELINES,
+  ROUNDABOUTS,
+  type OrientedZoneBox,
+} from './campusRoads';
 
 export interface Rect {
   x1: number;
@@ -8,72 +16,96 @@ export interface Rect {
   z2: number;
 }
 
-export interface RoadDef extends Rect {
+export interface RoadSegmentDef {
   id: string;
+  roadId: string;
   name: string;
-  axis: 'x' | 'z';
+  x1: number;
+  z1: number;
+  x2: number;
+  z2: number;
+  cx: number;
+  cz: number;
+  length: number;
+  width: number;
+  /** Yaw around +Y so local Z axis aligns along (x2-x1, z2-z1): yaw = atan2(dx, dz) */
+  yaw: number;
   lanes: number;
-  median?: number;
+  median: boolean;
 }
 
-export const WORLD_BOUNDS: Rect = { x1: -565, z1: -285, x2: 365, z2: 295 };
-export const CAMPUS_WALL_X = -470;
-export const GATE_Z_CENTER = 136;
-export const GATE_Z_HALF = 15.5;
+export const WORLD_BOUNDS: Rect = { x1: -575, z1: -365, x2: 510, z2: 430 };
 
-/** Convert centreline road segments into axis-aligned road slabs for rendering & occupancy checks. */
-export const ROADS: RoadDef[] = ROAD_CENTRELINES.flatMap((rc) => {
-  const segs: RoadDef[] = [];
-  const hw = rc.width * 0.5;
+export {
+  CAMPUS_WALL_SEGMENTS,
+  ORIENTED_GREEN_ZONES,
+  ORIENTED_PARKING_ZONES,
+  RAILWAY_CORRIDOR,
+  ROAD_CENTRELINES,
+  ROUNDABOUTS,
+};
+export type { OrientedZoneBox };
+
+/** Arbitrary-angle road segments derived directly from WGS84 road polylines. */
+export const ROAD_SEGMENTS: RoadSegmentDef[] = ROAD_CENTRELINES.flatMap((rc) => {
+  const segs: RoadSegmentDef[] = [];
   for (let i = 0; i < rc.points.length - 1; i++) {
-    const [xa, za] = rc.points[i];
-    const [xb, zb] = rc.points[i + 1];
-    const alongX = Math.abs(xb - xa) >= Math.abs(zb - za);
+    const [x1, z1] = rc.points[i];
+    const [x2, z2] = rc.points[i + 1];
+    const dx = x2 - x1;
+    const dz = z2 - z1;
+    const length = Math.hypot(dx, dz);
+    if (length < 0.1) continue;
     segs.push({
       id: rc.points.length > 2 ? `${rc.id}-${i}` : rc.id,
+      roadId: rc.id,
       name: rc.name,
-      x1: Math.min(xa, xb) - (alongX ? 0 : hw),
-      x2: Math.max(xa, xb) + (alongX ? 0 : hw),
-      z1: Math.min(za, zb) - (alongX ? hw : 0),
-      z2: Math.max(za, zb) + (alongX ? hw : 0),
-      axis: alongX ? 'x' : 'z',
+      x1,
+      z1,
+      x2,
+      z2,
+      cx: (x1 + x2) * 0.5,
+      cz: (z1 + z2) * 0.5,
+      length,
+      width: rc.width,
+      yaw: Math.atan2(dx, dz),
       lanes: rc.width >= 15 ? 4 : 2,
-      median: rc.median ? 1.4 : undefined,
+      median: rc.median,
     });
   }
   return segs;
 });
 
-export { ROUNDABOUTS };
+/** Unique road junction nodes so diagonal road bends render seamless asphalt collars. */
+export const ROAD_JUNCTIONS: { x: number; z: number; radius: number }[] = (() => {
+  const nodes: { x: number; z: number; radius: number }[] = [];
+  for (const rc of ROAD_CENTRELINES) {
+    const r = rc.width * 0.5;
+    for (const [px, pz] of rc.points) {
+      const hit = nodes.find((n) => Math.hypot(n.x - px, n.z - pz) < 1.5);
+      if (hit) hit.radius = Math.max(hit.radius, r);
+      else nodes.push({ x: px, z: pz, radius: r });
+    }
+  }
+  return nodes;
+})();
 
-export const FOOTPATHS: Rect[] = [
-  // GST Road pedestrian promenade between Potheri Station & Pink Arch Gate
-  { x1: -520, z1: 90, x2: -510, z2: 185 },
-  { x1: -494, z1: 120, x2: -470, z2: 129.5 },
-  { x1: -494, z1: 142.5, x2: -470, z2: 152 },
-  // Entrance Avenue & Central Boulevard North/South Sidewalks
-  { x1: -468, z1: 126.5, x2: -303, z2: 129.5 },
-  { x1: -468, z1: 142.5, x2: -303, z2: 145.5 },
-  { x1: -267, z1: 126.5, x2: 229, z2: 129.5 },
-  { x1: -267, z1: 142.5, x2: 229, z2: 145.5 },
-  // Vendhar Square & Java Food Court Plazas
-  { x1: -376, z1: 117, x2: -336, z2: 126.5 },
-  { x1: -273, z1: 119.5, x2: -235, z2: 126.5 },
-  // University Building & Central Library Connecting Plaza
-  { x1: -228, z1: 92, x2: -118, z2: 102 },
-  { x1: -228, z1: 42, x2: -156, z2: 52 },
-  // Auditorium & Campus Park Walkways
-  { x1: -92, z1: -44, x2: -24, z2: 26 },
-  // Tech Park 1 & Tech Park 2 Grand Concourse
-  { x1: 4, z1: -102, x2: 152, z2: -88 },
-  // Main Campus Engineering & Hangar Connecting Walkways
-  { x1: -12, z1: 42, x2: 182, z2: 48 },
-  { x1: -12, z1: 91, x2: 182, z2: 96 },
-  { x1: -24, z1: 145.5, x2: 196, z2: 153 },
-  // Hostel Cluster Courtyards
-  { x1: -428, z1: 217, x2: -184, z2: 232 },
-  { x1: 42, z1: 201, x2: 336, z2: 215 },
-];
+export function localToWorldXZ(cx: number, cz: number, rotY: number, lx: number, lz: number): [number, number] {
+  const c = Math.cos(rotY);
+  const s = Math.sin(rotY);
+  return [
+    Number((cx + lx * c + lz * s).toFixed(2)),
+    Number((cz - lx * s + lz * c).toFixed(2)),
+  ];
+}
+
+export function worldToLocalXZ(cx: number, cz: number, rotY: number, wx: number, wz: number): [number, number] {
+  const dx = wx - cx;
+  const dz = wz - cz;
+  const c = Math.cos(rotY);
+  const s = Math.sin(rotY);
+  return [dx * c - dz * s, dx * s + dz * c];
+}
 
 export interface CampusBuildingPlacement extends Rect {
   id: string;
@@ -82,9 +114,15 @@ export interface CampusBuildingPlacement extends Rect {
   shortName: string;
   zone: CampusStructure['zone'];
   category: MapCategory;
+  archPreset: ArchitecturalPreset;
+  footprintShape: string;
+  localFootprint: [number, number][];
+  worldFootprint: [number, number][];
   lat: number;
   lon: number;
   position: [number, number, number];
+  width: number;
+  depth: number;
   rotY: number;
   floors: number;
   floorLabel: string;
@@ -95,6 +133,7 @@ export interface CampusBuildingPlacement extends Rect {
   notes: string;
   color: string;
   navPoint: [number, number];
+  accessWalkway: { cx: number; cz: number; width: number; length: number; yaw: number } | null;
 }
 
 const CAT_COLORS: Record<MapCategory, string> = {
@@ -107,93 +146,143 @@ const CAT_COLORS: Record<MapCategory, string> = {
   Transport: '#38bdf8',
 };
 
-function computeApproachPoint(s: CampusStructure): [number, number] {
-  // Choose nearest road edge just outside the structure's front/south/north face
-  let best: [number, number] = [s.x, s.z + s.depth * 0.5 + 4];
-  let bestDist = Infinity;
-  const candidates: [number, number][] = [
-    [s.x, s.z + s.depth * 0.5 + 4.5],
-    [s.x, s.z - s.depth * 0.5 - 4.5],
-    [s.x - s.width * 0.5 - 4.5, s.z],
-    [s.x + s.width * 0.5 + 4.5, s.z],
-  ];
-  for (const [cx, cz] of candidates) {
-    for (const r of ROADS) {
-      const rx = Math.max(r.x1, Math.min(r.x2, cx));
-      const rz = Math.max(r.z1, Math.min(r.z2, cz));
-      const d = Math.hypot(cx - rx, cz - rz);
-      if (d < bestDist) {
-        bestDist = d;
-        best = [cx, cz];
+function distPointToSeg(px: number, pz: number, x1: number, z1: number, x2: number, z2: number) {
+  const dx = x2 - x1;
+  const dz = z2 - z1;
+  const l2 = dx * dx + dz * dz;
+  if (l2 < 1e-6) return { d: Math.hypot(px - x1, pz - z1), qx: x1, qz: z1 };
+  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (pz - z1) * dz) / l2));
+  const qx = x1 + t * dx;
+  const qz = z1 + t * dz;
+  return { d: Math.hypot(px - qx, pz - qz), qx, qz };
+}
+
+export const BUILDINGS: CampusBuildingPlacement[] = CAMPUS_STRUCTURES.map((s) => {
+  const worldPoly = s.footprint.map(([lx, lz]) => localToWorldXZ(s.x, s.z, s.rotY, lx, lz));
+  const xs = worldPoly.map((p) => p[0]);
+  const zs = worldPoly.map((p) => p[1]);
+
+  // Front entrance sits on local +Z face (+s.depth / 2), facing directly onto the fronting road!
+  const frontDoor = localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5);
+  const navPt: [number, number] =
+    s.id === 'main-arch-gate'
+      ? localToWorldXZ(s.x, s.z, s.rotY, 10, 0)
+      : s.id === 'clock-tower'
+        ? [s.x, s.z + 20]
+        : localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5 + 3.8);
+
+  // Short pedestrian access path connecting front entrance (+Z) to the nearest road kerb
+  let accessWalkway: CampusBuildingPlacement['accessWalkway'] = null;
+  if (s.id !== 'main-arch-gate' && s.id !== 'clock-tower') {
+    let bestD = Infinity;
+    let bestQ: [number, number] | null = null;
+    let roadHalf = 5;
+    for (const seg of ROAD_SEGMENTS) {
+      const hit = distPointToSeg(frontDoor[0], frontDoor[1], seg.x1, seg.z1, seg.x2, seg.z2);
+      if (hit.d < bestD) {
+        bestD = hit.d;
+        bestQ = [hit.qx, hit.qz];
+        roadHalf = seg.width * 0.5;
       }
     }
+    if (bestQ && bestD > roadHalf + 1.0 && bestD < roadHalf + 26.0) {
+      const vx = bestQ[0] - frontDoor[0];
+      const vz = bestQ[1] - frontDoor[1];
+      const len = Math.max(1.5, bestD - roadHalf + 0.4);
+      const ux = vx / bestD;
+      const uz = vz / bestD;
+      accessWalkway = {
+        cx: frontDoor[0] + ux * (len * 0.5),
+        cz: frontDoor[1] + uz * (len * 0.5),
+        width: s.enterable ? 5.2 : 3.4,
+        length: len,
+        yaw: Math.atan2(ux, uz),
+      };
+    }
   }
-  return [Number(best[0].toFixed(1)), Number(best[1].toFixed(1))];
+
+  return {
+    id: s.id,
+    glb: s.glb,
+    name: s.name,
+    shortName: s.shortName,
+    zone: s.zone,
+    category: s.category,
+    archPreset: s.archPreset,
+    footprintShape: s.footprintShape,
+    localFootprint: s.footprint,
+    worldFootprint: worldPoly,
+    lat: s.lat,
+    lon: s.lon,
+    position: [s.x, 0, s.z],
+    width: s.width,
+    depth: s.depth,
+    rotY: s.rotY,
+    x1: Math.min(...xs),
+    x2: Math.max(...xs),
+    z1: Math.min(...zs),
+    z2: Math.max(...zs),
+    floors: s.floors,
+    floorLabel: s.floorLabel,
+    height: s.height,
+    enterable: s.enterable,
+    verificationStatus: s.verificationStatus,
+    officialSqFt: s.officialSqFt,
+    notes: s.notes,
+    color: CAT_COLORS[s.category],
+    navPoint: navPt,
+    accessWalkway,
+  };
+});
+
+export function insideOrientedBox(
+  px: number,
+  pz: number,
+  cx: number,
+  cz: number,
+  width: number,
+  depth: number,
+  rotY: number,
+  pad = 0,
+): boolean {
+  const [lx, lz] = worldToLocalXZ(cx, cz, rotY, px, pz);
+  return Math.abs(lx) <= width * 0.5 + pad && Math.abs(lz) <= depth * 0.5 + pad;
 }
 
-export const BUILDINGS: CampusBuildingPlacement[] = CAMPUS_STRUCTURES.map((s) => ({
-  id: s.id,
-  glb: s.glb,
-  name: s.name,
-  shortName: s.shortName,
-  zone: s.zone,
-  category: s.category,
-  lat: s.lat,
-  lon: s.lon,
-  position: [s.x, 0, s.z],
-  rotY: s.rotY,
-  x1: s.x - s.width / 2,
-  x2: s.x + s.width / 2,
-  z1: s.z - s.depth / 2,
-  z2: s.z + s.depth / 2,
-  floors: s.floors,
-  floorLabel: s.floorLabel,
-  height: s.height,
-  enterable: s.enterable,
-  verificationStatus: s.verificationStatus,
-  officialSqFt: s.officialSqFt,
-  notes: s.notes,
-  color: CAT_COLORS[s.category],
-  navPoint: s.id === 'main-arch-gate' ? [-458, 136] : s.id === 'clock-tower' ? [-285, 115] : computeApproachPoint(s),
-}));
+/** True OBB & Arbitrary-Angle Road Segment occupancy check — zero trees on roads or inside buildings! */
+export function isOccupied(x: number, z: number, pad = 2.2): boolean {
+  for (const seg of ROAD_SEGMENTS) {
+    const hit = distPointToSeg(x, z, seg.x1, seg.z1, seg.x2, seg.z2);
+    if (hit.d <= seg.width * 0.5 + pad + 0.8) return true;
+  }
+  for (const rb of ROUNDABOUTS) {
+    if (Math.hypot(x - rb.x, z - rb.z) <= rb.outerR + pad) return true;
+  }
+  for (const wall of CAMPUS_WALL_SEGMENTS) {
+    for (let i = 0; i < wall.length - 1; i++) {
+      const hit = distPointToSeg(x, z, wall[i][0], wall[i][1], wall[i + 1][0], wall[i + 1][1]);
+      if (hit.d <= 3.0 + pad) return true;
+    }
+  }
+  const railHit = distPointToSeg(x, z, RAILWAY_CORRIDOR[0][0], RAILWAY_CORRIDOR[0][1], RAILWAY_CORRIDOR[1][0], RAILWAY_CORRIDOR[1][1]);
+  if (railHit.d <= 6.5 + pad) return true;
 
-export interface GreenArea extends Rect {
-  id: string;
-  name: string;
-  kind: 'lawn' | 'field' | 'water';
-}
-
-export const GREEN_AREAS: GreenArea[] = [
-  { id: 'potheri-lake', name: 'Potheri Lake', x1: -555, z1: -265, x2: -514, z2: -80, kind: 'water' },
-  { id: 'campus-park-lawn', name: 'Central Campus Park Lawn', x1: -92, z1: -150, x2: -36, z2: -98, kind: 'lawn' },
-  { id: 'ub-lawn', name: 'University Building Heritage Garden', x1: -226, z1: 103, x2: -158, z2: 125, kind: 'lawn' },
-  { id: 'sports-pitch', name: 'SRM Main Football & Athletics Turf', x1: 112, z1: -32, x2: 180, z2: 24, kind: 'field' },
-];
-
-export const PARKING: Rect[] = [
-  { x1: -446, z1: 72, x2: -404, z2: 92 },   // Arch Gate & Bus Stand Two-Wheeler/Car Parking
-  { x1: -16, z1: -146, x2: 4, z2: -104 },   // Tech Park Two-Wheeler Parking
-  { x1: 244, z1: -10, x2: 268, z2: 16 },    // Medical & Global Hospital Visitor Parking
-];
-
-export function insideRect(x: number, z: number, r: Rect, pad = 0) {
-  return x >= r.x1 - pad && x <= r.x2 + pad && z >= r.z1 - pad && z <= r.z2 + pad;
-}
-
-/** Ensures zero trees or props are ever placed on road surfaces, roundabouts, walkways, or buildings! */
-export function isOccupied(x: number, z: number, pad = 2.2) {
-  if (ROADS.some((r) => insideRect(x, z, r, pad + 0.8))) return true;
-  if (ROUNDABOUTS.some((rb) => Math.hypot(x - rb.x, z - rb.z) <= rb.outerR + pad)) return true;
-  if (FOOTPATHS.some((r) => insideRect(x, z, r, pad))) return true;
-  if (BUILDINGS.some((r) => insideRect(x, z, r, pad + 2.5))) return true;
-  if (PARKING.some((r) => insideRect(x, z, r, pad))) return true;
-  if (GREEN_AREAS.some((r) => (r.kind === 'field' || r.kind === 'water') && insideRect(x, z, r, pad + 2))) return true;
-  if (Math.abs(x - CAMPUS_WALL_X) < 4) return true;
+  for (const b of BUILDINGS) {
+    if (insideOrientedBox(x, z, b.position[0], b.position[2], b.width, b.depth, b.rotY, pad + 2.2)) return true;
+  }
+  for (const p of ORIENTED_PARKING_ZONES) {
+    if (insideOrientedBox(x, z, p.x, p.z, p.width, p.depth, p.rotY, pad + 0.5)) return true;
+  }
+  for (const g of ORIENTED_GREEN_ZONES) {
+    if ((g.kind === 'field' || g.kind === 'water') && insideOrientedBox(x, z, g.x, g.z, g.width, g.depth, g.rotY, pad + 1.5)) {
+      return true;
+    }
+  }
   return false;
 }
 
 /* -------------------------------------------------------------------------- */
-/* Automated Road-Intersection Waypoint Router (Follows actual road network!) */
+/* Automated Road-Following Waypoint Router (Follows diagonal & curved roads) */
 /* -------------------------------------------------------------------------- */
 
 interface RoadGraphNode {
@@ -209,19 +298,18 @@ const ROAD_GRAPH = (() => {
   const addPt = (x: number, z: number) => {
     const rx = Math.round(x * 2) / 2;
     const rz = Math.round(z * 2) / 2;
-    const hit = pts.findIndex((p) => Math.hypot(p.x - rx, p.z - rz) < 3.0);
+    const hit = pts.findIndex((p) => Math.hypot(p.x - rx, p.z - rz) < 3.5);
     if (hit >= 0) return hit;
     pts.push({ id: `n${pts.length}`, x: rx, z: rz });
     return pts.length - 1;
   };
 
-  // Sample every road centreline every 22m + all segment intersections so any turn is connected!
   for (const rc of ROAD_CENTRELINES) {
     for (let i = 0; i < rc.points.length - 1; i++) {
       const [x1, z1] = rc.points[i];
       const [x2, z2] = rc.points[i + 1];
       const len = Math.hypot(x2 - x1, z2 - z1);
-      const steps = Math.max(1, Math.ceil(len / 22));
+      const steps = Math.max(1, Math.ceil(len / 20));
       let prev = addPt(x1, z1);
       for (let s = 1; s <= steps; s++) {
         const t = s / steps;
@@ -232,14 +320,14 @@ const ROAD_GRAPH = (() => {
     }
   }
 
-  // Link nearby intersection nodes (including across roundabouts)
   for (let i = 0; i < pts.length; i++) {
     for (let j = i + 1; j < pts.length; j++) {
       const d = Math.hypot(pts[i].x - pts[j].x, pts[i].z - pts[j].z);
-      if (d < 34) {
-        // Connect if close or on the same roundabout ring
+      if (d < 36) {
         const onRb = ROUNDABOUTS.some(
-          (rb) => Math.hypot(pts[i].x - rb.x, pts[i].z - rb.z) < rb.outerR + 8 && Math.hypot(pts[j].x - rb.x, pts[j].z - rb.z) < rb.outerR + 8,
+          (rb) =>
+            Math.hypot(pts[i].x - rb.x, pts[i].z - rb.z) < rb.outerR + 8 &&
+            Math.hypot(pts[j].x - rb.x, pts[j].z - rb.z) < rb.outerR + 8,
         );
         if (d < 16 || onRb) edges.push([i, j]);
       }
@@ -301,12 +389,14 @@ export function computeCampusRoute(sx: number, sz: number, tx: number, tz: numbe
     }
   }
 
-  const out: [number, number][] = [];
+  const chain: [number, number][] = [[tx, tz]];
   let cur = gIdx;
-  while (cur >= 0) {
-    out.unshift([pts[cur].x, pts[cur].z]);
+  let guard = 0;
+  while (cur >= 0 && guard++ < 500) {
+    chain.push([pts[cur].x, pts[cur].z]);
     if (cur === sIdx) break;
     cur = prev[cur];
   }
-  return [[sx, sz], ...out, [tx, tz]];
+  chain.push([sx, sz]);
+  return chain.reverse();
 }

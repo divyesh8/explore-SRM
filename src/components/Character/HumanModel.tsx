@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { Fragment, useEffect, useMemo, useRef } from 'react';
 import { createPortal, useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
@@ -435,23 +435,29 @@ export function HumanModel({
       {config.bottomStyle === 'joggers' &&
         (['LeftLeg', 'RightLeg'] as const).map(
           (bn) =>
-            bones[bn] &&
-            createPortal(
-              <mesh key={bn} position={[0, -0.36, 0]}>
-                <cylinderGeometry args={[0.056, 0.052, 0.06, 12]} />
-                <meshStandardMaterial color="#1b1d22" roughness={0.85} />
-              </mesh>,
-              bones[bn],
+            bones[bn] && (
+              <Fragment key={`jog-${bn}`}>
+                {createPortal(
+                  <mesh position={[0, -0.36, 0]}>
+                    <cylinderGeometry args={[0.056, 0.052, 0.06, 12]} />
+                    <meshStandardMaterial color="#1b1d22" roughness={0.85} />
+                  </mesh>,
+                  bones[bn],
+                )}
+              </Fragment>
             ),
         )}
 
       {/* 5. FOOTWEAR PORTALS: Sneakers, Casual, Sports Shoes, or Open Sandals */}
       {(['LeftFoot', 'RightFoot'] as const).map(
         (bn) =>
-          bones[bn] &&
-          createPortal(
-            <FootwearAttachment key={bn} style={config.footwearStyle} color={config.shoeColor} />,
-            bones[bn],
+          bones[bn] && (
+            <Fragment key={`foot-${bn}`}>
+              {createPortal(
+                <FootwearAttachment style={config.footwearStyle} color={config.shoeColor} />,
+                bones[bn],
+              )}
+            </Fragment>
           ),
       )}
     </group>

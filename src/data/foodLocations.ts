@@ -1,10 +1,12 @@
-// AUTO-GENERATED — SRM KTR Exterior & Interior Cafeterias / Food Outlets
+// AUTO-GENERATED — SRM KTR Exterior & Interior Cafeterias / Food Locations
 export interface CampusFoodLocation {
   id: string;
   name: string;
   buildingId: string;
   isInterior: boolean;
   floor: string;
+  lat: number;
+  lon: number;
   x: number;
   z: number;
   highlights: string[];
@@ -12,33 +14,37 @@ export interface CampusFoodLocation {
 export const FOOD_LOCATIONS: CampusFoodLocation[] = [
   {
     "id": "java-food-court",
-    "name": "Java Green Food Court",
+    "name": "Java Green / Java Food Court",
     "buildingId": "java-food-court",
     "isInterior": false,
-    "floor": "Ground Open-Air Pavilion",
-    "x": -254.0,
-    "z": 108.0,
+    "floor": "Ground Open-Air Multi-Stall Complex",
+    "lat": 12.823555,
+    "lon": 80.044361,
+    "x": 20.4,
+    "z": 3.6,
     "highlights": [
-      "Subway / Wraps",
       "Madras Tiffin & Dosa",
       "Fresh Juices & Shakes",
-      "Chai & Filter Coffee",
-      "20+ Stalls"
+      "Wraps & Rolls",
+      "Filter Coffee & Chai",
+      "20+ Individual Stalls"
     ]
   },
   {
     "id": "vendhar-square",
-    "name": "Vendhar Square Food & Hangout Plaza",
+    "name": "Vendhar Square Food & Commercial Plaza",
     "buildingId": "vendhar-square",
     "isInterior": false,
-    "floor": "Ground Courtyard",
-    "x": -356.0,
-    "z": 104.0,
+    "floor": "Ground Open Courtyard",
+    "lat": 12.823035,
+    "lon": 80.044792,
+    "x": 54.1,
+    "z": 45.0,
     "highlights": [
       "Bakery & Cafe",
-      "Shawarma & Grill",
-      "Ice Cream Kiosk",
-      "Outdoor Seating"
+      "Grill & Shawarma",
+      "Ice Cream & Cold Brew",
+      "Student Courtyard Seating"
     ]
   },
   {
@@ -46,12 +52,14 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "University Building Ground Floor Canteen",
     "buildingId": "university-building",
     "isInterior": true,
-    "floor": "Ground Floor (West Canteen Wing)",
-    "x": -208.0,
-    "z": 72.0,
+    "floor": "Ground Floor (West Wing inside University Building)",
+    "lat": 12.823747,
+    "lon": 80.041605,
+    "x": -195.0,
+    "z": -11.7,
     "highlights": [
-      "Idli / Pongal / Poori Breakfast",
-      "South Indian Meals & Biryani",
+      "South Indian Breakfast & Meals",
+      "Biryani & Variety Rice",
       "Fresh Puffs & Cool Drinks"
     ]
   },
@@ -60,12 +68,14 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "University Building 5th Floor Food Outlets",
     "buildingId": "university-building",
     "isInterior": true,
-    "floor": "5th Floor Concourse (via UB Atrium Directory)",
-    "x": -192.0,
-    "z": 66.0,
+    "floor": "5th Floor Concourse (inside University Building)",
+    "lat": 12.823797,
+    "lon": 80.041817,
+    "x": -178.4,
+    "z": -15.7,
     "highlights": [
-      "Quick Break Tea & Coffee",
-      "Sandwiches & Packaged Refreshments"
+      "Quick-Break Tea & Filter Coffee",
+      "Sandwiches & Packaged Snacks"
     ]
   },
   {
@@ -73,12 +83,46 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "University Building 8th Floor Food Outlets",
     "buildingId": "university-building",
     "isInterior": true,
-    "floor": "8th Floor Concourse (via UB Atrium Directory)",
-    "x": -192.0,
-    "z": 78.0,
+    "floor": "8th Floor Concourse (inside University Building)",
+    "lat": 12.823646,
+    "lon": 80.041799,
+    "x": -179.8,
+    "z": -3.7,
     "highlights": [
-      "Faculty & Student Snack Bar",
-      "Espresso & Cold Beverages"
+      "Upper-Floor Refreshment Counter",
+      "Hot & Cold Beverages"
+    ]
+  },
+  {
+    "id": "tech-park-canteen",
+    "name": "Tech Park Ground Floor Canteen",
+    "buildingId": "tech-park",
+    "isInterior": true,
+    "floor": "Ground Floor West Dining Wing (inside SRM Tech Park I)",
+    "lat": 12.824761,
+    "lon": 80.045377,
+    "x": 99.8,
+    "z": -92.5,
+    "highlights": [
+      "Tech Park Student Meals & Tiffin",
+      "Espresso & Snacks Counter",
+      "Indoor Atrium Dining"
+    ]
+  },
+  {
+    "id": "main-entrance-food-joint",
+    "name": "Main Entrance & Gate 4 Food Joint",
+    "buildingId": "main-entrance-food-joint",
+    "isInterior": false,
+    "floor": "Ground Roadside Food Stalls (Opposite Potheri Station)",
+    "lat": 12.823004,
+    "lon": 80.039915,
+    "x": -327.1,
+    "z": 47.5,
+    "highlights": [
+      "Potheri Fast Food & Parotta",
+      "Fresh Fruit Juice & Chai",
+      "Quick Commuter Snacks"
     ]
   },
   {
@@ -86,12 +130,14 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "Sannasi Hostel Mess",
     "buildingId": "sannasi-mess",
     "isInterior": false,
-    "floor": "Ground & 1st Floor Dining",
-    "x": -222.0,
-    "z": -80.0,
+    "floor": "Ground & 1st Floor Mess Hall",
+    "lat": 12.823158,
+    "lon": 80.048392,
+    "x": 335.4,
+    "z": 35.2,
     "highlights": [
-      "North & South Indian Buffet",
-      "Sannasi A/B/C Resident Dining"
+      "Sannasi & Began Resident Dining",
+      "North & South Indian Steam Kitchen"
     ]
   },
   {
@@ -99,12 +145,14 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "Paari / Kaari / Oori Central Hostel Mess",
     "buildingId": "west-hostel-mess",
     "isInterior": false,
-    "floor": "Ground & 1st Floor Dining",
-    "x": -350.0,
-    "z": 184.0,
+    "floor": "Ground & 1st Floor Mess Hall",
+    "lat": 12.819593,
+    "lon": 80.041,
+    "x": -242.3,
+    "z": 319.2,
     "highlights": [
-      "First-Year Men's Hostel Dining",
-      "Steam Kitchen & Evening Tiffin"
+      "West Men's Hostel Dining",
+      "Breakfast, Lunch, Tiffin & Dinner"
     ]
   },
   {
@@ -112,12 +160,14 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "Meenakshi & Women's Hostel Mess",
     "buildingId": "east-hostel-mess",
     "isInterior": false,
-    "floor": "Ground & 1st Floor Dining",
-    "x": 204.0,
-    "z": 256.0,
+    "floor": "Ground & 1st Floor Mess Hall",
+    "lat": 12.820573,
+    "lon": 80.045148,
+    "x": 81.9,
+    "z": 241.1,
     "highlights": [
-      "Hygienic Vegetarian & Non-Veg Counters",
-      "Resident Mess Hall"
+      "Women's Hostel Resident Dining",
+      "Vegetarian & Non-Veg Counters"
     ]
   },
   {
@@ -125,24 +175,28 @@ export const FOOD_LOCATIONS: CampusFoodLocation[] = [
     "name": "Main Campus Canteen Block (G+4)",
     "buildingId": "main-canteen-block",
     "isInterior": false,
-    "floor": "Ground \u2013 4th Floor Canteen",
-    "x": -84.0,
-    "z": 112.0,
+    "floor": "Ground \u2013 4th Floor Dining Halls",
+    "lat": 12.822432,
+    "lon": 80.042295,
+    "x": -141.1,
+    "z": 93.0,
     "highlights": [
-      "Engineering Quadrangle Meals",
-      "Budget Student Thali & Tea"
+      "Main Campus Engineering Student Thali",
+      "Budget Meals & Tea"
     ]
   },
   {
     "id": "srm-hotel-dining",
-    "name": "SRM Hotel Multi-Cuisine Restaurant",
+    "name": "SRM Hotel Multi-Cuisine Dining",
     "buildingId": "srm-hotel",
     "isInterior": true,
-    "floor": "Ground Floor Lobby Restaurant",
-    "x": -418.0,
-    "z": 48.0,
+    "floor": "Ground Floor Restaurant (inside SRM Hotel)",
+    "lat": 12.825697,
+    "lon": 80.041968,
+    "x": -166.6,
+    "z": -167.0,
     "highlights": [
-      "Fine Dining for Visiting Parents & Guests",
+      "Visiting Parent & Guest Restaurant",
       "South Indian & Continental"
     ]
   }

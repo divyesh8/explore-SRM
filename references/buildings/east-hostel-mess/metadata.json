@@ -1,21 +1,41 @@
 {
   "id": "east-hostel-mess",
-  "name": "Meenakshi & Eastern Women's Hostel Mess",
-  "shortName": "Eastern Hostel Mess",
+  "name": "Meenakshi & Women's Hostel Mess",
+  "shortName": "Women's Hostel Mess",
   "zone": "Hostels",
   "category": "Food & Cafeterias",
-  "lat": 12.820386,
-  "lon": 80.04671,
-  "x": 204.0,
-  "z": 256.0,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.820573,
+  "lon": 80.045148,
+  "x": 81.9,
+  "z": 241.1,
+  "width": 25.0,
+  "depth": 14.5,
+  "rotY": 2.3125,
   "floors": 2,
-  "floorLabel": "G + 1 Central Mess Hall",
+  "floorLabel": "G + 1 Women's Dining Hall",
   "height": 8.4,
+  "archPreset": "Cafeteria",
   "archType": "mess_hall",
   "palette": "terracottaCream",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -12.5,
+      -7.25
+    ],
+    [
+      12.5,
+      -7.25
+    ],
+    [
+      12.5,
+      7.25
+    ],
+    [
+      -12.5,
+      7.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

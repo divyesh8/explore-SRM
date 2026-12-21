@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { BUILDINGS, localToWorldXZ } from '../data/campusMap';
 
 /**
  * Mutable per-frame runtime state (kept outside React to guarantee 60 FPS).
@@ -17,9 +18,21 @@ export type AnimState =
   | 'talk'
   | 'wave';
 
-/** Spawn outside the Pink-and-White SRM Main Arch Gate (-470, 136) with Potheri Station (-532, 136) behind! */
-export const SPAWN_POSITION = new THREE.Vector3(-490, 0.8, 136);
-export const SPAWN_YAW = -Math.PI / 2; // Facing +X (East, straight through Pink Arch Gate)
+/**
+ * Derive primary spawn position directly from SRM Main Arch Gate WGS84 placement:
+ * spawns on the GST Road pedestrian approach right outside the Pink-and-White Arch Gate
+ * (with Potheri Suburban Railway Station behind across GST Road), facing straight into campus!
+ */
+const archGate = BUILDINGS.find((b) => b.id === 'main-arch-gate');
+const spawnXZ: [number, number] = archGate
+  ? localToWorldXZ(archGate.position[0], archGate.position[2], archGate.rotY, -16.5, 0)
+  : [-435, 195];
+// Local +X of main-arch-gate points inward along arch-gate-avenue: (cos(rotY), -sin(rotY))
+const gateInwardX = archGate ? Math.cos(archGate.rotY) : 0.85;
+const gateInwardZ = archGate ? -Math.sin(archGate.rotY) : 0.52;
+
+export const SPAWN_POSITION = new THREE.Vector3(spawnXZ[0], 0.8, spawnXZ[1]);
+export const SPAWN_YAW = Math.atan2(-gateInwardX, -gateInwardZ);
 
 export const playerState = {
   position: SPAWN_POSITION.clone(),
@@ -43,6 +56,9 @@ export const cameraState = {
   targetDistance: 5.4,
   minDistance: 1.7,
   maxDistance: 13.5,
+  /** Top-Down Alignment Inspection Camera pan/altitude state (Phase 9) */
+  topDownCenter: new THREE.Vector2(-40, 20),
+  topDownHeight: 760,
 };
 
 export function triggerWaveEmote() {

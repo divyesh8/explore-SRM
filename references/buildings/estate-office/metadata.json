@@ -1,0 +1,43 @@
+{
+  "id": "estate-office",
+  "name": "Campus Estate Office",
+  "shortName": "Estate Office (G+2)",
+  "zone": "Main Campus",
+  "category": "Facilities",
+  "lat": 12.820867,
+  "lon": 80.039893,
+  "x": -328.8,
+  "z": 217.7,
+  "width": 11.0,
+  "depth": 7.5,
+  "rotY": -2.7302,
+  "floors": 3,
+  "floorLabel": "G + 2 (1,628 sq. ft.)",
+  "height": 11.0,
+  "archPreset": "Small administrative facility",
+  "archType": "pavilion_small",
+  "palette": "ochre",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -5.5,
+      -3.75
+    ],
+    [
+      5.5,
+      -3.75
+    ],
+    [
+      5.5,
+      3.75
+    ],
+    [
+      -5.5,
+      3.75
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "Verified",
+  "officialSqFt": 1628,
+  "notes": "Official schedule: G+2, 1,628 sq. ft. compact administrative maintenance office"
+}

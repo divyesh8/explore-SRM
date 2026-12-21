@@ -1,23 +1,59 @@
 {
   "id": "vendhar-square",
-  "name": "Vendhar Square (Student Hangout & Food Plaza)",
+  "name": "Vendhar Square Food & Commercial Plaza",
   "shortName": "Vendhar Square",
   "zone": "Annexure II",
   "category": "Food & Cafeterias",
-  "lat": 12.822294,
-  "lon": 80.039545,
-  "x": -356.0,
-  "z": 104.0,
-  "width": 36.0,
-  "depth": 26.0,
-  "rotY": 0.0,
+  "lat": 12.823035,
+  "lon": 80.044792,
+  "x": 54.1,
+  "z": 45.0,
+  "width": 35.0,
+  "depth": 23.0,
+  "rotY": -2.8144,
   "floors": 2,
-  "floorLabel": "Open Courtyard & Food Kiosks",
-  "height": 8.0,
+  "floorLabel": "Open Courtyard Food Outlets & Seating",
+  "height": 7.8,
+  "archPreset": "Cafeteria",
   "archType": "vendhar_square",
   "palette": "terracottaCream",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -17.5,
+      -11.5
+    ],
+    [
+      17.5,
+      -11.5
+    ],
+    [
+      17.5,
+      11.5
+    ],
+    [
+      7.7,
+      11.5
+    ],
+    [
+      7.7,
+      -0.46
+    ],
+    [
+      -7.7,
+      -0.46
+    ],
+    [
+      -7.7,
+      11.5
+    ],
+    [
+      -17.5,
+      11.5
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Separate student food & gathering plaza west of Clock Tower"
+  "notes": "Verified Plus Code R2FW+83 separate food & hangout plaza"
 }

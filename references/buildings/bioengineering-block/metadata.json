@@ -1,23 +1,75 @@
 {
   "id": "bioengineering-block",
-  "name": "School of Bioengineering (Bio-Tech Block)",
-  "shortName": "Bioengineering Block",
+  "name": "Biotechnology / Bioengineering Block",
+  "shortName": "Biotechnology Block (G+6)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.824152,
-  "lon": 80.044535,
-  "x": 34.0,
-  "z": -44.0,
-  "width": 44.0,
-  "depth": 24.0,
-  "rotY": 0.0,
+  "lat": 12.824906,
+  "lon": 80.043893,
+  "x": -16.2,
+  "z": -104.0,
+  "width": 45.0,
+  "depth": 26.0,
+  "rotY": 1.2193,
   "floors": 7,
   "floorLabel": "G + 6 (120,554 sq. ft.)",
   "height": 26.2,
+  "archPreset": "Laboratory",
   "archType": "stepped_fins",
   "palette": "tealWhite",
+  "footprintShape": "H",
+  "footprint": [
+    [
+      -22.5,
+      -13.0
+    ],
+    [
+      -9.9,
+      -13.0
+    ],
+    [
+      -9.9,
+      -4.68
+    ],
+    [
+      9.9,
+      -4.68
+    ],
+    [
+      9.9,
+      -13.0
+    ],
+    [
+      22.5,
+      -13.0
+    ],
+    [
+      22.5,
+      13.0
+    ],
+    [
+      9.9,
+      13.0
+    ],
+    [
+      9.9,
+      4.68
+    ],
+    [
+      -9.9,
+      4.68
+    ],
+    [
+      -9.9,
+      13.0
+    ],
+    [
+      -22.5,
+      13.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 120554,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: G+6, 120,554 sq. ft. major laboratory complex"
 }

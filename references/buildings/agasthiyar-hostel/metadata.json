@@ -1,21 +1,41 @@
 {
   "id": "agasthiyar-hostel",
   "name": "Agasthiyar Men's Hostel",
-  "shortName": "Agasthiyar Hostel",
+  "shortName": "Agasthiyar Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.826061,
-  "lon": 80.042257,
-  "x": -144.0,
-  "z": -196.0,
-  "width": 30.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.826774,
+  "lon": 80.04769,
+  "x": 280.6,
+  "z": -252.8,
+  "width": 29.0,
+  "depth": 16.5,
+  "rotY": 0.1267,
   "floors": 10,
-  "floorLabel": "G + 9 Hostel",
+  "floorLabel": "G + 9 Residential Tower",
   "height": 34.0,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "creamGold",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -14.5,
+      -8.25
+    ],
+    [
+      14.5,
+      -8.25
+    ],
+    [
+      14.5,
+      8.25
+    ],
+    [
+      -14.5,
+      8.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

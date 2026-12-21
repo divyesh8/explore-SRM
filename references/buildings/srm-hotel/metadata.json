@@ -4,20 +4,56 @@
   "shortName": "SRM Hotel",
   "zone": "Transit & Frontage",
   "category": "Facilities",
-  "lat": 12.822997,
-  "lon": 80.038751,
-  "x": -418.0,
-  "z": 48.0,
+  "lat": 12.825697,
+  "lon": 80.041968,
+  "x": -166.6,
+  "z": -167.0,
   "width": 42.0,
-  "depth": 26.0,
-  "rotY": 0.0,
+  "depth": 24.0,
+  "rotY": -2.1889,
   "floors": 5,
-  "floorLabel": "G + 4 Hospitality Wing & Dining",
+  "floorLabel": "G + 4 Hospitality Wing & Restaurant",
   "height": 18.5,
+  "archPreset": "Hostel",
   "archType": "hotel_complex",
   "palette": "creamGold",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -21.0,
+      -12.0
+    ],
+    [
+      21.0,
+      -12.0
+    ],
+    [
+      21.0,
+      12.0
+    ],
+    [
+      9.24,
+      12.0
+    ],
+    [
+      9.24,
+      -0.48
+    ],
+    [
+      -9.24,
+      -0.48
+    ],
+    [
+      -9.24,
+      12.0
+    ],
+    [
+      -21.0,
+      12.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "SRM Hotel inside western SRM Nagar frontage near GST Road"
+  "notes": "Verified Plus Code R2HX/GST Road northern campus frontage"
 }

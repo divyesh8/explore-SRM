@@ -1,21 +1,49 @@
 {
   "id": "sannasi-c-hostel",
   "name": "Sannasi Hostel Block C",
-  "shortName": "Sannasi Hostel C",
+  "shortName": "Sannasi C Block (G+5)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.825759,
-  "lon": 80.041259,
-  "x": -222.0,
-  "z": -172.0,
-  "width": 28.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.825056,
+  "lon": 80.04893,
+  "x": 377.5,
+  "z": -116.0,
+  "width": 27.0,
+  "depth": 15.5,
+  "rotY": -3.0199,
   "floors": 6,
-  "floorLabel": "G + 5 Hostel",
+  "floorLabel": "G + 5 Men's Hostel",
   "height": 21.0,
+  "archPreset": "Hostel",
   "archType": "hostel_midrise",
   "palette": "sandTerracotta",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -13.5,
+      -7.75
+    ],
+    [
+      13.5,
+      -7.75
+    ],
+    [
+      13.5,
+      -0.31
+    ],
+    [
+      -1.62,
+      -0.31
+    ],
+    [
+      -1.62,
+      7.75
+    ],
+    [
+      -13.5,
+      7.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

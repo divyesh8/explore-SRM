@@ -1,0 +1,51 @@
+{
+  "id": "main-entrance-food-joint",
+  "name": "Main Entrance & Gate 4 Student Food Joint",
+  "shortName": "Entrance Food Joint",
+  "zone": "Transit & Frontage",
+  "category": "Food & Cafeterias",
+  "lat": 12.823004,
+  "lon": 80.039915,
+  "x": -327.1,
+  "z": 47.5,
+  "width": 22.0,
+  "depth": 13.0,
+  "rotY": -2.1885,
+  "floors": 1,
+  "floorLabel": "Roadside Student Tiffin & Juice Stalls",
+  "height": 5.4,
+  "archPreset": "Cafeteria",
+  "archType": "java_food_court",
+  "palette": "terracottaCream",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -11.0,
+      -6.5
+    ],
+    [
+      11.0,
+      -6.5
+    ],
+    [
+      11.0,
+      -0.26
+    ],
+    [
+      -1.32,
+      -0.26
+    ],
+    [
+      -1.32,
+      6.5
+    ],
+    [
+      -11.0,
+      6.5
+    ]
+  ],
+  "enterable": true,
+  "verificationStatus": "Verified",
+  "officialSqFt": null,
+  "notes": "Documented food joint near main entrance & Gate 4 opposite Potheri railway station"
+}

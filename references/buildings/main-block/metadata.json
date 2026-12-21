@@ -1,23 +1,59 @@
 {
   "id": "main-block",
   "name": "Main Academic Block (Main Campus)",
-  "shortName": "Main Block",
+  "shortName": "Main Block (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822847,
-  "lon": 80.04433,
-  "x": 18.0,
-  "z": 60.0,
-  "width": 38.0,
+  "lat": 12.82187,
+  "lon": 80.040947,
+  "x": -246.4,
+  "z": 137.8,
+  "width": 44.0,
   "depth": 22.0,
-  "rotY": 0.0,
+  "rotY": 0.4114,
   "floors": 4,
   "floorLabel": "G + 3 (41,127 sq. ft.)",
-  "height": 15.6,
+  "height": 15.4,
+  "archPreset": "Academic block",
   "archType": "courtyard_academic",
   "palette": "sandTerracotta",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -22.0,
+      -11.0
+    ],
+    [
+      22.0,
+      -11.0
+    ],
+    [
+      22.0,
+      11.0
+    ],
+    [
+      9.68,
+      11.0
+    ],
+    [
+      9.68,
+      -0.44
+    ],
+    [
+      -9.68,
+      -0.44
+    ],
+    [
+      -9.68,
+      11.0
+    ],
+    [
+      -22.0,
+      11.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 41127,
-  "notes": ""
+  "notes": "Foundational G+3 institutional courtyard academic block on College Road"
 }

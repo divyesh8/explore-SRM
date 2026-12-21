@@ -1,23 +1,51 @@
 {
   "id": "architecture-block",
-  "name": "School of Architecture & Interior Design",
-  "shortName": "Architecture Block",
+  "name": "School of Architecture (B.Arch Main Studio)",
+  "shortName": "B.Arch Block (G+5)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826061,
-  "lon": 80.043307,
-  "x": -62.0,
-  "z": -196.0,
-  "width": 30.0,
-  "depth": 20.0,
-  "rotY": 0.0,
+  "lat": 12.826517,
+  "lon": 80.043255,
+  "x": -66.0,
+  "z": -232.3,
+  "width": 24.0,
+  "depth": 16.0,
+  "rotY": 0.0531,
   "floors": 6,
   "floorLabel": "G + 5 (23,788 sq. ft.)",
   "height": 22.0,
+  "archPreset": "Academic block",
   "archType": "arch_studio",
   "palette": "brickConcrete",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -12.0,
+      -8.0
+    ],
+    [
+      12.0,
+      -8.0
+    ],
+    [
+      12.0,
+      -0.32
+    ],
+    [
+      -1.44,
+      -0.32
+    ],
+    [
+      -1.44,
+      8.0
+    ],
+    [
+      -12.0,
+      8.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 23788,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: separate B.Arch building (G+5, 23,787.62 sq. ft.)"
 }

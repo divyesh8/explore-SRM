@@ -4,20 +4,40 @@
   "shortName": "SRM Main Arch Gate",
   "zone": "Transit & Frontage",
   "category": "Landmarks",
-  "lat": 12.821893,
-  "lon": 80.038086,
-  "x": -470.0,
-  "z": 136.0,
+  "lat": 12.821165,
+  "lon": 80.038601,
+  "x": -429.8,
+  "z": 194.0,
   "width": 10.0,
   "depth": 28.0,
-  "rotY": 0.0,
+  "rotY": -0.4046,
   "floors": 1,
   "floorLabel": "Monumental Pink & White Gateway",
   "height": 11.5,
+  "archPreset": "Small administrative facility",
   "archType": "pink_arch_gate",
   "palette": "pinkWhite",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -5.0,
+      -14.0
+    ],
+    [
+      5.0,
+      -14.0
+    ],
+    [
+      5.0,
+      14.0
+    ],
+    [
+      -5.0,
+      14.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Iconic pink-and-white twin-carriageway SRM entrance arch off GST Road; primary spawn"
+  "notes": "Verified 12.8212 N, 80.0386 E right off GST Road opposite Potheri Station; primary spawn"
 }

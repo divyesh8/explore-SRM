@@ -6,6 +6,7 @@ import { SRMCampusBuildings } from '../components/Buildings/SRMCampusBuildings';
 import { ThirdPersonCamera } from '../components/Camera/ThirdPersonCamera';
 import { CampusNPCs } from '../components/Character/CampusNPCs';
 import { Player } from '../components/Character/Player';
+import { AlignmentDebugOverlay } from '../components/Environment/AlignmentDebugOverlay';
 import { CampusProps } from '../components/Environment/CampusProps';
 import { GroundAndRoads } from '../components/Environment/GroundAndRoads';
 import { MainGateAndWall } from '../components/Environment/MainGateAndWall';
@@ -13,6 +14,7 @@ import { SkyAndLighting } from '../components/Environment/SkyAndLighting';
 import { Vegetation } from '../components/Environment/Vegetation';
 import { CampusCollectibles } from '../components/Interactions/CampusCollectibles';
 import { NavigationGuide3D } from '../components/Map/NavigationGuide3D';
+import { SPAWN_POSITION } from '../game/GameManager';
 import { updateWorld } from '../game/WorldManager';
 import { requestLock, useGameInput } from '../hooks/useGameInput';
 import { useGameStore } from '../store/gameStore';
@@ -47,6 +49,8 @@ export function CampusScene() {
   const paused = useGameStore((s) => s.paused);
   const sign = useGameStore((s) => s.sign);
   const dialogue = useGameStore((s) => s.dialogue);
+  const alignmentDebug = useGameStore((s) => s.alignmentDebug);
+  const topDownCamera = useGameStore((s) => s.topDownCamera);
   const [loadStage, setLoadStage] = useState(0);
 
   useEffect(() => {
@@ -60,7 +64,7 @@ export function CampusScene() {
       id="game-canvas"
       className="fixed inset-0 select-none bg-[#0b1220]"
       onMouseDown={() => {
-        if (!paused && !sign && !dialogue) requestLock();
+        if (!paused && !sign && !dialogue && !topDownCamera) requestLock();
       }}
     >
       <Canvas
@@ -72,7 +76,7 @@ export function CampusScene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.04,
         }}
-        camera={{ fov: 60, near: 0.08, far: 1400, position: [-496, 3.2, 136] }}
+        camera={{ fov: 60, near: 0.08, far: 1600, position: [SPAWN_POSITION.x - 6, 3.2, SPAWN_POSITION.z] }}
       >
         <Suspense fallback={null}>
           <SkyAndLighting followPlayer />
@@ -100,6 +104,7 @@ export function CampusScene() {
             <Player />
             <ThirdPersonCamera />
           </Physics>
+          {alignmentDebug && <AlignmentDebugOverlay />}
           <WorldSimulationTick onProgress={setLoadStage} />
         </Suspense>
       </Canvas>

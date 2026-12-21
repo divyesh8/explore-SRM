@@ -7,29 +7,48 @@ import { MainGateAndWall } from '../components/Environment/MainGateAndWall';
 import { SkyAndLighting } from '../components/Environment/SkyAndLighting';
 import { Vegetation } from '../components/Environment/Vegetation';
 import { SettingsPanel } from '../components/UI/SettingsPanel';
-import { cameraState, playerState, resetRuntimeState } from '../game/GameManager';
+import { BUILDINGS, localToWorldXZ } from '../data/campusMap';
+import { cameraState, playerState, resetRuntimeState, SPAWN_POSITION, SPAWN_YAW } from '../game/GameManager';
 import { useGameStore } from '../store/gameStore';
+
+const MENU_GATE = BUILDINGS.find((b) => b.id === 'main-arch-gate');
+const MENU_LOOK = BUILDINGS.find((b) => b.id === 'university-building');
+const MENU_CAM_ORIGIN = MENU_GATE
+  ? localToWorldXZ(MENU_GATE.position[0], MENU_GATE.position[2], MENU_GATE.rotY, -34, 24)
+  : [-450, 220];
 
 function AnimatedMenuCamera() {
   const camera = useThree((s) => s.camera);
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime() * 0.1;
-    // Cinematic drone sweep overlooking the Pink-and-White SRM Main Arch Gate, Vendhar Square, Clock Tower & G+15 UB!
-    camera.position.set(-496 + Math.sin(t) * 18, 17 + Math.sin(t * 0.8) * 2.5, 158 + Math.cos(t) * 14);
-    camera.lookAt(-240, 14, 108);
+    camera.position.set(
+      MENU_CAM_ORIGIN[0] + Math.sin(t) * 18,
+      20 + Math.sin(t * 0.8) * 2.5,
+      MENU_CAM_ORIGIN[1] + Math.cos(t) * 14,
+    );
+    camera.lookAt(MENU_LOOK?.position[0] ?? -150, 14, MENU_LOOK?.position[2] ?? 60);
   });
   return null;
 }
 
+function spawnFacing(id: string, distOutside = 8): { pos: [number, number, number]; yaw: number } {
+  const b = BUILDINGS.find((s) => s.id === id);
+  if (!b) return { pos: [SPAWN_POSITION.x, SPAWN_POSITION.y, SPAWN_POSITION.z], yaw: SPAWN_YAW };
+  const [px, pz] = localToWorldXZ(b.position[0], b.position[2], b.rotY, 0, b.depth * 0.5 + distOutside);
+  const dx = b.position[0] - px;
+  const dz = b.position[2] - pz;
+  return { pos: [px, 0.8, pz], yaw: Math.atan2(-dx, -dz) };
+}
+
 const QUICK_SPAWNS: { id: string; name: string; sub: string; pos: [number, number, number]; yaw: number }[] = [
-  { id: 'gate', name: 'Pink Main Arch Gate & Potheri Station', sub: 'Primary Campus Entrance off GST Road', pos: [-490, 0.8, 136], yaw: -Math.PI / 2 },
-  { id: 'ub', name: 'University Building (G+15) & Central Library', sub: 'Annexure II Atrium, UB Canteens & Standalone Library', pos: [-164, 0.8, 105], yaw: 0 },
-  { id: 'clock-java', name: 'Clock Tower, Java Food Court & Vendhar Square', sub: 'Central Roundabout & 20-Stall Food Street', pos: [-264, 0.8, 130], yaw: 0 },
-  { id: 'techpark', name: 'SRM Tech Park 1 & Orange Tech Park 2', sub: 'Yellow/Blue/Pink G+15 Atrium & Orange Tower (Annexure I)', pos: [66, 0.8, -90], yaw: 0 },
-  { id: 'auditorium', name: 'Dr. T. P. Ganesan Auditorium & Main Campus', sub: '3,000+ Hall, Ramps, CRC & 20 Engineering Blocks', pos: [-96, 0.8, -18], yaw: -Math.PI / 2 },
-  { id: 'hangars', name: 'Mechanical & Aerospace Engineering Hangars', sub: 'Barrel-Vault Workshop & Trainer Aircraft Bay', pos: [125, 0.8, 146], yaw: Math.PI },
-  { id: 'hostels', name: 'Hostel Enclaves (Paari, Sannasi & M-Block)', sub: 'All 22 Boys, Girls & International Hostels', pos: [-350, 0.8, 212], yaw: Math.PI },
-  { id: 'medical', name: 'Hospitals, Sports Ground & Aquatic Complex', sub: 'Medical/Global Hospitals, Dental & Olympic Pool', pos: [232, 0.8, 0], yaw: -Math.PI / 2 },
+  { id: 'gate', name: 'Pink Main Arch Gate & Potheri Station', sub: 'Primary Campus Entrance off Diagonal GST Road', pos: [SPAWN_POSITION.x, SPAWN_POSITION.y, SPAWN_POSITION.z], yaw: SPAWN_YAW },
+  { id: 'ub', name: 'University Building (G+15) & Central Library', sub: 'Annexure II (R2FR) Atrium, UB Canteens & Standalone Library', ...spawnFacing('university-building', 11) },
+  { id: 'clock-java', name: 'Clock Tower, Java Food Court & Vendhar Square', sub: 'Central Roundabout (R2FV) & Multi-Stall Food Court', ...spawnFacing('java-food-court', 8) },
+  { id: 'techpark', name: 'SRM Tech Park I & Orange Tech Park II', sub: 'Annexure I (G+15 Yellow/Blue/Pink + Tech Park Canteen & Orange Tower)', ...spawnFacing('tech-park', 10) },
+  { id: 'auditorium', name: 'Dr. T. P. Ganesan Auditorium', sub: 'R2FW+WM3 Wide Auditorium, Front Ramps & Mini Halls I & II', ...spawnFacing('tp-ganesan-auditorium', 10) },
+  { id: 'hangars', name: 'Main Campus Engineering & Hangars', sub: 'Hi-Tech, Main Block, CRC (G+8), Mechanical & Aerospace Hangars', ...spawnFacing('aerospace-hangar', 9) },
+  { id: 'hostels', name: 'Hostel Enclaves (Paari, Meenakshi & Sannasi)', sub: 'All 24 Hostels (incl. Began & Kopperundevi G+15) in 3 Clusters', ...spawnFacing('kaari-hostel', 8) },
+  { id: 'medical', name: 'Global Hospitals, Sports & Aquatic Complex', sub: 'Mahatma Gandhi Road Hospitals (R2CX) & Dr. T. R. Paarivendhar Pool', ...spawnFacing('srm-global-hospitals', 10) },
 ];
 
 export function MainMenu() {
@@ -58,13 +77,13 @@ export function MainMenu() {
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.05,
           }}
-          camera={{ fov: 50, near: 0.2, far: 1200, position: [-496, 17, 158] }}
+          camera={{ fov: 50, near: 0.2, far: 1400, position: [MENU_CAM_ORIGIN[0], 20, MENU_CAM_ORIGIN[1]] }}
         >
           <Suspense fallback={null}>
             <SkyAndLighting followPlayer={false} />
             <GroundAndRoads includePhysics={false} />
             <MainGateAndWall includePhysics={false} />
-            <SRMCampusBuildings includePhysics={false} zoneFilter={['Transit & Frontage', 'Annexure II', 'Annexure I']} />
+            <SRMCampusBuildings includePhysics={false} zoneFilter={['Transit & Frontage', 'Main Campus', 'Annexure II']} />
             <Vegetation includePhysics={false} />
             <AnimatedMenuCamera />
           </Suspense>
@@ -78,10 +97,10 @@ export function MainMenu() {
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-2 rounded-full border border-pink-400/40 bg-slate-950/75 px-3.5 py-1 text-[11px] font-bold tracking-wider text-pink-200 uppercase backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
-            SRMIST Kattankulathur  •  85 Reconstructed Campus Structures
+            SRMIST Kattankulathur  •  89 Road-Aligned Campus Structures
           </div>
           <div className="hidden rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-[11px] text-slate-300 backdrop-blur sm:block">
-            Main Campus  •  Annexure I  •  Annexure II  •  22 Hostels
+            Main Campus  •  Annexure I  •  Annexure II  •  24 Hostels
           </div>
         </div>
 
@@ -93,13 +112,13 @@ export function MainMenu() {
             Your Campus. Your World.
           </p>
           <p className="mt-2.5 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
-            Step off Potheri Station through the Pink-and-White Main Arch Gate into a geographically faithful 3D recreation of SRM KTR — 26 academic & hangar blocks, 22 hostels, 10 dining spots, and iconic G+15 towers.
+            Step off Potheri Station across diagonal GST Road through the Pink-and-White Main Arch Gate into a WGS84-aligned 3D digital twin of SRM KTR — 89 road-oriented buildings, 22 roads, 24 hostels, and iconic G+15 towers.
           </p>
 
           <div className="mt-7 flex w-full max-w-xs flex-col gap-2.5">
             <button
               type="button"
-              onClick={() => launchAt([-490, 0.8, 136], -Math.PI / 2)}
+              onClick={() => launchAt([SPAWN_POSITION.x, SPAWN_POSITION.y, SPAWN_POSITION.z], SPAWN_YAW)}
               className="group flex items-center justify-between rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-black tracking-wider text-slate-950 shadow-xl shadow-amber-500/20 transition hover:translate-x-0.5 hover:bg-amber-300"
             >
               <span>PLAY</span>

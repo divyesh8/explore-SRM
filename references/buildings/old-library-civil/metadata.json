@@ -1,23 +1,51 @@
 {
   "id": "old-library-civil",
   "name": "Old Library / Civil Engineering Block",
-  "shortName": "Old Library / Civil Block",
+  "shortName": "Old Library / Civil (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822194,
-  "lon": 80.043486,
-  "x": -48.0,
-  "z": 112.0,
-  "width": 26.0,
-  "depth": 18.0,
-  "rotY": 0.0,
+  "lat": 12.82218,
+  "lon": 80.04172,
+  "x": -186.0,
+  "z": 113.1,
+  "width": 27.0,
+  "depth": 16.0,
+  "rotY": 0.4717,
   "floors": 4,
   "floorLabel": "G + 3 (17,736 sq. ft.)",
   "height": 15.2,
+  "archPreset": "Academic block",
   "archType": "academic_verandah",
   "palette": "ochre",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -13.5,
+      -8.0
+    ],
+    [
+      13.5,
+      -8.0
+    ],
+    [
+      13.5,
+      -0.32
+    ],
+    [
+      -1.62,
+      -0.32
+    ],
+    [
+      -1.62,
+      8.0
+    ],
+    [
+      -13.5,
+      8.0
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 17736,
-  "notes": ""
+  "notes": "Official schedule: G+3, 17,736 sq. ft.; distinct from standalone Central Library"
 }

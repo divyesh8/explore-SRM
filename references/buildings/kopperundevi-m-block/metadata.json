@@ -1,23 +1,75 @@
 {
   "id": "kopperundevi-m-block",
-  "name": "Kopperundevi Hostel (M-Block High-Rise)",
+  "name": "M Block / Kopperundevi Hostel",
   "shortName": "M Block / Kopperundevi (G+15)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.826061,
-  "lon": 80.042795,
-  "x": -102.0,
-  "z": -196.0,
+  "lat": 12.825537,
+  "lon": 80.048616,
+  "x": 352.9,
+  "z": -154.3,
   "width": 34.0,
-  "depth": 20.0,
-  "rotY": 0.0,
+  "depth": 19.5,
+  "rotY": 0.1217,
   "floors": 16,
-  "floorLabel": "G + 15 Women's High-Rise",
+  "floorLabel": "G + 15 High-Rise Hostel",
   "height": 55.0,
+  "archPreset": "Hostel",
   "archType": "hostel_tower",
   "palette": "pinkWhite",
+  "footprintShape": "H",
+  "footprint": [
+    [
+      -17.0,
+      -9.75
+    ],
+    [
+      -7.48,
+      -9.75
+    ],
+    [
+      -7.48,
+      -3.51
+    ],
+    [
+      7.48,
+      -3.51
+    ],
+    [
+      7.48,
+      -9.75
+    ],
+    [
+      17.0,
+      -9.75
+    ],
+    [
+      17.0,
+      9.75
+    ],
+    [
+      7.48,
+      9.75
+    ],
+    [
+      7.48,
+      3.51
+    ],
+    [
+      -7.48,
+      3.51
+    ],
+    [
+      -7.48,
+      9.75
+    ],
+    [
+      -17.0,
+      9.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Verified G+15 women's residential tower inside main campus"
+  "notes": "Verified G+15 high-rise residential tower"
 }

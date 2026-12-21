@@ -1,21 +1,49 @@
 {
   "id": "mullai-hostel",
-  "name": "Mullai Women's Hostel (D-Wing)",
-  "shortName": "Mullai Hostel",
+  "name": "Mullai Women's Hostel",
+  "shortName": "Mullai Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820788,
-  "lon": 80.045789,
-  "x": 132.0,
-  "z": 224.0,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.819957,
+  "lon": 80.04367,
+  "x": -33.6,
+  "z": 290.2,
+  "width": 25.0,
+  "depth": 15.0,
+  "rotY": 0.0983,
   "floors": 7,
   "floorLabel": "G + 6 Women's Hostel",
   "height": 24.2,
+  "archPreset": "Hostel",
   "archType": "hostel_midrise",
   "palette": "sandTerracotta",
+  "footprintShape": "L",
+  "footprint": [
+    [
+      -12.5,
+      -7.5
+    ],
+    [
+      12.5,
+      -7.5
+    ],
+    [
+      12.5,
+      -0.3
+    ],
+    [
+      -1.5,
+      -0.3
+    ],
+    [
+      -1.5,
+      7.5
+    ],
+    [
+      -12.5,
+      7.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

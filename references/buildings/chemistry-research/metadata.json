@@ -1,23 +1,43 @@
 {
   "id": "chemistry-research",
-  "name": "Chemistry Research Block",
-  "shortName": "Chemistry Research Block",
+  "name": "Chemistry Research Building",
+  "shortName": "Chemistry Research (Ground)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826061,
-  "lon": 80.044868,
-  "x": 60.0,
-  "z": -196.0,
-  "width": 24.0,
-  "depth": 15.0,
-  "rotY": 0.0,
+  "lat": 12.826629,
+  "lon": 80.045475,
+  "x": 107.5,
+  "z": -241.3,
+  "width": 26.0,
+  "depth": 16.5,
+  "rotY": 0.0445,
   "floors": 1,
   "floorLabel": "Ground Floor (4,556 sq. ft.)",
-  "height": 5.4,
+  "height": 5.2,
+  "archPreset": "Research building",
   "archType": "modern_lab",
   "palette": "creamBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -13.0,
+      -8.25
+    ],
+    [
+      13.0,
+      -8.25
+    ],
+    [
+      13.0,
+      8.25
+    ],
+    [
+      -13.0,
+      8.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 4556,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: Ground floor, 4,556 sq. ft. low-rise laboratory"
 }

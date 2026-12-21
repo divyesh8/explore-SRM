@@ -1,23 +1,43 @@
 {
   "id": "aerospace-hangar",
   "name": "Aerospace Engineering Hangar",
-  "shortName": "Aerospace Hangar",
+  "shortName": "Aerospace Hangar (G+1)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821541,
-  "lon": 80.045968,
-  "x": 146.0,
-  "z": 164.0,
-  "width": 36.0,
-  "depth": 22.0,
-  "rotY": 0.0,
+  "lat": 12.820984,
+  "lon": 80.044233,
+  "x": 10.4,
+  "z": 208.4,
+  "width": 45.0,
+  "depth": 24.0,
+  "rotY": -2.7993,
   "floors": 2,
-  "floorLabel": "G + 1 Truss Aircraft Hangar (28,238 sq. ft.)",
+  "floorLabel": "G + 1 Steel-Truss Hangar (28,238 sq. ft.)",
   "height": 12.2,
+  "archPreset": "Industrial hangar",
   "archType": "truss_hangar",
   "palette": "hangarSilver",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -22.5,
+      -12.0
+    ],
+    [
+      22.5,
+      -12.0
+    ],
+    [
+      22.5,
+      12.0
+    ],
+    [
+      -22.5,
+      12.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": 28238,
-  "notes": "Wide-span pitched steel-truss aerospace hangar housing trainer aircraft bay"
+  "notes": "Separate wide-span pitched steel-truss aircraft hangar housing trainer aircraft"
 }

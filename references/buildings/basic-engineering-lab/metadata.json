@@ -1,23 +1,59 @@
 {
   "id": "basic-engineering-lab",
   "name": "Basic Engineering Lab (BEL Block)",
-  "shortName": "Basic Engineering Lab",
+  "shortName": "Basic Engineering Lab (G+5)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.824152,
-  "lon": 80.04259,
-  "x": -118.0,
-  "z": -44.0,
-  "width": 40.0,
-  "depth": 22.0,
-  "rotY": 0.0,
+  "lat": 12.824766,
+  "lon": 80.042083,
+  "x": -157.6,
+  "z": -92.9,
+  "width": 42.0,
+  "depth": 25.0,
+  "rotY": -2.2295,
   "floors": 6,
   "floorLabel": "G + 5 (80,842 sq. ft.)",
   "height": 22.4,
+  "archPreset": "Laboratory",
   "archType": "courtyard_academic",
   "palette": "sandBlue",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -21.0,
+      -12.5
+    ],
+    [
+      21.0,
+      -12.5
+    ],
+    [
+      21.0,
+      12.5
+    ],
+    [
+      9.24,
+      12.5
+    ],
+    [
+      9.24,
+      -0.5
+    ],
+    [
+      -9.24,
+      -0.5
+    ],
+    [
+      -9.24,
+      12.5
+    ],
+    [
+      -21.0,
+      12.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 80842,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: G+5, 80,842.22 sq. ft."
 }

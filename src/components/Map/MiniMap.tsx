@@ -1,17 +1,16 @@
 import { useEffect, useRef } from 'react';
 import {
   BUILDINGS,
-  CAMPUS_WALL_X,
+  CAMPUS_WALL_SEGMENTS,
   computeCampusRoute,
-  FOOTPATHS,
-  GATE_Z_CENTER,
-  GATE_Z_HALF,
-  GREEN_AREAS,
-  PARKING,
-  ROADS,
+  localToWorldXZ,
+  ORIENTED_GREEN_ZONES,
+  ORIENTED_PARKING_ZONES,
+  RAILWAY_CORRIDOR,
+  ROAD_CENTRELINES,
   ROUNDABOUTS,
 } from '../../data/campusMap';
-import { LANDMARKS } from '../../data/landmarks';
+import { LANDMARKS } from '../../data/campusLandmarks';
 import { cameraState, playerState } from '../../game/GameManager';
 import { useGameStore } from '../../store/gameStore';
 
@@ -25,7 +24,7 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
     let raf = 0;
     let last = 0;
     const SIZE = 172;
-    const SCALE = 0.72; // ~240m campus window around player
+    const SCALE = 0.62; // ~275m radius window around player
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
@@ -42,19 +41,36 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
 
       const toX = (wx: number) => half + (wx - px) * SCALE;
       const toY = (wz: number) => half + (wz - pz) * SCALE;
-      const drawRect = (r: { x1: number; z1: number; x2: number; z2: number }, fill: string, stroke?: string) => {
-        const x = toX(r.x1);
-        const y = toY(r.z1);
-        const w = (r.x2 - r.x1) * SCALE;
-        const h = (r.z2 - r.z1) * SCALE;
-        if (x + w < 0 || y + h < 0 || x > SIZE || y > SIZE) return;
+
+      const drawPoly = (pts: [number, number][], fill: string, stroke?: string) => {
+        if (pts.length < 3) return;
+        ctx.beginPath();
+        pts.forEach(([wx, wz], idx) => {
+          const sx = toX(wx);
+          const sy = toY(wz);
+          if (idx === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.closePath();
         ctx.fillStyle = fill;
-        ctx.fillRect(x, y, w, h);
+        ctx.fill();
         if (stroke) {
           ctx.strokeStyle = stroke;
-          ctx.lineWidth = 0.8;
-          ctx.strokeRect(x, y, w, h);
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
         }
+      };
+
+      const drawOrientedBox = (cx: number, cz: number, w: number, d: number, rotY: number, fill: string) => {
+        const hw = w * 0.5;
+        const hd = d * 0.5;
+        const pts: [number, number][] = [
+          localToWorldXZ(cx, cz, rotY, -hw, -hd),
+          localToWorldXZ(cx, cz, rotY, hw, -hd),
+          localToWorldXZ(cx, cz, rotY, hw, hd),
+          localToWorldXZ(cx, cz, rotY, -hw, hd),
+        ];
+        drawPoly(pts, fill);
       };
 
       ctx.clearRect(0, 0, SIZE, SIZE);
@@ -66,31 +82,75 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       ctx.fillStyle = '#1e2e21';
       ctx.fillRect(0, 0, SIZE, SIZE);
 
-      for (const g of GREEN_AREAS) {
-        drawRect(g, g.kind === 'water' ? '#1e4d6b' : g.kind === 'field' ? '#365e30' : '#2d4f28');
+      // Oriented green spaces, Potheri Lake & sports field
+      for (const g of ORIENTED_GREEN_ZONES) {
+        drawOrientedBox(
+          g.x,
+          g.z,
+          g.width,
+          g.depth,
+          g.rotY,
+          g.kind === 'water' ? '#1e4d6b' : g.kind === 'field' ? '#365e30' : '#2d4f28',
+        );
       }
-      for (const p of PARKING) drawRect(p, '#383e47');
-      for (const fp of FOOTPATHS) drawRect(fp, '#6c6860');
-      for (const r of ROADS) drawRect(r, '#4b525e');
 
+      // Oriented parking areas
+      for (const p of ORIENTED_PARKING_ZONES) {
+        drawOrientedBox(p.x, p.z, p.width, p.depth, p.rotY, '#383e47');
+      }
+
+      // Diagonal railway corridor
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(RAILWAY_CORRIDOR[0][0]), toY(RAILWAY_CORRIDOR[0][1]));
+      ctx.lineTo(toX(RAILWAY_CORRIDOR[1][0]), toY(RAILWAY_CORRIDOR[1][1]));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // True arbitrary-angle WGS84 road network
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const rc of ROAD_CENTRELINES) {
+        ctx.strokeStyle = '#4b525e';
+        ctx.lineWidth = Math.max(2, rc.width * SCALE);
+        ctx.beginPath();
+        rc.points.forEach(([rx, rz], idx) => {
+          if (idx === 0) ctx.moveTo(toX(rx), toY(rz));
+          else ctx.lineTo(toX(rx), toY(rz));
+        });
+        ctx.stroke();
+      }
+
+      // Roundabouts
       for (const rb of ROUNDABOUTS) {
         ctx.beginPath();
         ctx.arc(toX(rb.x), toY(rb.z), rb.outerR * SCALE, 0, Math.PI * 2);
         ctx.fillStyle = '#4b525e';
         ctx.fill();
+        ctx.beginPath();
+        ctx.arc(toX(rb.x), toY(rb.z), rb.innerR * SCALE, 0, Math.PI * 2);
+        ctx.fillStyle = '#2d4f28';
+        ctx.fill();
       }
 
+      // Diagonal NW compound wall along GST Road
       ctx.strokeStyle = '#f472b6';
       ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(toX(CAMPUS_WALL_X), toY(-285));
-      ctx.lineTo(toX(CAMPUS_WALL_X), toY(GATE_Z_CENTER - GATE_Z_HALF));
-      ctx.moveTo(toX(CAMPUS_WALL_X), toY(GATE_Z_CENTER + GATE_Z_HALF));
-      ctx.lineTo(toX(CAMPUS_WALL_X), toY(295));
-      ctx.stroke();
+      for (const seg of CAMPUS_WALL_SEGMENTS) {
+        ctx.beginPath();
+        seg.forEach(([wx, wz], idx) => {
+          if (idx === 0) ctx.moveTo(toX(wx), toY(wz));
+          else ctx.lineTo(toX(wx), toY(wz));
+        });
+        ctx.stroke();
+      }
 
+      // Rotated building polygon footprints (1:1 identical to 3D world!)
       for (const b of BUILDINGS) {
-        drawRect(b, b.color, 'rgba(11,18,32,0.7)');
+        if (Math.hypot(b.position[0] - px, b.position[2] - pz) > 210) continue;
+        drawPoly(b.worldFootprint, b.color, 'rgba(11,18,32,0.75)');
       }
 
       if (navRef.current) {

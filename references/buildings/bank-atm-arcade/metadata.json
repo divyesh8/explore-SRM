@@ -1,23 +1,43 @@
 {
   "id": "bank-atm-arcade",
-  "name": "Campus Bank Branches, Post Office & ATMs",
-  "shortName": "Banks, ATMs & Post Office",
+  "name": "SBI / City Union Bank & Campus ATMs",
+  "shortName": "Bank & ATMs",
   "zone": "Annexure II",
   "category": "Facilities",
-  "lat": 12.821616,
-  "lon": 80.041592,
-  "x": -196.0,
-  "z": 158.0,
-  "width": 30.0,
-  "depth": 14.0,
-  "rotY": 0.0,
+  "lat": 12.822966,
+  "lon": 80.042225,
+  "x": -146.5,
+  "z": 50.5,
+  "width": 14.0,
+  "depth": 9.5,
+  "rotY": 3.0191,
   "floors": 2,
-  "floorLabel": "City Union / SBI / Post Office / ATMs",
-  "height": 7.6,
+  "floorLabel": "G + 1 Bank Branch & ATM Lobby",
+  "height": 7.2,
+  "archPreset": "Small administrative facility",
   "archType": "retail_strip",
   "palette": "blueCream",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -7.0,
+      -4.75
+    ],
+    [
+      7.0,
+      -4.75
+    ],
+    [
+      7.0,
+      4.75
+    ],
+    [
+      -7.0,
+      4.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "Compact standalone bank & ATM facility near UB / Central Library"
 }

@@ -1,20 +1,19 @@
 import { useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { MapCategory } from '../../data/buildings';
+import { LANDMARKS } from '../../data/campusLandmarks';
 import {
   BUILDINGS,
-  CAMPUS_WALL_X,
+  CAMPUS_WALL_SEGMENTS,
   computeCampusRoute,
-  FOOTPATHS,
-  GATE_Z_CENTER,
-  GATE_Z_HALF,
-  GREEN_AREAS,
-  PARKING,
-  ROADS,
+  localToWorldXZ,
+  ORIENTED_GREEN_ZONES,
+  ORIENTED_PARKING_ZONES,
+  RAILWAY_CORRIDOR,
+  ROAD_CENTRELINES,
   ROUNDABOUTS,
   WORLD_BOUNDS,
 } from '../../data/campusMap';
-import { LANDMARKS } from '../../data/landmarks';
 import { playerState, SPAWN_POSITION, SPAWN_YAW } from '../../game/GameManager';
 import { requestLock } from '../../hooks/useGameInput';
 import { useGameStore } from '../../store/gameStore';
@@ -30,6 +29,19 @@ const CATEGORY_FILTERS: ('All' | MapCategory)[] = [
   'Transport',
 ];
 
+function orientedBoxPoints(cx: number, cz: number, w: number, d: number, rotY: number): string {
+  const hw = w * 0.5;
+  const hd = d * 0.5;
+  return [
+    localToWorldXZ(cx, cz, rotY, -hw, -hd),
+    localToWorldXZ(cx, cz, rotY, hw, -hd),
+    localToWorldXZ(cx, cz, rotY, hw, hd),
+    localToWorldXZ(cx, cz, rotY, -hw, hd),
+  ]
+    .map(([x, z]) => `${x},${z}`)
+    .join(' ');
+}
+
 export function CampusMapModal({ onClose }: { onClose: () => void }) {
   const discovered = useGameStore((s) => s.discovered);
   const navTargetId = useGameStore((s) => s.navTargetId);
@@ -38,7 +50,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
 
   const [category, setCategory] = useState<'All' | MapCategory>('All');
   const [query, setQuery] = useState('');
-  const [zoom, setZoom] = useState(1.04);
+  const [zoom, setZoom] = useState(1.02);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState<null | { sx: number; sy: number; px: number; py: number }>(null);
   const [selectedId, setSelectedId] = useState<string | null>(navTargetId ?? 'university-building');
@@ -58,12 +70,14 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
 
   const filteredIds = useMemo(() => new Set(filteredLandmarks.map((l) => l.id)), [filteredLandmarks]);
 
-  const baseW = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1; // 930
-  const baseH = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1; // 580
+  const baseW = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1;
+  const baseH = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1;
+  const mapMidX = (WORLD_BOUNDS.x1 + WORLD_BOUNDS.x2) / 2;
+  const mapMidZ = (WORLD_BOUNDS.z1 + WORLD_BOUNDS.z2) / 2;
   const vw = baseW / zoom;
   const vh = baseH / zoom;
-  const cx = (WORLD_BOUNDS.x1 + WORLD_BOUNDS.x2) / 2 - pan.x;
-  const cz = (WORLD_BOUNDS.z1 + WORLD_BOUNDS.z2) / 2 - pan.y;
+  const cx = mapMidX - pan.x;
+  const cz = mapMidZ - pan.y;
   const viewBox = `${cx - vw / 2} ${cz - vh / 2} ${vw} ${vh}`;
 
   const selected = LANDMARKS.find((l) => l.id === selectedId) ?? null;
@@ -91,10 +105,9 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="flex h-full max-h-[88vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/96 text-slate-100 shadow-2xl backdrop-blur-xl md:flex-row">
-      {/* Left Interactive Campus Map Viewport */}
-      <div className="relative flex flex-1 flex-col overflow-hidden bg-[#162219]">
-        {/* Category Filter Bar */}
+    <div className="flex h-[86vh] w-[95vw] max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/96 text-slate-100 shadow-2xl backdrop-blur-xl md:flex-row">
+      {/* Left Interactive Campus Map Viewport (1:1 WGS84 Parity with 3D Scene) */}
+      <div className="relative flex min-h-[280px] min-w-0 flex-1 flex-col overflow-hidden bg-[#162219]">
         <div className="z-10 flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-slate-950/90 px-3 py-2.5">
           {CATEGORY_FILTERS.map((cat) => (
             <button
@@ -112,24 +125,22 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           ))}
         </div>
 
-        <div className="relative flex-1 overflow-hidden">
-          {/* Zone Legend Badges */}
-          <div className="pointer-events-none absolute top-2.5 left-3 z-10 rounded-xl border border-white/10 bg-slate-950/82 px-3 py-1.5 text-[10px] text-slate-300 backdrop-blur">
-            <span className="font-bold text-amber-300">Anchor: 12.8236°N, 80.0441°E</span> • West: Potheri & Annexure II • Center: Main Campus • North: Annexure I / Tech Park • East: Hospitals & Hostels
+        <div className="relative min-h-0 flex-1 overflow-hidden">
+          <div className="pointer-events-none absolute top-2.5 left-3 right-14 z-10 truncate rounded-xl border border-white/10 bg-slate-950/85 px-3 py-1.5 text-[10px] text-slate-300 backdrop-blur">
+            <span className="font-bold text-amber-300">WGS84 Anchor: 12.8236°N, 80.0441°E (North ↑)</span> • NW: ~35° GST Road & Potheri • SW: Main Campus • Center: UB, Library, Clock Tower & Java • NE: Tech Park & Auditorium • SE: Medical & Hostels
           </div>
 
-          {/* Zoom Controls */}
           <div className="absolute right-3 bottom-3 z-10 flex flex-col gap-1.5">
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.min(4.5, z * 1.28))}
+              onClick={() => setZoom((z) => Math.min(4.8, z * 1.28))}
               className="h-8 w-8 rounded-lg border border-white/15 bg-slate-900/90 text-sm font-bold hover:border-amber-400/60"
             >
               +
             </button>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.88, z / 1.28))}
+              onClick={() => setZoom((z) => Math.max(0.85, z / 1.28))}
               className="h-8 w-8 rounded-lg border border-white/15 bg-slate-900/90 text-sm font-bold hover:border-amber-400/60"
             >
               −
@@ -137,7 +148,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => {
-                setPan({ x: -100 - px, y: 5 - pz });
+                setPan({ x: mapMidX - px, y: mapMidZ - pz });
                 setZoom(2.1);
               }}
               className="rounded-lg border border-white/15 bg-slate-900/90 px-2 py-1 text-[10px] font-bold hover:border-sky-400/60"
@@ -148,10 +159,10 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
 
           <svg
             viewBox={viewBox}
-            className="h-[44vh] w-full cursor-grab active:cursor-grabbing md:h-full"
+            className="h-full w-full cursor-grab active:cursor-grabbing"
             onWheel={(e) => {
               e.preventDefault();
-              setZoom((z) => Math.max(0.88, Math.min(4.5, z * (e.deltaY < 0 ? 1.14 : 0.88))));
+              setZoom((z) => Math.max(0.85, Math.min(4.8, z * (e.deltaY < 0 ? 1.14 : 0.88))));
             }}
             onPointerDown={(e) => {
               (e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
@@ -159,7 +170,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             }}
             onPointerMove={(e) => {
               if (!drag) return;
-              const scale = 1.05 / zoom;
+              const scale = 1.1 / zoom;
               setPan({
                 x: drag.px + (e.clientX - drag.sx) * scale,
                 y: drag.py + (e.clientY - drag.sy) * scale,
@@ -169,49 +180,82 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           >
             <rect x={WORLD_BOUNDS.x1} y={WORLD_BOUNDS.z1} width={baseW} height={baseH} fill="#1d2d21" />
 
-            {/* Potheri Railway Line along western corridor */}
-            <line x1={-532} y1={-280} x2={-532} y2={290} stroke="#94a3b8" strokeWidth={3} strokeDasharray="6 4" />
+            {/* Diagonal Chennai-Chengalpattu Suburban Railway Track */}
+            <line
+              x1={RAILWAY_CORRIDOR[0][0]}
+              y1={RAILWAY_CORRIDOR[0][1]}
+              x2={RAILWAY_CORRIDOR[1][0]}
+              y2={RAILWAY_CORRIDOR[1][1]}
+              stroke="#94a3b8"
+              strokeWidth={3.2}
+              strokeDasharray="7 4"
+            />
 
-            {GREEN_AREAS.map((g) => (
-              <rect
-                key={g.id}
-                x={g.x1}
-                y={g.z1}
-                width={g.x2 - g.x1}
-                height={g.z2 - g.z1}
-                fill={g.kind === 'water' ? '#1c4f6e' : g.kind === 'field' ? '#386331' : '#2c5028'}
+            {/* Oriented Green Zones, Potheri Lake (SW), Campus Park & Sports Field */}
+            {ORIENTED_GREEN_ZONES.map((g) => (
+              <g key={g.id}>
+                <polygon
+                  points={orientedBoxPoints(g.x, g.z, g.width, g.depth, g.rotY)}
+                  fill={g.kind === 'water' ? '#1c4f6e' : g.kind === 'field' ? '#386331' : '#2c5028'}
+                  stroke="rgba(255,255,255,0.14)"
+                  strokeWidth={1.2}
+                />
+                <text
+                  x={g.x}
+                  y={g.z}
+                  textAnchor="middle"
+                  fill="#cbd5e1"
+                  fontSize={7.2}
+                  fontWeight={600}
+                  style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2px' }}
+                >
+                  {g.name}
+                </text>
+              </g>
+            ))}
+
+            {/* Oriented Parking Areas */}
+            {ORIENTED_PARKING_ZONES.map((p) => (
+              <polygon
+                key={p.id}
+                points={orientedBoxPoints(p.x, p.z, p.width, p.depth, p.rotY)}
+                fill="#383e47"
               />
             ))}
 
-            {PARKING.map((p, i) => (
-              <rect key={i} x={p.x1} y={p.z1} width={p.x2 - p.x1} height={p.z2 - p.z1} fill="#383e47" />
+            {/* True Diagonal & Curved WGS84 Road Polylines */}
+            {ROAD_CENTRELINES.map((rc) => (
+              <polyline
+                key={rc.id}
+                points={rc.points.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                fill="none"
+                stroke="#4a525e"
+                strokeWidth={rc.width}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             ))}
 
-            {FOOTPATHS.map((f, i) => (
-              <rect key={i} x={f.x1} y={f.z1} width={f.x2 - f.x1} height={f.z2 - f.z1} fill="#6b665e" />
-            ))}
-
-            {ROADS.map((r) => (
-              <rect key={r.id} x={r.x1} y={r.z1} width={r.x2 - r.x1} height={r.z2 - r.z1} fill="#4a525e" />
-            ))}
-
+            {/* Circular Roundabouts */}
             {ROUNDABOUTS.map((rb) => (
-              <circle
-                key={rb.id}
-                cx={rb.x}
-                cy={rb.z}
-                r={rb.outerR}
-                fill="#4a525e"
-                stroke="#cbd5e1"
-                strokeWidth={0.9}
+              <g key={rb.id}>
+                <circle cx={rb.x} cy={rb.z} r={rb.outerR} fill="#4a525e" stroke="#cbd5e1" strokeWidth={0.9} />
+                <circle cx={rb.x} cy={rb.z} r={rb.innerR} fill="#2c5028" />
+              </g>
+            ))}
+
+            {/* Diagonal NW Campus Boundary Wall along GST Road */}
+            {CAMPUS_WALL_SEGMENTS.map((seg, idx) => (
+              <polyline
+                key={idx}
+                points={seg.map(([wx, wz]) => `${wx},${wz}`).join(' ')}
+                fill="none"
+                stroke="#f472b6"
+                strokeWidth={2.5}
               />
             ))}
 
-            {/* Western Boundary Wall */}
-            <line x1={CAMPUS_WALL_X} y1={WORLD_BOUNDS.z1} x2={CAMPUS_WALL_X} y2={GATE_Z_CENTER - GATE_Z_HALF} stroke="#f472b6" strokeWidth={2.2} />
-            <line x1={CAMPUS_WALL_X} y1={GATE_Z_CENTER + GATE_Z_HALF} x2={CAMPUS_WALL_X} y2={WORLD_BOUNDS.z2} stroke="#f472b6" strokeWidth={2.2} />
-
-            {/* All 85 Building Footprints (clickable & highlighted!) */}
+            {/* All 89 Rotated Building Polygon Footprints (1:1 identical to 3D scene!) */}
             {BUILDINGS.map((b) => {
               const active = category === 'All' || filteredIds.has(b.id);
               const isSel = selectedId === b.id;
@@ -225,29 +269,30 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
                     setSelectedId(b.id);
                   }}
                 >
-                  <rect
-                    x={b.x1}
-                    y={b.z1}
-                    width={b.x2 - b.x1}
-                    height={b.z2 - b.z1}
+                  <polygon
+                    points={b.worldFootprint.map(([fx, fz]) => `${fx},${fz}`).join(' ')}
                     fill={isSel ? '#fde047' : b.color}
                     stroke={isSel ? '#ffffff' : '#0b1220'}
                     strokeWidth={isSel ? 2.6 : 1.1}
-                    rx={1.5}
                   />
-                  {(active && (zoom >= 1.35 || b.floors >= 7 || b.category === 'Landmarks' || b.category === 'Food & Cafeterias' || isSel)) && (
-                    <text
-                      x={b.position[0]}
-                      y={b.position[2] - (b.z2 - b.z1) * 0.5 - 3.5}
-                      textAnchor="middle"
-                      fill={isSel ? '#fde047' : '#f8fafc'}
-                      fontSize={isSel ? 8.5 : 7.0}
-                      fontWeight={700}
-                      style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2.4px' }}
-                    >
-                      {b.shortName}
-                    </text>
-                  )}
+                  {active &&
+                    (zoom >= 1.35 ||
+                      b.floors >= 7 ||
+                      b.category === 'Landmarks' ||
+                      b.category === 'Food & Cafeterias' ||
+                      isSel) && (
+                      <text
+                        x={b.position[0]}
+                        y={b.position[2] - Math.min(b.width, b.depth) * 0.45 - 3.5}
+                        textAnchor="middle"
+                        fill={isSel ? '#fde047' : '#f8fafc'}
+                        fontSize={isSel ? 8.5 : 7.0}
+                        fontWeight={700}
+                        style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2.4px' }}
+                      >
+                        {b.shortName}
+                      </text>
+                    )}
                 </g>
               );
             })}
@@ -275,7 +320,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* Right Directory, Search & Selected Structure Inspector */}
-      <div className="flex w-full flex-col justify-between border-t border-white/10 p-4 sm:p-5 md:w-92 md:border-t-0 md:border-l">
+      <div className="flex w-full shrink-0 flex-col justify-between border-t border-white/10 p-4 sm:p-5 md:w-88 md:border-t-0 md:border-l">
         <div className="flex flex-col overflow-hidden">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-extrabold text-white">Campus Directory</h3>
@@ -288,7 +333,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search UB, Hangar, Java, Paari, Sannasi..."
+            placeholder="Search UB, Hangar, Java, Began, Aarush..."
             className="mt-2.5 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-slate-400 outline-none focus:border-amber-400"
           />
 
@@ -302,7 +347,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
                   onClick={() => {
                     setSelectedId(lm.id);
                     if (lm.mapLabel) {
-                      setPan({ x: -100 - lm.mapLabel.x, y: 5 - lm.mapLabel.z });
+                      setPan({ x: mapMidX - lm.mapLabel.x, y: mapMidZ - lm.mapLabel.z });
                     }
                   }}
                   className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition ${
@@ -313,7 +358,9 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
                 >
                   <div className="min-w-0 pr-2">
                     <div className="truncate font-bold">{lm.shortName}</div>
-                    <div className="truncate text-[10px] text-slate-400">{lm.zone} • {lm.mapCategory}</div>
+                    <div className="truncate text-[10px] text-slate-400">
+                      {lm.zone} • {lm.mapCategory}
+                    </div>
                   </div>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${

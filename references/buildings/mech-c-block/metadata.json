@@ -1,21 +1,41 @@
 {
   "id": "mech-c-block",
   "name": "Mechanical 'C' Block",
-  "shortName": "Mechanical C Block",
+  "shortName": "Mechanical C (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821541,
-  "lon": 80.044254,
-  "x": 12.0,
-  "z": 164.0,
-  "width": 24.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.820714,
+  "lon": 80.041738,
+  "x": -184.6,
+  "z": 229.9,
+  "width": 27.0,
+  "depth": 15.5,
+  "rotY": 0.3137,
   "floors": 4,
   "floorLabel": "G + 3 (18,998 sq. ft.)",
   "height": 15.0,
+  "archPreset": "Academic block",
   "archType": "academic_verandah",
   "palette": "ochre",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -13.5,
+      -7.75
+    ],
+    [
+      13.5,
+      -7.75
+    ],
+    [
+      13.5,
+      7.75
+    ],
+    [
+      -13.5,
+      7.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 18998,

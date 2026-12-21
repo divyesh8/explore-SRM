@@ -1,21 +1,41 @@
 {
   "id": "malligai-hostel",
-  "name": "Malligai Women's Hostel (F-Block)",
-  "shortName": "Malligai Hostel",
+  "name": "Malligai Women's Hostel",
+  "shortName": "Malligai Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820788,
-  "lon": 80.04671,
-  "x": 204.0,
-  "z": 224.0,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.820101,
+  "lon": 80.045158,
+  "x": 82.7,
+  "z": 278.7,
+  "width": 25.0,
+  "depth": 15.0,
+  "rotY": 0.0983,
   "floors": 7,
   "floorLabel": "G + 6 Women's Hostel",
   "height": 24.2,
+  "archPreset": "Hostel",
   "archType": "hostel_midrise",
   "palette": "creamGold",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -12.5,
+      -7.5
+    ],
+    [
+      12.5,
+      -7.5
+    ],
+    [
+      12.5,
+      7.5
+    ],
+    [
+      -12.5,
+      7.5
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,

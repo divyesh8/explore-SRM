@@ -1,23 +1,59 @@
 {
   "id": "raman-research-park",
-  "name": "Sir C.V. Raman Research Park",
-  "shortName": "Sir C.V. Raman Research Park",
+  "name": "Sir C. V. Raman Research Park",
+  "shortName": "C. V. Raman Research Park (G+9)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.824152,
-  "lon": 80.04561,
-  "x": 118.0,
-  "z": -44.0,
-  "width": 42.0,
-  "depth": 26.0,
-  "rotY": 0.0,
+  "lat": 12.826123,
+  "lon": 80.046327,
+  "x": 174.0,
+  "z": -201.0,
+  "width": 34.0,
+  "depth": 22.0,
+  "rotY": -3.0971,
   "floors": 10,
   "floorLabel": "G + 9 (81,727 sq. ft.)",
   "height": 36.5,
+  "archPreset": "Research building",
   "archType": "research_tower",
   "palette": "blueSilver",
+  "footprintShape": "T",
+  "footprint": [
+    [
+      -17.0,
+      -11.0
+    ],
+    [
+      17.0,
+      -11.0
+    ],
+    [
+      17.0,
+      -0.88
+    ],
+    [
+      7.14,
+      -0.88
+    ],
+    [
+      7.14,
+      11.0
+    ],
+    [
+      -7.14,
+      11.0
+    ],
+    [
+      -7.14,
+      -0.88
+    ],
+    [
+      -17.0,
+      -0.88
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 81727,
-  "notes": ""
+  "notes": "Official Annexure-I schedule: G+9, 81,727 sq. ft. tall research building"
 }

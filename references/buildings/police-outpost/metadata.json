@@ -4,20 +4,40 @@
   "shortName": "Police Outpost",
   "zone": "Main Campus",
   "category": "Facilities",
-  "lat": 12.821616,
-  "lon": 80.038316,
-  "x": -452.0,
-  "z": 158.0,
+  "lat": 12.820834,
+  "lon": 80.038862,
+  "x": -409.4,
+  "z": 220.3,
   "width": 10.0,
-  "depth": 9.0,
-  "rotY": 0.0,
+  "depth": 8.5,
+  "rotY": 2.737,
   "floors": 1,
   "floorLabel": "Ground (880 sq. ft.)",
   "height": 4.2,
-  "archType": " pavilion_small",
+  "archPreset": "Small administrative facility",
+  "archType": "pavilion_small",
   "palette": "creamBlue",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -5.0,
+      -4.25
+    ],
+    [
+      5.0,
+      -4.25
+    ],
+    [
+      5.0,
+      4.25
+    ],
+    [
+      -5.0,
+      4.25
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": 880,
-  "notes": ""
+  "notes": "Official schedule: Ground, 880 sq. ft. security outpost inside Main Arch Gate"
 }

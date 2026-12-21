@@ -4,20 +4,56 @@
   "shortName": "Java Food Court",
   "zone": "Annexure II",
   "category": "Food & Cafeterias",
-  "lat": 12.822244,
-  "lon": 80.04085,
-  "x": -254.0,
-  "z": 108.0,
+  "lat": 12.823555,
+  "lon": 80.044361,
+  "x": 20.4,
+  "z": 3.6,
   "width": 36.0,
   "depth": 24.0,
-  "rotY": 0.0,
+  "rotY": 0.3272,
   "floors": 1,
-  "floorLabel": "20-Stall Open-Air Food Street",
+  "floorLabel": "Multi-Stall Open-Air Food Court Complex",
   "height": 6.4,
+  "archPreset": "Cafeteria",
   "archType": "java_food_court",
   "palette": "javaGreen",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -18.0,
+      -12.0
+    ],
+    [
+      18.0,
+      -12.0
+    ],
+    [
+      18.0,
+      12.0
+    ],
+    [
+      7.92,
+      12.0
+    ],
+    [
+      7.92,
+      -0.48
+    ],
+    [
+      -7.92,
+      -0.48
+    ],
+    [
+      -7.92,
+      12.0
+    ],
+    [
+      -18.0,
+      12.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": null,
-  "notes": "Positioned near Clock Tower; multi-stall open-air green-roofed student food hub"
+  "notes": "Positioned near Clock Tower; multi-stall food-court complex with open seating courtyard"
 }

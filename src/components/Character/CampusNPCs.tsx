@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { BUILDINGS, localToWorldXZ } from '../../data/campusMap';
 import { playerState, registerInteractable, type AnimState } from '../../game/GameManager';
 import { releaseLock } from '../../hooks/useGameInput';
 import {
@@ -26,18 +27,29 @@ interface NPCDef {
   lines: string[];
 }
 
+function bPt(id: string, lx: number, lz: number): [number, number] {
+  const b = BUILDINGS.find((s) => s.id === id);
+  if (!b) return [0, 0];
+  return localToWorldXZ(b.position[0], b.position[2], b.rotY, lx, lz);
+}
+
+function bRot(id: string, off = 0): number {
+  const b = BUILDINGS.find((s) => s.id === id);
+  return (b?.rotY ?? 0) + off;
+}
+
 const NPCS: NPCDef[] = [
   {
     id: 'npc-arjun',
     name: 'Arjun Krishnan',
     role: '3rd Year CSE • Arch Gate Orientation Guide',
     config: { ...DEFAULT_MALE, skin: SKIN_TONES[3], hairStyle: 'side', topStyle: 'shirt', shirtColor: CLOTH_COLORS[2], glasses: 'wayfarer' },
-    waypoints: [[-454, 130.5]],
-    facing: Math.PI / 2,
+    waypoints: [bPt('main-arch-gate', 12, -7.2)],
+    facing: bRot('main-arch-gate', Math.PI / 2),
     lines: [
-      'Welcome through the Pink-and-White SRM Main Arch Gate! Behind us across GST Road is Potheri Suburban Railway Station.',
-      'Walk straight east past the Main Bus Stand and Vendhar Square to reach the Clock Tower Circle, Java Food Court, and our G+15 University Building!',
-      'Open the Campus Map with M to filter all 85 campus structures across Academic Buildings, Food & Cafeterias, Hostels, Sports, Facilities, and Transport.',
+      'Welcome through the Pink-and-White SRM Main Arch Gate! Directly behind us across diagonal GST Road is Potheri Suburban Railway Station.',
+      'Follow College Road ahead past Hi-Tech Block, Main Block, and CRC (G+8) straight to the Clock Tower Roundabout, Java Food Court, and Vendhar Square!',
+      'Press M for the WGS84 Campus Map, or toggle Alignment Debug & Top-Down View in Settings to inspect the campus layout!',
     ],
   },
   {
@@ -45,14 +57,11 @@ const NPCS: NPCDef[] = [
     name: 'Ananya Sundaram',
     role: 'B.Arch Studio • Annexure I',
     config: { ...DEFAULT_FEMALE, skin: SKIN_TONES[2], hairStyle: 'curlyLong', topStyle: 'oversized', shirtColor: CLOTH_COLORS[7], neckAccessory: 'headphones' },
-    waypoints: [
-      [-390, 128],
-      [-320, 128],
-    ],
-    speed: 2.1,
+    waypoints: [bPt('vendhar-square', -8, 15.0), bPt('vendhar-square', 8, 15.0)],
+    speed: 2.0,
     lines: [
-      'Vendhar Square right here on the left is awesome for evening bakery snacks, while Java Food Court up by the Clock Tower has 20+ open-air stalls!',
-      'Our Architecture, B.Arch A, and B.Arch B studio blocks are up north in Annexure I near MBA and Tech Park.',
+      'Vendhar Square here is our hangout & commercial food plaza, while Java Green Food Court sits just across from the Clock Tower!',
+      'Our three separate Architecture, B.Arch A, and B.Arch B studio blocks are up north in Annexure I past BEL and MBA.',
     ],
   },
   {
@@ -60,11 +69,11 @@ const NPCS: NPCDef[] = [
     name: 'Karthik Meyyappan',
     role: 'Final Year ECE • Annexure II',
     config: { ...DEFAULT_MALE, skin: SKIN_TONES[4], hairStyle: 'short', facialDetail: 'stubble', topStyle: 'hoodie', shirtColor: CLOTH_COLORS[4], bottomStyle: 'joggers' },
-    waypoints: [[-192, 100]],
-    facing: 0,
+    waypoints: [bPt('university-building', 0, 23.5)],
+    facing: bRot('university-building', 0),
     lines: [
-      'This is the G+15 University Administrative Building (4.66 lakh sq. ft.)! Step inside the south portico — the West Wing houses the UB Ground Floor Canteen, and there are food outlets on the 5th and 8th floors too.',
-      'Just east across the courtyard is our standalone glazed SRM Central Library building with RFID gates and quiet reading stacks.',
+      'This is the G+15 University Building (4.66 lakh sq. ft., Plus Code R2FR+CRC)! Step inside for the Ground Floor Canteen and 5th & 8th floor food directory.',
+      'A short walk (~65 m) east along this avenue is our standalone glazed SRM Central Library (R2FR+CXX).',
     ],
   },
   {
@@ -72,23 +81,23 @@ const NPCS: NPCDef[] = [
     name: 'Divya Narayanan',
     role: '2nd Year Bioengineering • Java Regular',
     config: { ...DEFAULT_FEMALE, skin: SKIN_TONES[1], hairStyle: 'ponytail', topStyle: 'tshirt', shirtColor: CLOTH_COLORS[10], glasses: 'roundWire' },
-    waypoints: [[-254, 122]],
-    facing: 0,
+    waypoints: [bPt('java-food-court', 0, 14.5)],
+    facing: bRot('java-food-court', 0),
     lines: [
-      'Java Green right next to the Clock Tower is the heartbeat of campus between classes!',
-      'Try sitting at one of the pavilion tables or interacting with the stall counter to check out the menu.',
+      'Java Green Food Court right beside the Clock Tower is the heartbeat of campus between lectures!',
+      'Try walking into the multi-stall courtyard, sitting at the benches, or checking the stall menu.',
     ],
   },
   {
     id: 'npc-rohan',
     name: 'Rohan Sharma',
-    role: 'Robotics Lead • SRM Tech Park',
+    role: 'Robotics Lead • SRM Tech Park I',
     config: { ...DEFAULT_MALE, skin: SKIN_TONES[2], hairStyle: 'curlyCrop', topStyle: 'sweatshirt', shirtColor: CLOTH_COLORS[1], neckAccessory: 'headphones' },
-    waypoints: [[38, -93]],
-    facing: 0,
+    waypoints: [bPt('tech-park', 0, 22.8)],
+    facing: bRot('tech-park', 0),
     lines: [
-      'Check out the iconic yellow-and-blue G+15 SRM Tech Park with its pink architectural bands — and right next door to the east is the separate orange G+15 Tech Park 2!',
-      'Walk inside Tech Park 1 to explore the skylit Central Atrium and our ground-floor AI & Computing Lab.',
+      'Here is the yellow-and-blue G+15 SRM Tech Park I with its pink horizontal bands and Ground Floor Tech Park Canteen — and across the concourse is the separate orange G+15 Tech Park II!',
+      'Head east down the concourse to see Dr. T. P. Ganesan Auditorium with its sweeping front ramps and Mini Halls I & II.',
     ],
   },
   {
@@ -96,11 +105,11 @@ const NPCS: NPCDef[] = [
     name: 'Meera Rajagopal',
     role: 'Aerospace Club • Main Campus Hangars',
     config: { ...DEFAULT_FEMALE, skin: SKIN_TONES[3], hairStyle: 'bun', facialDetail: 'bindi', topStyle: 'shirt', shirtColor: CLOTH_COLORS[11], footwearStyle: 'sandals' },
-    waypoints: [[126, 149]],
-    facing: 0,
+    waypoints: [bPt('aerospace-hangar', 0, 14.8)],
+    facing: bRot('aerospace-hangar', 0),
     lines: [
-      'Down here in the Main Campus engineering workshop belt we have Mechanical A through E, Automobile Block, Structural Testing Lab, and our two huge G+1 Hangars!',
-      'Step inside the Aerospace Hangar right behind me to see the full-scale trainer aircraft!',
+      'Along this Main Campus workshop road we have Mechanical A–E, Automobile Block, Structural Testing Lab, and both wide-span G+1 Hangars!',
+      'Step right through the open sliding doors behind me into the Aerospace Hangar to see the trainer aircraft!',
     ],
   },
   {
@@ -108,26 +117,23 @@ const NPCS: NPCDef[] = [
     name: 'Vikram Aditya',
     role: '1st Year Mechanical • Paari Hostel',
     config: { ...DEFAULT_MALE, skin: SKIN_TONES[5], hairStyle: 'buzz', topStyle: 'tshirt', shirtColor: CLOTH_COLORS[5], bottomStyle: 'shorts', footwearStyle: 'sports' },
-    waypoints: [
-      [-370, 215],
-      [-260, 215],
-    ],
-    speed: 2.25,
+    waypoints: [bPt('kaari-hostel', -10, 10.8), bPt('oori-hostel', 10, 10.8)],
+    speed: 2.1,
     lines: [
-      'This southern enclave near the Arch Gate has Paari, Kaari, Oori, Adhiyaman, and Nelson Mandela — all Ground + 9 residential towers plus our West Hostel Mess!',
-      'Up north near Tech Park you’ll find Sannasi A/B/C, Agasthiyar, ESQ, and the G+15 Kopperundevi (M-Block) tower.',
+      'This western residential cluster near the Arch Gate houses Paari, Kaari, Oori, and Adhiyaman — all G+9 men’s hostels with our central West Hostel Mess.',
+      'To the east sit the Meenakshi women’s hostel cluster, and beyond Tech Park you’ll find Sannasi A/B/C, Began, Nelson Mandela, and Kopperundevi M-Block (G+15).',
     ],
   },
   {
     id: 'npc-sneha',
     name: 'Sneha Menon',
-    role: 'MBBS Intern • SRM Medical & Global Hospitals',
+    role: 'MBBS Intern • SRM Global Hospitals',
     config: { ...DEFAULT_FEMALE, skin: SKIN_TONES[0], hairStyle: 'bob', hairColor: HAIR_COLORS[2], topStyle: 'shirt', shirtColor: CLOTH_COLORS[0], pantsColor: PANTS_COLORS[3] },
-    waypoints: [[242, 4]],
-    facing: Math.PI / 2,
+    waypoints: [bPt('srm-global-hospitals', 0, 19.5)],
+    facing: bRot('srm-global-hospitals', 0),
     lines: [
-      'Welcome to the Eastern Healthcare Precinct! Here we have SRM Medical College Hospital, SRM Global Hospitals, and the Dental College & Hospital.',
-      'Just west across the avenue are the Sports Ground and the Aquatic Complex Olympic swimming pool.',
+      'Welcome to the Eastern Medical Precinct along Mahatma Gandhi Road! Here are SRM Global Hospitals, SRM Medical College Hospital (R2CX+777), and Dental College.',
+      'Just northwest along the avenue are the Sports Ground and the Dr. T. R. Paarivendhar Aquatic Complex.',
     ],
   },
 ];

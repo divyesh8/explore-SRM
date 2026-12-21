@@ -1,23 +1,75 @@
 {
   "id": "university-building",
-  "name": "University Administrative Building (UB Block)",
+  "name": "University Administrative Building (UB)",
   "shortName": "University Building (G+15)",
   "zone": "Annexure II",
   "category": "Landmarks",
-  "lat": 12.822696,
-  "lon": 80.041643,
-  "x": -192.0,
-  "z": 72.0,
-  "width": 72.0,
-  "depth": 40.0,
-  "rotY": 0.0,
+  "lat": 12.823722,
+  "lon": 80.041808,
+  "x": -179.1,
+  "z": -9.7,
+  "width": 70.0,
+  "depth": 38.0,
+  "rotY": -0.1225,
   "floors": 16,
-  "floorLabel": "G + 15 (466,418 sq. ft.)",
+  "floorLabel": "G + 15 (466,419 sq. ft.)",
   "height": 58.5,
+  "archPreset": "Tall academic tower",
   "archType": "university_building",
   "palette": "ubFacade",
+  "footprintShape": "H",
+  "footprint": [
+    [
+      -35.0,
+      -19.0
+    ],
+    [
+      -15.4,
+      -19.0
+    ],
+    [
+      -15.4,
+      -6.84
+    ],
+    [
+      15.4,
+      -6.84
+    ],
+    [
+      15.4,
+      -19.0
+    ],
+    [
+      35.0,
+      -19.0
+    ],
+    [
+      35.0,
+      19.0
+    ],
+    [
+      15.4,
+      19.0
+    ],
+    [
+      15.4,
+      6.84
+    ],
+    [
+      -15.4,
+      6.84
+    ],
+    [
+      -15.4,
+      19.0
+    ],
+    [
+      -35.0,
+      19.0
+    ]
+  ],
   "enterable": true,
   "verificationStatus": "Verified",
   "officialSqFt": 466419,
-  "notes": "Distinctive stepped Y/H multi-wing G+15 monument; Ground Canteen + 5F & 8F food outlets"
+  "notes": "Verified Plus Code R2FR+CRC; monumental G+15 stepped multi-wing tower with Ground/5F/8F food outlets"
 }

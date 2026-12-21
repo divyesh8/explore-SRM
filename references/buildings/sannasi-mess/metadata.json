@@ -1,21 +1,41 @@
 {
   "id": "sannasi-mess",
-  "name": "Sannasi Hostel Mess Complex",
+  "name": "Sannasi Hostel Mess",
   "shortName": "Sannasi Hostel Mess",
   "zone": "Hostels",
   "category": "Food & Cafeterias",
-  "lat": 12.824604,
-  "lon": 80.041259,
-  "x": -222.0,
-  "z": -80.0,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": 0.0,
+  "lat": 12.823158,
+  "lon": 80.048392,
+  "x": 335.4,
+  "z": 35.2,
+  "width": 27.0,
+  "depth": 15.5,
+  "rotY": -2.9482,
   "floors": 2,
-  "floorLabel": "G + 1 Student Mess",
+  "floorLabel": "G + 1 Sannasi Dining & Steam Kitchen",
   "height": 8.2,
+  "archPreset": "Cafeteria",
   "archType": "mess_hall",
   "palette": "terracottaCream",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -13.5,
+      -7.75
+    ],
+    [
+      13.5,
+      -7.75
+    ],
+    [
+      13.5,
+      7.75
+    ],
+    [
+      -13.5,
+      7.75
+    ]
+  ],
   "enterable": false,
   "verificationStatus": "Verified",
   "officialSqFt": null,
