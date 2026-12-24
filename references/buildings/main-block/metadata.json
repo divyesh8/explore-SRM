@@ -4,13 +4,13 @@
   "shortName": "Main Block (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.82187,
-  "lon": 80.040947,
-  "x": -246.4,
-  "z": 137.8,
+  "lat": 12.82048,
+  "lon": 80.039146,
+  "x": -548.6,
+  "z": 300.9,
   "width": 44.0,
   "depth": 22.0,
-  "rotY": 0.4114,
+  "rotY": 2.5749,
   "floors": 4,
   "floorLabel": "G + 3 (41,127 sq. ft.)",
   "height": 15.4,
@@ -53,7 +53,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 41127,
-  "notes": "Foundational G+3 institutional courtyard academic block on College Road"
+  "notes": "OSM Quadrant A verified SW Main Campus foundational academic block"
 }

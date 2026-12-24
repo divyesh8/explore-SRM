@@ -4,13 +4,13 @@
   "shortName": "ESQ Hostel A (G+4)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.82686,
-  "lon": 80.04846,
-  "x": 340.7,
-  "z": -259.7,
-  "width": 24.0,
-  "depth": 15.0,
-  "rotY": 0.1267,
+  "lat": 12.825288,
+  "lon": 80.047819,
+  "x": 392.8,
+  "z": -231.0,
+  "width": 26.0,
+  "depth": 16.0,
+  "rotY": -0.0,
   "floors": 5,
   "floorLabel": "G + 4 Engineering Staff Quarters Hostel",
   "height": 17.5,
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -12.0,
-      -7.5
+      -13.0,
+      -8.0
     ],
     [
-      12.0,
-      -7.5
+      13.0,
+      -8.0
     ],
     [
-      12.0,
-      7.5
+      13.0,
+      8.0
     ],
     [
-      -12.0,
-      7.5
+      -13.0,
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Partially verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

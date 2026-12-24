@@ -4,40 +4,40 @@
   "shortName": "Mechanical E (Ground)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.820278,
-  "lon": 80.042028,
-  "x": -161.9,
-  "z": 264.6,
-  "width": 32.0,
-  "depth": 18.5,
-  "rotY": -2.8279,
+  "lat": 12.821025,
+  "lon": 80.040499,
+  "x": -401.7,
+  "z": 240.6,
+  "width": 30.0,
+  "depth": 18.0,
+  "rotY": 2.5415,
   "floors": 1,
   "floorLabel": "Ground Floor (7,866 sq. ft.)",
   "height": 5.8,
-  "archPreset": "Laboratory",
+  "archPreset": "Workshop / Hangar",
   "archType": "sawtooth_workshop",
   "palette": "brickConcrete",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -16.0,
-      -9.25
+      -15.0,
+      -9.0
     ],
     [
-      16.0,
-      -9.25
+      15.0,
+      -9.0
     ],
     [
-      16.0,
-      9.25
+      15.0,
+      9.0
     ],
     [
-      -16.0,
-      9.25
+      -15.0,
+      9.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 7866,
-  "notes": "Wide horizontal single-storey engineering workshop (7,866 sq. ft.)"
+  "notes": ""
 }

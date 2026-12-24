@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useRapier } from '@react-three/rapier';
 import * as THREE from 'three';
+import { BUILDINGS } from '../../data/campusMap';
 import { applyLookInput, CAMERA } from '../../game/CameraController';
 import { cameraState, playerState } from '../../game/GameManager';
 import { input } from '../../game/input';
@@ -16,61 +17,105 @@ const desiredPos = new THREE.Vector3();
 const euler = new THREE.Euler(0, 0, 0, 'YXZ');
 
 /**
- * Third-person orbit camera with Rapier collision, scroll zoom, first-person mode,
- * AND Phase 9 Top-Down Nadir Inspection Camera (narrow 14° telephoto FOV looking straight down -Y
- * with True North = UP so the entire SRM KTR layout can be inspected without perspective distortion).
+ * 3-Mode Camera Controller (Section 14):
+ *  1. 'play'     — Third-person orbit with Rapier collision, scroll zoom & first-person mode
+ *  2. 'ortho'    — Zero-distortion 12° telephoto nadir top-down campus map camera (True North = UP)
+ *  3. 'building' — 360° Building Inspection Orbit Camera inspecting any of the 96 campus structures
  */
 export function ThirdPersonCamera() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const { world, rapier } = useRapier();
   const fov = useGameStore((s) => s.settings.fov);
-  const topDownCamera = useGameStore((s) => s.topDownCamera);
+  const inspectMode = useGameStore((s) => s.inspectMode);
+  const inspectBuildingId = useGameStore((s) => s.inspectBuildingId);
   const collidedDist = useRef(cameraState.distance);
   const initialised = useRef(false);
+  const orbitRef = useRef({ yaw: 0.65, pitch: 0.42, radius: 72 });
 
   useEffect(() => {
-    if (topDownCamera) {
-      // Narrow 14° FOV nadir view eliminates perspective distortion; near=250 guarantees crisp 24-bit Z precision on all roads!
-      camera.fov = 14;
-      camera.near = 250;
-      camera.far = 5500;
+    if (inspectMode === 'ortho') {
+      // Narrow 12° telephoto nadir view covers the full 1:1 1.8km x 1.1km campus without perspective distortion
+      camera.fov = 12;
+      camera.near = 400;
+      camera.far = 9000;
       camera.up.set(0, 0, -1); // True North (-Z) is UP on screen!
       camera.updateProjectionMatrix();
-      cameraState.topDownHeight = 3550;
-      cameraState.topDownCenter.set(-30, 35);
+      cameraState.topDownHeight = 5600;
+      cameraState.topDownCenter.set(20, 35);
+    } else if (inspectMode === 'building') {
+      camera.fov = 45;
+      camera.near = 0.25;
+      camera.far = 3200;
+      camera.up.set(0, 1, 0);
+      camera.updateProjectionMatrix();
+      const b = BUILDINGS.find((s) => s.id === inspectBuildingId) ?? BUILDINGS[0];
+      const span = Math.max(b.width, b.depth, b.height * 1.15);
+      orbitRef.current = {
+        yaw: b.rotY + 0.52,
+        pitch: 0.38,
+        radius: Math.max(24, Math.min(180, span * 1.48)),
+      };
     } else {
       camera.fov = fov;
       camera.near = 0.08;
-      camera.far = 1600;
+      camera.far = 3000;
       camera.up.set(0, 1, 0);
       camera.updateProjectionMatrix();
     }
-  }, [camera, fov, topDownCamera]);
+  }, [camera, fov, inspectMode, inspectBuildingId]);
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 1 / 20);
     const st = useGameStore.getState();
 
-    if (st.topDownCamera) {
+    if (st.inspectMode === 'ortho') {
       // Pan top-down inspection view with WASD / arrows & zoom altitude with scroll wheel
-      const panSpeed = (cameraState.topDownHeight * 0.22) * (input.sprint ? 1.8 : 1.0);
+      const panSpeed = cameraState.topDownHeight * 0.22 * (input.sprint ? 1.8 : 1.0);
       if (!st.paused) {
         if (input.forward) cameraState.topDownCenter.y -= panSpeed * dt;
         if (input.backward) cameraState.topDownCenter.y += panSpeed * dt;
         if (input.left) cameraState.topDownCenter.x -= panSpeed * dt;
         if (input.right) cameraState.topDownCenter.x += panSpeed * dt;
         if (input.zoomDelta !== 0) {
-          cameraState.topDownHeight = Math.max(700, Math.min(4600, cameraState.topDownHeight + input.zoomDelta * 2.2));
+          cameraState.topDownHeight = Math.max(900, Math.min(7600, cameraState.topDownHeight + input.zoomDelta * 3.5));
           input.zoomDelta = 0;
         }
         input.lookDX = 0;
         input.lookDY = 0;
       }
-      cameraState.topDownCenter.x = Math.max(-540, Math.min(480, cameraState.topDownCenter.x));
-      cameraState.topDownCenter.y = Math.max(-340, Math.min(400, cameraState.topDownCenter.y));
+      cameraState.topDownCenter.x = Math.max(-820, Math.min(860, cameraState.topDownCenter.x));
+      cameraState.topDownCenter.y = Math.max(-460, Math.min(620, cameraState.topDownCenter.y));
       camera.up.set(0, 0, -1);
       camera.position.set(cameraState.topDownCenter.x, cameraState.topDownHeight, cameraState.topDownCenter.y);
       camera.lookAt(cameraState.topDownCenter.x, 0, cameraState.topDownCenter.y);
+      return;
+    }
+
+    if (st.inspectMode === 'building') {
+      const b = BUILDINGS.find((s) => s.id === st.inspectBuildingId) ?? BUILDINGS[0];
+      const orb = orbitRef.current;
+      if (!st.paused) {
+        orb.yaw -= input.lookDX * 0.0045;
+        orb.pitch = Math.max(0.08, Math.min(1.38, orb.pitch + input.lookDY * 0.004));
+        input.lookDX = 0;
+        input.lookDY = 0;
+        if (input.left) orb.yaw -= 1.3 * dt;
+        if (input.right) orb.yaw += 1.3 * dt;
+        if (input.forward) orb.pitch = Math.min(1.38, orb.pitch + 0.9 * dt);
+        if (input.backward) orb.pitch = Math.max(0.08, orb.pitch - 0.9 * dt);
+        if (input.zoomDelta !== 0) {
+          orb.radius = Math.max(14, Math.min(260, orb.radius + input.zoomDelta * 0.08));
+          input.zoomDelta = 0;
+        }
+      }
+      const cy = Math.max(3.5, b.height * 0.42);
+      const cp = Math.cos(orb.pitch);
+      const cx = b.position[0] + Math.sin(orb.yaw) * cp * orb.radius;
+      const cz = b.position[2] + Math.cos(orb.yaw) * cp * orb.radius;
+      const camY = cy + Math.sin(orb.pitch) * orb.radius;
+      camera.up.set(0, 1, 0);
+      camera.position.set(cx, camY, cz);
+      camera.lookAt(b.position[0], cy, b.position[2]);
       return;
     }
 

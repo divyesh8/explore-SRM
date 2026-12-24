@@ -4,40 +4,40 @@
   "shortName": "Mechanical Hangar (G+1)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.820662,
-  "lon": 80.043313,
-  "x": -61.5,
-  "z": 234.0,
-  "width": 45.0,
-  "depth": 24.0,
-  "rotY": -2.7993,
+  "lat": 12.821523,
+  "lon": 80.04105,
+  "x": -341.9,
+  "z": 185.5,
+  "width": 46.0,
+  "depth": 25.0,
+  "rotY": -1.5084,
   "floors": 2,
-  "floorLabel": "G + 1 Industrial Workshop (28,554 sq. ft.)",
+  "floorLabel": "G + 1 Barrel-Vault Workshop (28,554 sq. ft.)",
   "height": 11.5,
-  "archPreset": "Industrial hangar",
+  "archPreset": "Workshop / Hangar",
   "archType": "barrel_hangar",
   "palette": "hangarBlue",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -22.5,
-      -12.0
+      -23.0,
+      -12.5
     ],
     [
-      22.5,
-      -12.0
+      23.0,
+      -12.5
     ],
     [
-      22.5,
-      12.0
+      23.0,
+      12.5
     ],
     [
-      -22.5,
-      12.0
+      -23.0,
+      12.5
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 28554,
-  "notes": "Wide-span barrel-vault industrial workshop hangar with high rolling bay doors"
+  "notes": "OSM Quadrant A/C verified east edge of SW Main Campus facing West Lake Road"
 }

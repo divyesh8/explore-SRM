@@ -4,72 +4,72 @@
   "shortName": "SRM Global Hospitals",
   "zone": "Medical & Facilities",
   "category": "Facilities",
-  "lat": 12.821373,
-  "lon": 80.048092,
-  "x": 312.0,
-  "z": 177.4,
-  "width": 52.0,
-  "depth": 30.0,
-  "rotY": -1.4243,
+  "lat": 12.823732,
+  "lon": 80.047666,
+  "x": 376.2,
+  "z": -58.8,
+  "width": 46.0,
+  "depth": 32.0,
+  "rotY": -1.5708,
   "floors": 8,
-  "floorLabel": "G + 7 Super-Specialty Hospital Complex",
+  "floorLabel": "G + 7 Super-Specialty Clinical Tower",
   "height": 30.0,
-  "archPreset": "Research building",
+  "archPreset": "Hospital",
   "archType": "hospital_wing",
   "palette": "cyanWhite",
   "footprintShape": "H",
   "footprint": [
     [
-      -26.0,
-      -15.0
+      -23.0,
+      -16.0
     ],
     [
-      -11.44,
-      -15.0
+      -10.12,
+      -16.0
     ],
     [
-      -11.44,
-      -5.4
+      -10.12,
+      -5.76
     ],
     [
-      11.44,
-      -5.4
+      10.12,
+      -5.76
     ],
     [
-      11.44,
-      -15.0
+      10.12,
+      -16.0
     ],
     [
-      26.0,
-      -15.0
+      23.0,
+      -16.0
     ],
     [
-      26.0,
-      15.0
+      23.0,
+      16.0
     ],
     [
-      11.44,
-      15.0
+      10.12,
+      16.0
     ],
     [
-      11.44,
-      5.4
+      10.12,
+      5.76
     ],
     [
-      -11.44,
-      5.4
+      -10.12,
+      5.76
     ],
     [
-      -11.44,
-      15.0
+      -10.12,
+      16.0
     ],
     [
-      -26.0,
-      15.0
+      -23.0,
+      16.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Major super-specialty hospital complex on Mahatma Gandhi Road eastern medical tract"
+  "notes": "OSM Quadrant D verified east of PF HOSTEL ROAD south of Global Hospital side road"
 }

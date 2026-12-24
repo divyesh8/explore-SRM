@@ -1,18 +1,18 @@
 {
   "id": "main-entrance-food-joint",
-  "name": "Main Entrance & Gate 4 Student Food Joint",
+  "name": "SRM University Canteen (Gate 4 / Entrance Food Joint)",
   "shortName": "Entrance Food Joint",
   "zone": "Transit & Frontage",
   "category": "Food & Cafeterias",
-  "lat": 12.823004,
-  "lon": 80.039915,
-  "x": -327.1,
-  "z": 47.5,
-  "width": 22.0,
-  "depth": 13.0,
-  "rotY": -2.1885,
+  "lat": 12.82161,
+  "lon": 80.038573,
+  "x": -610.8,
+  "z": 175.9,
+  "width": 24.0,
+  "depth": 14.0,
+  "rotY": -2.191,
   "floors": 1,
-  "floorLabel": "Roadside Student Tiffin & Juice Stalls",
+  "floorLabel": "Roadside Tiffin, Parotta & Juice Stalls",
   "height": 5.4,
   "archPreset": "Cafeteria",
   "archType": "java_food_court",
@@ -20,32 +20,32 @@
   "footprintShape": "L",
   "footprint": [
     [
-      -11.0,
-      -6.5
+      -12.0,
+      -7.0
     ],
     [
-      11.0,
-      -6.5
+      12.0,
+      -7.0
     ],
     [
-      11.0,
-      -0.26
+      12.0,
+      -0.28
     ],
     [
-      -1.32,
-      -0.26
+      -1.44,
+      -0.28
     ],
     [
-      -1.32,
-      6.5
+      -1.44,
+      7.0
     ],
     [
-      -11.0,
-      6.5
+      -12.0,
+      7.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Documented food joint near main entrance & Gate 4 opposite Potheri railway station"
+  "notes": "Student eatery strip opposite Potheri Station / Gate 4 side"
 }

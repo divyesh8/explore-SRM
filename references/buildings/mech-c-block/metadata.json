@@ -4,13 +4,13 @@
   "shortName": "Mechanical C (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.820714,
-  "lon": 80.041738,
-  "x": -184.6,
-  "z": 229.9,
+  "lat": 12.821063,
+  "lon": 80.039476,
+  "x": -512.8,
+  "z": 236.4,
   "width": 27.0,
-  "depth": 15.5,
-  "rotY": 0.3137,
+  "depth": 16.0,
+  "rotY": -2.5338,
   "floors": 4,
   "floorLabel": "G + 3 (18,998 sq. ft.)",
   "height": 15.0,
@@ -21,23 +21,23 @@
   "footprint": [
     [
       -13.5,
-      -7.75
+      -8.0
     ],
     [
       13.5,
-      -7.75
+      -8.0
     ],
     [
       13.5,
-      7.75
+      8.0
     ],
     [
       -13.5,
-      7.75
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 18998,
   "notes": ""
 }

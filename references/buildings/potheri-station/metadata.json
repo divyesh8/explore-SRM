@@ -1,43 +1,43 @@
 {
   "id": "potheri-station",
-  "name": "Potheri Suburban Railway Station",
+  "name": "Potheri Suburban Railway Station (POTI)",
   "shortName": "Potheri Station",
   "zone": "Transit & Frontage",
   "category": "Transport",
-  "lat": 12.821884,
-  "lon": 80.038123,
-  "x": -467.1,
-  "z": 136.7,
-  "width": 86.0,
+  "lat": 12.821121,
+  "lon": 80.037498,
+  "x": -727.5,
+  "z": 230.0,
+  "width": 94.0,
   "depth": 22.0,
-  "rotY": 0.9531,
+  "rotY": 0.9583,
   "floors": 2,
-  "floorLabel": "Platforms 1 & 2 + Pedestrian FOB",
-  "height": 9.5,
-  "archPreset": "Small administrative facility",
+  "floorLabel": "Platforms 1 & 2 + Blue Steel FOB",
+  "height": 9.6,
+  "archPreset": "Administrative building",
   "archType": "railway_station",
   "palette": "station",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -43.0,
+      -47.0,
       -11.0
     ],
     [
-      43.0,
+      47.0,
       -11.0
     ],
     [
-      43.0,
+      47.0,
       11.0
     ],
     [
-      -43.0,
+      -47.0,
       11.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified 12.8214 N, 80.0376 E along ~35.2 deg NE Chennai-Chengalpattu rail line across GST Road"
+  "notes": "OSM Zoom-17 verified SW on Chennai-Chengalpattu rail across NH32"
 }

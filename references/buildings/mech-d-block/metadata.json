@@ -4,40 +4,40 @@
   "shortName": "Mechanical D (G+2)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.820042,
-  "lon": 80.041182,
-  "x": -228.0,
-  "z": 283.4,
+  "lat": 12.821302,
+  "lon": 80.039809,
+  "x": -476.6,
+  "z": 210.0,
   "width": 24.0,
-  "depth": 13.5,
-  "rotY": -2.8279,
+  "depth": 14.0,
+  "rotY": -2.5338,
   "floors": 3,
   "floorLabel": "G + 2 (9,948 sq. ft.)",
   "height": 11.4,
-  "archPreset": "Laboratory",
+  "archPreset": "Academic block",
   "archType": "industrial_academic",
   "palette": "sandBlue",
   "footprintShape": "RECT",
   "footprint": [
     [
       -12.0,
-      -6.75
+      -7.0
     ],
     [
       12.0,
-      -6.75
+      -7.0
     ],
     [
       12.0,
-      6.75
+      7.0
     ],
     [
       -12.0,
-      6.75
+      7.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 9948,
-  "notes": "Shorter G+2 mechanical block clearly lower than Mechanical A, B, and C"
+  "notes": ""
 }

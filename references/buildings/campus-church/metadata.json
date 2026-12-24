@@ -1,59 +1,59 @@
 {
   "id": "campus-church",
-  "name": "Campus Chapel & Christian Prayer Hall",
-  "shortName": "Church",
+  "name": "Campus Chapel / Evangelical Church",
+  "shortName": "Campus Church",
   "zone": "Medical & Facilities",
   "category": "Facilities",
-  "lat": 12.821787,
-  "lon": 80.046656,
-  "x": 199.8,
-  "z": 144.4,
-  "width": 15.0,
-  "depth": 17.0,
-  "rotY": 2.8808,
+  "lat": 12.822889,
+  "lon": 80.043483,
+  "x": -77.8,
+  "z": 34.4,
+  "width": 16.0,
+  "depth": 18.0,
+  "rotY": 1.5708,
   "floors": 1,
-  "floorLabel": "Gabled Chapel & Steeple",
+  "floorLabel": "Gabled Chapel & Bell Steeple",
   "height": 12.5,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Administrative building",
   "archType": "church_steeple",
   "palette": "creamGold",
   "footprintShape": "T",
   "footprint": [
     [
-      -7.5,
-      -8.5
+      -8.0,
+      -9.0
     ],
     [
-      7.5,
-      -8.5
+      8.0,
+      -9.0
     ],
     [
-      7.5,
-      -0.68
+      8.0,
+      -0.72
     ],
     [
-      3.15,
-      -0.68
+      3.52,
+      -0.72
     ],
     [
-      3.15,
-      8.5
+      3.52,
+      9.0
     ],
     [
-      -3.15,
-      8.5
+      -3.52,
+      9.0
     ],
     [
-      -3.15,
-      -0.68
+      -3.52,
+      -0.72
     ],
     [
-      -7.5,
-      -0.68
+      -8.0,
+      -0.72
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Approximate",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant C verified beside Mosque north of Men's Hostels"
 }

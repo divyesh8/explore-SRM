@@ -2,58 +2,58 @@
   "id": "ganesh-temple",
   "name": "SRM Sri Vinayagar (Ganesh) Temple",
   "shortName": "Ganesh Temple",
-  "zone": "Transit & Frontage",
+  "zone": "Annexure II",
   "category": "Facilities",
-  "lat": 12.820514,
-  "lon": 80.038128,
-  "x": -466.7,
-  "z": 245.8,
-  "width": 15.0,
-  "depth": 13.0,
-  "rotY": -2.1872,
+  "lat": 12.823368,
+  "lon": 80.042809,
+  "x": -151.0,
+  "z": -18.6,
+  "width": 14.0,
+  "depth": 14.0,
+  "rotY": -1.5708,
   "floors": 1,
-  "floorLabel": "Dravidian Pillared Shrine & Gopuram",
-  "height": 10.0,
-  "archPreset": "Small administrative facility",
+  "floorLabel": "Dravidian Pillared Gopuram Shrine",
+  "height": 10.2,
+  "archPreset": "Administrative building",
   "archType": "temple_gopuram",
   "palette": "temple",
   "footprintShape": "T",
   "footprint": [
     [
-      -7.5,
-      -6.5
+      -7.0,
+      -7.0
     ],
     [
-      7.5,
-      -6.5
+      7.0,
+      -7.0
     ],
     [
-      7.5,
-      -0.52
+      7.0,
+      -0.56
     ],
     [
-      3.15,
-      -0.52
+      3.08,
+      -0.56
     ],
     [
-      3.15,
-      6.5
+      3.08,
+      7.0
     ],
     [
-      -3.15,
-      6.5
+      -3.08,
+      7.0
     ],
     [
-      -3.15,
-      -0.52
+      -3.08,
+      -0.56
     ],
     [
-      -7.5,
-      -0.52
+      -7.0,
+      -0.56
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Traditional South Indian pillared mandapam & gopuram near Main Arch Gate"
+  "notes": "OSM Quadrant A Om-icon verified right at the UB / BEL junction!"
 }

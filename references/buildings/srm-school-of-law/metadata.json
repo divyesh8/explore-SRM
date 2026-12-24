@@ -1,0 +1,59 @@
+{
+  "id": "srm-school-of-law",
+  "name": "SRM School of Law Building (2025)",
+  "shortName": "School of Law (2025)",
+  "zone": "Annexure I",
+  "category": "Academic Buildings",
+  "lat": 12.82563,
+  "lon": 80.042058,
+  "x": -232.5,
+  "z": -268.8,
+  "width": 40.0,
+  "depth": 24.0,
+  "rotY": 3.1416,
+  "floors": 5,
+  "floorLabel": "G + 4 Modern Law & Moot Court Block (2025)",
+  "height": 19.2,
+  "archPreset": "Academic block",
+  "archType": "courtyard_academic",
+  "palette": "creamGold",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -20.0,
+      -12.0
+    ],
+    [
+      20.0,
+      -12.0
+    ],
+    [
+      20.0,
+      12.0
+    ],
+    [
+      8.8,
+      12.0
+    ],
+    [
+      8.8,
+      -0.48
+    ],
+    [
+      -8.8,
+      -0.48
+    ],
+    [
+      -8.8,
+      12.0
+    ],
+    [
+      -20.0,
+      12.0
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "APPROXIMATE",
+  "officialSqFt": null,
+  "notes": "Inaugurated 2025 \u2014 modern dedicated SRM School of Law building with moot court"
+}

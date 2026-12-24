@@ -4,13 +4,13 @@
   "shortName": "Hi-Tech Block (G+6)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821509,
-  "lon": 80.040057,
-  "x": -316.0,
-  "z": 166.6,
-  "width": 46.0,
-  "depth": 25.0,
-  "rotY": 0.4114,
+  "lat": 12.82135,
+  "lon": 80.039146,
+  "x": -548.6,
+  "z": 204.7,
+  "width": 48.0,
+  "depth": 26.0,
+  "rotY": 0.6078,
   "floors": 7,
   "floorLabel": "G + 6 (103,345 sq. ft.)",
   "height": 26.2,
@@ -20,56 +20,56 @@
   "footprintShape": "H",
   "footprint": [
     [
-      -23.0,
-      -12.5
+      -24.0,
+      -13.0
     ],
     [
-      -10.12,
-      -12.5
+      -10.56,
+      -13.0
     ],
     [
-      -10.12,
-      -4.5
+      -10.56,
+      -4.68
     ],
     [
-      10.12,
-      -4.5
+      10.56,
+      -4.68
     ],
     [
-      10.12,
-      -12.5
+      10.56,
+      -13.0
     ],
     [
-      23.0,
-      -12.5
+      24.0,
+      -13.0
     ],
     [
-      23.0,
-      12.5
+      24.0,
+      13.0
     ],
     [
-      10.12,
-      12.5
+      10.56,
+      13.0
     ],
     [
-      10.12,
-      4.5
+      10.56,
+      4.68
     ],
     [
-      -10.12,
-      4.5
+      -10.56,
+      4.68
     ],
     [
-      -10.12,
-      12.5
+      -10.56,
+      13.0
     ],
     [
-      -23.0,
-      12.5
+      -24.0,
+      13.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 103345,
-  "notes": "Verified Plus Code R2CQ+CH7 on College Road; major 7-storey 103,345 sq. ft. academic complex"
+  "notes": "OSM Quadrant A verified NW corner of SW Main Campus south of West Lake (R2CQ+CH7)"
 }

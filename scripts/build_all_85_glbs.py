@@ -73,36 +73,53 @@ OUT_COLLIDER_TS = os.path.join(ROOT, "src", "data", "generatedBuildingColliders.
 # HERO BESPOKE LANDMARK BUILDERS (All Entrances Aligned to Local +Z!)
 # ==============================================================================
 
-def build_pink_arch_gate(s):
-    """Iconic Pink-and-White SRM Main Arch Gate straddling arch-gate-avenue (road along local X)."""
-    b = MeshBuilder()
-    for side in (-1, 1):
-        zi = side * 8.2
-        zo = side * 12.6
-        b.box(0, 0.6, zi, 2.8, 1.2, 2.6, "granite", collide=True)
-        b.box(0, 4.8, zi, 2.4, 7.6, 2.2, "srmPink", collide=True)
-        b.box(0, 4.8, zi, 2.65, 7.0, 1.4, "offwhite")
-        b.box(0, 8.85, zi, 2.9, 0.45, 2.6, "offwhite")
-        b.box(0, 3.5, zo, 2.0, 7.0, 1.8, "srmPink", collide=True)
-        b.box(0, 3.5, zo, 2.2, 6.2, 1.0, "offwhite")
-        b.box(0, 5.5, (zi + zo) * 0.5, 1.8, 0.9, 4.4, "srmPink", collide=True)
-        b.box(0, 6.05, (zi + zo) * 0.5, 2.0, 0.25, 4.6, "offwhite")
+def _add_access_ramp(b: MeshBuilder, x: float, z_front: float, y_top: float, length: float = 4.2, width: float = 1.6):
+    """Concrete wheelchair accessibility ramp with brushed steel handrails beside building entrances (Section 8)."""
+    slope = math.atan2(y_top, length)
+    b.box(x, y_top * 0.5, z_front + length * 0.5, width, 0.14, math.hypot(length, y_top), "concrete", rot=(slope, 0, 0), collide=True)
+    b.box(x, y_top * 0.5, z_front + length * 0.5, width - 0.1, y_top, length, "concrete")
+    for s_off in (-width * 0.46, width * 0.46):
+        b.box(x + s_off, y_top * 0.5 + 0.85, z_front + length * 0.5, 0.06, 0.06, math.hypot(length, y_top), "steel", rot=(slope, 0, 0))
+        b.cyl(x + s_off, 0.45, z_front + length - 0.15, 0.04, 0.04, 0.9, "steel")
+        b.cyl(x + s_off, y_top + 0.45, z_front + 0.15, 0.04, 0.04, 0.9, "steel")
 
-    # Central median pier + Statue plinth inside gate (+X)
-    b.box(0, 0.35, 0, 5.6, 0.7, 1.4, "granite", collide=True)
-    b.box(0, 4.4, 0, 1.8, 8.1, 1.15, "offwhite", collide=True)
-    b.cyl(8.5, 0.65, 0, 1.0, 1.25, 1.3, "redGranite", segs=12, collide=True)
-    b.cyl(8.5, 1.85, 0, 0.32, 0.38, 1.2, "gold", segs=10)
+
+def build_pink_arch_gate(s):
+    """Iconic Pink-and-White SRM Main Arch Gate & Gate 4 / Out Gate straddling entry roads (road along local X)."""
+    b = MeshBuilder()
+    D = s["depth"]
+    H = s["height"]
+    sc_z = D / 28.0
+    sc_h = H / 11.5
+    is_main = s["id"] == "main-arch-gate"
+    for side in (-1, 1):
+        zi = side * 8.2 * sc_z
+        zo = side * 12.6 * sc_z
+        b.box(0, 0.6, zi, 2.8, 1.2, 2.5, "granite", collide=True)
+        b.box(0, 4.4 * sc_h, zi, 2.4, 7.6 * sc_h, 2.2, "srmPink", collide=True)
+        b.box(0, 4.4 * sc_h, zi, 2.65, 6.8 * sc_h, 1.35, "offwhite")
+        b.box(0, 8.6 * sc_h, zi, 2.9, 0.45, 2.6, "offwhite")
+        b.box(0, 3.4 * sc_h, zo, 2.0, 6.8 * sc_h, 1.8, "srmPink", collide=True)
+        b.box(0, 3.4 * sc_h, zo, 2.2, 6.0 * sc_h, 1.0, "offwhite")
+        b.box(0, 5.4 * sc_h, (zi + zo) * 0.5, 1.8, 0.9, abs(zo - zi), "srmPink", collide=True)
+        b.box(0, 5.95 * sc_h, (zi + zo) * 0.5, 2.0, 0.25, abs(zo - zi) + 0.2, "offwhite")
+
+    # Central median pier + Statue plinth inside Main Arch Gate (+X)
+    b.box(0, 0.35, 0, 5.4, 0.7, 1.35, "granite", collide=True)
+    b.box(0, 4.2 * sc_h, 0, 1.8, 7.8 * sc_h, 1.15, "offwhite", collide=True)
+    if is_main:
+        b.cyl(8.5, 0.65, 0, 1.0, 1.25, 1.3, "redGranite", segs=12, collide=True)
+        b.cyl(8.5, 1.85, 0, 0.32, 0.38, 1.2, "gold", segs=10)
 
     # Twin-Arch Fascia & Circular SRM Emblem
-    b.box(0, 8.9, 0, 2.6, 1.85, 20.8, "srmPink", collide=True)
-    b.box(0, 9.98, 0, 3.0, 0.42, 22.0, "offwhite")
-    b.box(0, 7.85, 0, 2.8, 0.3, 20.2, "offwhite")
-    for zc in (-4.1, 4.1):
-        b.box(0, 7.35, zc, 2.1, 0.7, 5.4, "srmPink")
-    b.cyl(0, 10.9, 0, 1.45, 1.45, 0.45, "offwhite", segs=20, rot=(0, 0, math.pi * 0.5))
-    b.cyl(0, 10.9, 0, 1.15, 1.15, 0.52, "srmBlue", segs=20, rot=(0, 0, math.pi * 0.5))
-    b.cyl(0, 10.9, 0, 0.72, 0.72, 0.58, "gold", segs=16, rot=(0, 0, math.pi * 0.5))
+    b.box(0, 8.7 * sc_h, 0, 2.6, 1.8 * sc_h, 20.6 * sc_z, "srmPink", collide=True)
+    b.box(0, 9.75 * sc_h, 0, 3.0, 0.42, 21.8 * sc_z, "offwhite")
+    b.box(0, 7.65 * sc_h, 0, 2.8, 0.3, 20.0 * sc_z, "offwhite")
+    for zc in (-4.1 * sc_z, 4.1 * sc_z):
+        b.box(0, 7.15 * sc_h, zc, 2.1, 0.65, 5.2 * sc_z, "srmPink")
+    b.cyl(0, 10.6 * sc_h, 0, 1.38 * sc_h, 1.38 * sc_h, 0.45, "offwhite", segs=20, rot=(0, 0, math.pi * 0.5))
+    b.cyl(0, 10.6 * sc_h, 0, 1.10 * sc_h, 1.10 * sc_h, 0.52, "srmBlue", segs=20, rot=(0, 0, math.pi * 0.5))
+    b.cyl(0, 10.6 * sc_h, 0, 0.68 * sc_h, 0.68 * sc_h, 0.58, "gold", segs=16, rot=(0, 0, math.pi * 0.5))
     return b
 
 
@@ -151,6 +168,7 @@ def build_distinctive_ub(s):
     b.minmax(-34.0, 0.0, -18.5, 34.0, G_Y, 18.5, "granite", collide=True)
     b.minmax(-33.5, G_Y, -18.0, 33.5, G_Y + 0.03, 18.0, "tileFloor")
     b.stairs(0.0, 21.2, 0.0, G_Y, 2.7, 4, 11.0, "-z", mat="granite")
+    _add_access_ramp(b, 7.8, 18.5, G_Y, length=3.8, width=1.8)
     b.stairs(0.0, -21.2, 0.0, G_Y, 2.7, 4, 9.0, "+z", mat="granite")
 
     for px in (-6.6, -2.2, 2.2, 6.6):
@@ -232,6 +250,7 @@ def build_standalone_library(s):
     b.minmax(X1, 0.0, Z1, X2, G_Y, Z2, "granite", collide=True)
     b.minmax(X1 + 0.3, G_Y, Z1 + 0.3, X2 - 0.3, G_Y + 0.03, Z2 - 0.3, "tileFloor")
     b.stairs(0.0, Z2 + 2.2, 0.0, G_Y, 2.2, 3, 8.0, "-z", mat="granite")
+    _add_access_ramp(b, 5.8, Z2, G_Y, length=3.2, width=1.6)
     b.minmax(-6.5, 4.4, Z2 - 0.2, 6.5, 4.9, Z2 + 3.4, "srmBlue", collide=True)
     b.cyl(-5.4, 2.2, Z2 + 2.7, 0.26, 0.30, 4.4, "offwhite", collide=True)
     b.cyl(5.4, 2.2, Z2 + 2.7, 0.26, 0.30, 4.4, "offwhite", collide=True)
@@ -353,6 +372,7 @@ def build_tech_park_yellow_blue_pink(s):
     b.minmax(X1, 0.0, Z1, X2, G_Y, Z2, "granite", collide=True)
     b.minmax(X1 + 0.35, G_Y, Z1 + 0.35, X2 - 0.35, G_Y + 0.03, Z2 - 0.35, "tileFloor")
     b.stairs(0.0, Z2 + 2.4, 0.0, G_Y, 2.4, 4, 10.0, "-z", mat="granite")
+    _add_access_ramp(b, 7.2, Z2, G_Y, length=3.6, width=1.7)
 
     for cx in (-5.8, 5.8):
         b.cyl(cx, 4.4, Z2 + 3.4, 0.30, 0.35, 8.8, "offwhite", collide=True)
@@ -433,9 +453,179 @@ def build_tech_park_2_orange(s):
         b.minmax(X1 - 0.12, fy + 2.85, Z1 - 0.12, X2 + 0.12, fy + 3.16, Z1 + D * 0.60, "offwhite")
         b.minmax(X1 - 0.12, fy + 2.85, Z1 + D * 0.58, X1 + W * 0.64, fy + 3.16, Z2 + 0.12, "offwhite")
     b.stairs(X1 + W * 0.31, Z2 + 2.2, 0.0, 0.5, 2.2, 3, 8.5, "-z", mat="granite")
-    b.minmax(X1 + W * 0.31 - 7.5, 4.9, Z2 - 0.3, X1 + W * 0.31 + 7.5, 5.4, Z2 + 3.8, "tpOrange", collide=True)
+    _add_access_ramp(b, X1 + W * 0.31 + 5.8, Z2, 0.5, length=3.4, width=1.6)
+    # Iconic bold orange arch entrance portal frame observed in SRM KTR & srm.airak.in
+    arch_cx = X1 + W * 0.31
+    b.minmax(arch_cx - 6.8, 0.5, Z2 - 0.2, arch_cx - 5.2, 8.2, Z2 + 3.2, "tpOrange", collide=True)
+    b.minmax(arch_cx + 5.2, 0.5, Z2 - 0.2, arch_cx + 6.8, 8.2, Z2 + 3.2, "tpOrange", collide=True)
+    b.minmax(arch_cx - 7.5, 8.0, Z2 - 0.3, arch_cx + 7.5, 9.2, Z2 + 3.8, "tpOrange", collide=True)
+    b.minmax(arch_cx - 7.6, 9.2, Z2 - 0.3, arch_cx + 7.6, 9.65, Z2 + 3.9, "offwhite")
     b.minmax(X1 - 0.25, H - 1.8, Z1 - 0.25, X2 + 0.25, H, Z1 + D * 0.60, "tpOrange")
     b.minmax(X1 - 0.25, H - 1.8, Z1 + D * 0.58, X1 + W * 0.64, H, Z2 + 0.25, "tpOrange")
+    return b
+
+
+def build_vendhar_museum(s):
+    """
+    Vendhar Museum — 'Makers of the Modern World' (Inaugurated Oct 17, 2024; 14,000 sq.ft., 30 zones):
+      - Monumental modern cultural exhibition museum facing +Z (Swami Vivekananda Rd)
+      - Walkable open gallery interior: reception desk, 4 bronze sculpture plinths,
+        West Space/Rocketry exhibit pod (Elon Musk / ISRO zone), East AI Cinema & SRM Heritage screen!
+    """
+    b = MeshBuilder()
+    W, D, H = s["width"], s["depth"], s["height"]  # 42 x 31 x 11.5
+    X1, X2, Z1, Z2 = -W * 0.5, W * 0.5, -D * 0.5, D * 0.5
+    G_Y = 0.48
+    GH = 5.4
+
+    b.minmax(X1, 0.0, Z1, X2, G_Y, Z2, "redGranite", collide=True)
+    b.minmax(X1 + 0.35, G_Y, Z1 + 0.35, X2 - 0.35, G_Y + 0.03, Z2 - 0.35, "tileFloor")
+    b.stairs(0.0, Z2 + 2.4, 0.0, G_Y, 2.4, 4, 11.0, "-z", mat="redGranite")
+    _add_access_ramp(b, 7.6, Z2, G_Y, length=3.8, width=1.8)
+
+    # Grand Heritage Colonnade Portico on +Z with Gold Museum Frieze
+    for px in (-10.5, -6.5, -2.5, 2.5, 6.5, 10.5):
+        b.cyl(px, G_Y + 2.9, Z2 + 2.5, 0.32, 0.36, 5.8, "cream", segs=12, collide=True)
+    b.minmax(-13.0, G_Y + 5.7, Z2 - 0.2, 13.0, G_Y + 6.4, Z2 + 3.4, "cream", collide=True)
+    b.minmax(-13.3, G_Y + 6.4, Z2 - 0.2, 13.3, G_Y + 7.1, Z2 + 3.6, "gold")
+
+    # Walkable Ground Gallery Perimeter Walls with wide 7.0m center glass-framed portal on +Z
+    b.wall_with_portal(X1, Z2 - 0.22, X2, Z2 - 0.22, G_Y, GH, 0.34, "cream",
+                       openings=[(7.5, 8.5, 0.8, 4.4, "glassBlue"), (W * 0.5, 7.0, 0.0, 4.1, None), (W - 7.5, 8.5, 0.8, 4.4, "glassBlue")])
+    b.wall_with_portal(X1, Z1 + 0.22, X2, Z1 + 0.22, G_Y, GH, 0.34, "cream",
+                       openings=[(10.0, 12.0, 1.0, 4.2, "glassBlue"), (W - 10.0, 12.0, 1.0, 4.2, "glassBlue")])
+    b.wall_with_portal(X1 + 0.22, Z1, X1 + 0.22, Z2, G_Y, GH, 0.34, "cream",
+                       openings=[(8.5, 10.0, 1.0, 4.2, "glassBlue"), (D - 8.5, 10.0, 1.0, 4.2, "glassBlue")])
+    b.wall_with_portal(X2 - 0.22, Z1, X2 - 0.22, Z2, G_Y, GH, 0.34, "cream",
+                       openings=[(8.5, 10.0, 1.0, 4.2, "glassBlue"), (D - 8.5, 10.0, 1.0, 4.2, "glassBlue")])
+
+    # Interior Reception Desk & Gallery Partition
+    b.box(0.0, G_Y + 0.55, Z2 - 4.4, 5.0, 1.1, 1.2, "darkWood", collide=True)
+    b.box(0.0, G_Y + 1.14, Z2 - 4.4, 5.2, 0.07, 1.35, "gold")
+
+    # Central Sculpture Promenade (4 Bronze/Gold Exhibits on Red Granite Plinths)
+    for sx in (-6.2, 6.2):
+        for sz in (-2.0, 4.8):
+            b.box(sx, G_Y + 0.60, sz, 1.5, 1.2, 1.5, "redGranite", collide=True)
+            b.cyl(sx, G_Y + 1.65, sz, 0.24, 0.42, 0.9, "gold", segs=12)
+            b.cyl(sx, G_Y + 2.30, sz, 0.36, 0.36, 0.45, "gopuramGold", segs=12)
+
+    # West Wing: Space & Rocketry Exhibit Pod (Scale Launch Vehicle + Space Panels)
+    b.cyl(-14.2, G_Y + 0.35, -3.5, 2.2, 2.4, 0.7, "acpDark", segs=16, collide=True)
+    b.cyl(-14.2, G_Y + 2.55, -3.5, 0.36, 0.42, 3.7, "offwhite", segs=12, collide=True)
+    b.cyl(-14.2, G_Y + 4.75, -3.5, 0.04, 0.36, 0.85, "crimson", segs=12)
+    b.box(-14.2, G_Y + 1.45, -10.0, 5.5, 2.1, 0.25, "srmBlue", collide=True)
+    b.box(-14.2, G_Y + 1.50, -9.85, 4.8, 1.5, 0.08, "glowScreen")
+
+    # East Wing: AI Cinema Screen & SRM Heritage Gallery Benches
+    b.box(14.0, G_Y + 2.1, -9.2, 8.2, 3.3, 0.35, "darkWood", collide=True)
+    b.box(14.0, G_Y + 2.1, -8.98, 7.4, 2.7, 0.10, "glowScreen")
+    for bz in (-3.2, 0.8):
+        b.box(14.0, G_Y + 0.44, bz, 5.2, 0.12, 0.75, "wood", collide=True)
+        b.box(12.2, G_Y + 0.22, bz, 0.2, 0.44, 0.65, "darkSteel")
+        b.box(15.8, G_Y + 0.22, bz, 0.2, 0.44, 0.65, "darkSteel")
+
+    # Rear Makers Wall Display Showcase
+    b.box(0.0, G_Y + 1.9, Z1 + 1.6, 12.5, 3.0, 0.45, "darkWood", collide=True)
+    b.box(0.0, G_Y + 2.0, Z1 + 1.88, 11.4, 2.2, 0.08, "glowWarm")
+
+    # Upper Museum Floor & Skylight Clerestory Crown (U-shaped upper gallery with bronze louvers)
+    b.minmax(X1 - 0.3, G_Y + GH, Z1 - 0.3, X2 + 0.3, G_Y + GH + 0.4, Z2 + 0.3, "concrete", collide=True)
+    uy0 = G_Y + GH + 0.4
+    b.minmax(X1 + 0.4, uy0, Z1 + 0.4, X2 - 0.4, H - 0.8, Z2 - 0.4, "offwhite")
+    for fx in range(int(X1) + 2, int(X2) - 1, 3):
+        b.box(fx, (uy0 + H - 0.8) * 0.5, Z2 - 0.2, 0.26, H - 0.8 - uy0, 0.55, "gold")
+    b.box(0.0, (uy0 + H - 0.8) * 0.5, Z2 - 0.35, W - 4.0, (H - 0.8 - uy0) * 0.68, 0.16, "glassBlue")
+    b.minmax(X1 - 0.4, H - 0.8, Z1 - 0.4, X2 + 0.4, H, Z2 + 0.4, "gold")
+    # Central museum skylight atrium crown
+    b.minmax(-9.5, H, -6.5, 9.5, H + 1.4, 6.5, "glassCyan")
+    b.minmax(-9.8, H + 1.3, -6.8, 9.8, H + 1.6, 6.8, "srmBlue")
+    return b
+
+
+def build_radial_hospital(s):
+    """
+    SRM General Hospital — Iconic 5-Spoke Radial Star Complex (OSM Quadrant D verified!):
+      - Central octagonal 7-floor clinical atrium core + rooftop helipad 'H' & crimson cross
+      - 5 radiating multi-storey ward wings oriented at 72° intervals (matching OSM star footprint!)
+      - Covered ground-level emergency ambulance portico
+    """
+    b = MeshBuilder()
+    W, D, H, FL = s["width"], s["depth"], s["height"], max(1, s["floors"])  # 92 x 86 x 26.5 (G+6)
+    fh = (H - 0.5) / FL
+    r_core = min(W, D) * 0.20  # ~17.2m core radius
+
+    # Central octagonal clinical core & rooftop helipad pad
+    b.cyl(0.0, 0.25, 0.0, r_core + 1.2, r_core + 1.5, 0.5, "granite", segs=8, collide=True)
+    b.cyl(0.0, 0.5 + (H + 2.0) * 0.5, 0.0, r_core, r_core, H + 2.0, "offwhite", segs=8, collide=True)
+    b.cyl(0.0, 0.5 + H * 0.5, 0.0, r_core + 0.22, r_core + 0.22, H - 2.5, "glassCyan", segs=8)
+    b.cyl(0.0, H + 2.65, 0.0, r_core + 0.4, r_core + 0.4, 0.45, "medBlue", segs=8)
+    # Helipad 'H' markings on rooftop
+    b.cyl(0.0, H + 2.95, 0.0, 6.8, 6.8, 0.14, "acpDark", segs=20)
+    b.box(-1.6, H + 3.06, 0.0, 0.7, 0.08, 4.8, "gold")
+    b.box(1.6, H + 3.06, 0.0, 0.7, 0.08, 4.8, "gold")
+    b.box(0.0, H + 3.06, 0.0, 3.6, 0.08, 0.7, "gold")
+
+    # 5 Radiating Multi-Storey Hospital Wings (Spokes)
+    spoke_len = min(W, D) * 0.34  # ~29m wing length
+    spoke_w = 13.5
+    spoke_h = H - 0.8
+    for k in range(5):
+        ang = -math.pi * 0.5 + k * (math.tau / 5.0)
+        rc = r_core * 0.65 + spoke_len * 0.5
+        cx = rc * math.cos(ang)
+        cz = rc * math.sin(ang)
+        rot_y = -ang
+        b.box(cx, 0.25, cz, spoke_len + 0.8, 0.5, spoke_w + 0.8, "granite", rot=(0, rot_y, 0), collide=True)
+        b.box(cx, 0.5 + spoke_h * 0.5, cz, spoke_len, spoke_h, spoke_w, "offwhite", rot=(0, rot_y, 0), collide=True)
+        b.box(cx, 0.5 + spoke_h + 0.45, cz, spoke_len + 0.5, 0.9, spoke_w + 0.5, "medBlue", rot=(0, rot_y, 0))
+        for f in range(FL):
+            fy = 0.5 + f * fh
+            b.box(cx, fy + fh * 0.48, cz, spoke_len - 2.4, fh * 0.42, spoke_w + 0.18, "glassCyan", rot=(0, rot_y, 0))
+            b.box(cx, fy + fh * 0.76, cz, spoke_len + 0.35, 0.22, spoke_w + 0.35, "offwhite", rot=(0, rot_y, 0))
+
+    # Ambulance Emergency Portico on West-Facing Wing (-X toward PF HOSTEL ROAD!) + Red Medical Cross
+    b.minmax(-r_core - 26.5, 4.1, -6.5, -r_core - 16.0, 4.65, 6.5, "medBlue", collide=True)
+    b.box(-r_core - 26.8, 5.4, 0.0, 0.18, 2.2, 0.65, "crimson")
+    b.box(-r_core - 26.8, 5.4, 0.0, 0.18, 0.65, 2.2, "crimson")
+    return b
+
+
+def build_crescent_hospital(s):
+    """
+    SRM Medical College Hospital & Research Centre — Curved Crescent Teaching Hospital (OSM Quadrant D verified!):
+      - 7 sweeping chord blocks tracing the curved C/crescent hospital wing
+      - Continuous white spandrel sunshades, cyan hospital glazing, rooftop cross & ambulance canopy
+    """
+    b = MeshBuilder()
+    W, D, H, FL = s["width"], s["depth"], s["height"], max(1, s["floors"])  # 68 x 56 x 26.5
+    fh = (H - 0.5) / FL
+    rx, rz = W * 0.36, D * 0.36
+    thick = 13.5
+    n_seg = 7
+    a_start = -math.pi * 0.78
+    a_end = math.pi * 0.28
+    for i in range(n_seg):
+        a0 = a_start + (i / n_seg) * (a_end - a_start)
+        a1 = a_start + ((i + 1) / n_seg) * (a_end - a_start)
+        am = (a0 + a1) * 0.5
+        p0x, p0z = rx * math.cos(a0), rz * math.sin(a0)
+        p1x, p1z = rx * math.cos(a1), rz * math.sin(a1)
+        cx, cz = (p0x + p1x) * 0.5, (p0z + p1z) * 0.5
+        seg_len = math.hypot(p1x - p0x, p1z - p0z) + 2.4
+        rot_y = -math.atan2(p1z - p0z, p1x - p0x)
+        b.box(cx, 0.25, cz, seg_len + 0.6, 0.5, thick + 0.6, "granite", rot=(0, rot_y, 0), collide=True)
+        b.box(cx, 0.5 + (H - 0.5) * 0.5, cz, seg_len, H - 0.5, thick, "offwhite", rot=(0, rot_y, 0), collide=True)
+        b.box(cx, H + 0.45, cz, seg_len + 0.4, 0.9, thick + 0.4, "medBlue", rot=(0, rot_y, 0))
+        for f in range(FL):
+            fy = 0.5 + f * fh
+            b.box(cx, fy + fh * 0.46, cz, seg_len - 1.2, fh * 0.42, thick + 0.20, "glassCyan", rot=(0, rot_y, 0))
+            b.box(cx, fy + fh * 0.76, cz, seg_len + 0.3, 0.22, thick + 0.36, "offwhite", rot=(0, rot_y, 0))
+
+    # Front Emergency Portico on +Z facing PF HOSTEL ROAD + Crimson Medical Cross
+    b.minmax(-6.2, 4.1, rz - 2.0, 6.2, 4.65, rz + 7.2, "medBlue", collide=True)
+    b.box(0.0, H + 1.4, rz + 4.0, 2.2, 0.65, 0.18, "crimson")
+    b.box(0.0, H + 1.4, rz + 4.0, 0.65, 2.2, 0.18, "crimson")
     return b
 
 
@@ -727,10 +917,10 @@ def _extrude_wing_boxes(shape: str, w: float, d: float) -> list[tuple[float, flo
     return [(-hw, -hd, hw, hd)]
 
 
-def _decorate_wing_windows(b: MeshBuilder, x1: float, z1: float, x2: float, z2: float, FL: int, fh: float, glass_m: str, acc_m: str):
+def _decorate_wing_windows(b: MeshBuilder, x1: float, z1: float, x2: float, z2: float, FL: int, fh: float, glass_m: str, acc_m: str, start_floor: int = 0, add_ac: bool = True):
     w = x2 - x1
     d = z2 - z1
-    for f in range(FL):
+    for f in range(start_floor, FL):
         fy = 0.45 + f * fh
         # Concrete chajja sunshade band
         b.minmax(x1 - 0.18, fy + fh * 0.73, z1 - 0.18, x2 + 0.18, fy + fh * 0.81, z2 + 0.18,
@@ -741,6 +931,9 @@ def _decorate_wing_windows(b: MeshBuilder, x1: float, z1: float, x2: float, z2: 
             wx = x1 + 0.8 + (wi + 0.5) * sp_x
             b.box(wx, fy + fh * 0.46, z2 + 0.04, sp_x * 0.64, fh * 0.42, 0.10, glass_m)
             b.box(wx, fy + fh * 0.46, z1 - 0.04, sp_x * 0.64, fh * 0.42, 0.10, glass_m)
+            # Authentic Indian university exterior AC condenser units on alternating bays
+            if add_ac and f >= 1 and (wi + f) % 3 == 0 and FL <= 12:
+                b.box(wx + sp_x * 0.24, fy + fh * 0.18, z2 + 0.24, 0.72, 0.50, 0.34, "offwhite")
         n_wz = max(1, int((d - 1.6) // 3.8))
         sp_z = (d - 1.6) / n_wz
         for wi in range(n_wz):
@@ -808,18 +1001,68 @@ def build_tailored_structure(s):
         return b
 
     if preset == "Hostel":
-        # Residential Hostel preset: multi-wing footprint + floor-by-floor balconies & rooftop water tanks
-        for wx1, wz1, wx2, wz2 in wings:
-            b.minmax(wx1, 0.45, wz1, wx2, H, wz2, main_m, collide=True)
-            for f in range(FL):
+        # Residential Hostel preset: multi-wing footprint, floor-by-floor balconies, G+19 sky-crown & enterable lobby!
+        is_enterable = bool(s.get("enterable", False))
+        lobby_h = 3.8
+        for idx_w, (wx1, wz1, wx2, wz2) in enumerate(wings):
+            if is_enterable and (wx1, wz1, wx2, wz2) == front_wing:
+                # Open walkable ground-floor Hostel Reception Lobby & Express Lift Bank!
+                b.minmax(wx1 + 0.2, 0.45, wz1 + 0.2, wx2 - 0.2, 0.48, wz2 - 0.2, "tileFloor")
+                fw = wx2 - wx1
+                fd = wz2 - wz1
+                b.wall_with_portal(wx1, wz2 - 0.2, wx2, wz2 - 0.2, 0.45, lobby_h, 0.30, main_m,
+                                   openings=[(fw * 0.5, min(4.8, fw * 0.48), 0.0, 3.1, None)])
+                b.minmax(wx1, 0.45, wz1, wx2, 0.45 + lobby_h, wz1 + 0.32, main_m, collide=True)
+                b.minmax(wx1, 0.45, wz1, wx1 + 0.32, 0.45 + lobby_h, wz2, main_m, collide=True)
+                b.minmax(wx2 - 0.32, 0.45, wz1, wx2, 0.45 + lobby_h, wz2, main_m, collide=True)
+                # Warden security desk, visitor sofa & express elevator bank doors
+                b.box(ent_x - fw * 0.22, 0.98, wz2 - 3.6, min(3.2, fw * 0.28), 1.05, 0.9, "darkWood", collide=True)
+                b.box(ent_x + fw * 0.22, 0.88, wz2 - 3.6, min(2.8, fw * 0.25), 0.55, 0.85, "srmBlue", collide=True)
+                for lx in (-2.4, 0.0, 2.4):
+                    if abs(lx) < fw * 0.36:
+                        b.box(ent_x + lx, 1.65, wz1 + 0.42, 1.3, 2.3, 0.10, "steel")
+                # Ceiling slab & solid upper residential floors above lobby
+                b.minmax(wx1, 0.45 + lobby_h, wz1, wx2, 0.45 + lobby_h + 0.35, wz2, "concrete", collide=True)
+                b.minmax(wx1, 0.45 + lobby_h + 0.35, wz1, wx2, H, wz2, main_m, collide=True)
+                start_f = 1
+            else:
+                b.minmax(wx1, 0.45, wz1, wx2, H, wz2, main_m, collide=True)
+                start_f = 0
+
+            for f in range(start_f, FL):
                 fy = 0.45 + f * fh
                 b.minmax(wx1 - 0.35, fy + 0.92, wz2 - 0.1, wx2 + 0.35, fy + 1.10, wz2 + 0.75, "offwhite")
                 b.minmax(wx1 - 0.35, fy + 0.92, wz1 - 0.75, wx2 + 0.35, fy + 1.10, wz1 + 0.1, "offwhite")
-            _decorate_wing_windows(b, wx1, wz1, wx2, wz2, FL, fh, glass_m, acc_m)
-            b.minmax(wx1 - 0.2, H, wz1 - 0.2, wx2 + 0.2, H + 0.75, wz2 + 0.2, acc_m)
-        b.box(ent_x, 1.7, ent_z + 0.06, min(2.8, ent_w * 0.7), 2.4, 0.12, "darkWood")
-        b.minmax(ent_x - 3.4, 3.4, ent_z - 0.2, ent_x + 3.4, 3.8, ent_z + 2.2, acc_m, collide=True)
-        b.cyl(wings[0][0] + 3.0, H + 1.0, (wings[0][1] + wings[0][3]) * 0.5, 1.3, 1.3, 1.8, "offwhite", segs=10)
+            _decorate_wing_windows(b, wx1, wz1, wx2, wz2, FL, fh, glass_m, acc_m, start_floor=start_f)
+            b.minmax(wx1 - 0.2, H, wz1 - 0.2, wx2 + 0.2, H + 0.85, wz2 + 0.2, acc_m)
+            # High-rise G+15 / G+19 stepped architectural crown & lift penthouse
+            if FL >= 15:
+                b.minmax(wx1 + 1.4, H + 0.85, wz1 + 1.4, wx2 - 1.4, H + 3.4, wz2 - 1.4, "offwhite")
+                b.minmax(wx1 + 1.2, H + 3.4, wz1 + 1.2, wx2 - 1.2, H + 4.1, wz2 - 1.2, "srmBlue")
+        if not is_enterable:
+            b.box(ent_x, 1.7, ent_z + 0.06, min(2.8, ent_w * 0.7), 2.4, 0.12, "darkWood")
+        else:
+            _add_access_ramp(b, ent_x + ent_w * 0.55 + 1.1, ent_z, 0.45, length=3.0, width=1.4)
+        b.minmax(ent_x - 3.6, 3.6, ent_z - 0.2, ent_x + 3.6, 4.0, ent_z + 2.3, acc_m, collide=True)
+        b.cyl(wings[0][0] + 3.0, H + (4.9 if FL >= 15 else 1.0), (wings[0][1] + wings[0][3]) * 0.5, 1.3, 1.3, 1.8, "offwhite", segs=10)
+        return b
+
+    if preset == "Small commercial shop" and s.get("enterable", False):
+        # Enterable Campus Retail / Balaji Stores & DTP Xerox Arcade!
+        sh_h = H - 0.45
+        b.minmax(X1 + 0.2, 0.45, Z1 + 0.2, X2 - 0.2, 0.48, Z2 - 0.2, "tileFloor")
+        b.wall_with_portal(X1, Z2 - 0.2, X2, Z2 - 0.2, 0.45, sh_h, 0.28, main_m,
+                           openings=[(W * 0.22, 3.2, 0.8, 2.8, "glassBlue"), (W * 0.5, 4.2, 0.0, 2.9, None), (W * 0.78, 3.2, 0.8, 2.8, "glassBlue")])
+        b.minmax(X1, 0.45, Z1, X2, H, Z1 + 0.28, main_m, collide=True)
+        b.minmax(X1, 0.45, Z1, X1 + 0.28, H, Z2, main_m, collide=True)
+        b.minmax(X2 - 0.28, 0.45, Z1, X2, H, Z2, main_m, collide=True)
+        b.minmax(X1 - 0.3, H, Z1 - 0.3, X2 + 0.3, H + 0.45, Z2 + 0.3, acc_m, collide=True)
+        # Retail billing counter + stocked stationery & book shelves
+        b.box(0.0, 0.98, Z1 + 2.4, W * 0.52, 1.05, 0.9, "darkWood", collide=True)
+        for sx in (X1 + 2.4, X2 - 2.4):
+            b.box(sx, 1.55, 0.0, 0.8, 2.2, D * 0.52, "wood", collide=True)
+            b.box(sx, 1.60, 0.0, 0.88, 1.4, D * 0.48, "bookMulti")
+        b.minmax(X1 - 0.2, 3.2, Z2 - 0.1, X2 + 0.2, 3.6, Z2 + 1.8, acc_m, collide=True)
         return b
 
     if arch == "hospital_wing":
@@ -861,6 +1104,7 @@ HERO_DISPATCH = {
     "clock_tower": lambda s: build_clock_tower(),
     "java_food_court": build_java_food_court_v2,
     "vendhar_square": build_vendhar_square,
+    "vendhar_museum": build_vendhar_museum,
     "tech_park_1": build_tech_park_yellow_blue_pink,
     "tech_park_2": build_tech_park_2_orange,
     "auditorium": build_auditorium_plus_z,
@@ -869,6 +1113,8 @@ HERO_DISPATCH = {
     "truss_hangar": build_truss_aerospace_hangar,
     "sports_pavilion": build_sports_pavilion,
     "aquatic_pool": build_aquatic_pool,
+    "radial_hospital": build_radial_hospital,
+    "crescent_hospital": build_crescent_hospital,
     "temple_gopuram": build_temple_gopuram,
     "mosque_dome": build_mosque_dome,
     "church_steeple": build_church_steeple,

@@ -1,18 +1,18 @@
 {
   "id": "west-hostel-mess",
-  "name": "Annapoorna West Men's Hostel Mess",
-  "shortName": "West Hostel Mess",
+  "name": "Annapoorna Men's Hostel Mess & Cool Bar",
+  "shortName": "Men's Hostel Mess",
   "zone": "Hostels",
   "category": "Food & Cafeterias",
-  "lat": 12.819593,
-  "lon": 80.040999,
-  "x": -242.3,
-  "z": 319.2,
-  "width": 28.0,
-  "depth": 15.0,
-  "rotY": 0.0701,
+  "lat": 12.821686,
+  "lon": 80.042408,
+  "x": -194.5,
+  "z": 167.5,
+  "width": 30.0,
+  "depth": 18.0,
+  "rotY": 1.5708,
   "floors": 2,
-  "floorLabel": "G + 1 Central Hostel Dining Hall",
+  "floorLabel": "G + 1 Central Dining Hall & Cool Bar",
   "height": 8.4,
   "archPreset": "Cafeteria",
   "archType": "mess_hall",
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -14.0,
-      -7.5
+      -15.0,
+      -9.0
     ],
     [
-      14.0,
-      -7.5
+      15.0,
+      -9.0
     ],
     [
-      14.0,
-      7.5
+      15.0,
+      9.0
     ],
     [
-      -14.0,
-      7.5
+      -15.0,
+      9.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

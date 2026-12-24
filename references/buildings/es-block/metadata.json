@@ -4,13 +4,13 @@
   "shortName": "Electrical Sciences (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822269,
-  "lon": 80.043792,
-  "x": -24.1,
-  "z": 106.0,
-  "width": 44.0,
-  "depth": 24.0,
-  "rotY": -0.5154,
+  "lat": 12.819479,
+  "lon": 80.03888,
+  "x": -577.4,
+  "z": 411.7,
+  "width": 46.0,
+  "depth": 25.0,
+  "rotY": 2.6066,
   "floors": 4,
   "floorLabel": "G + 3 (55,483 sq. ft.)",
   "height": 15.6,
@@ -20,40 +20,40 @@
   "footprintShape": "U",
   "footprint": [
     [
-      -22.0,
-      -12.0
+      -23.0,
+      -12.5
     ],
     [
-      22.0,
-      -12.0
+      23.0,
+      -12.5
     ],
     [
-      22.0,
-      12.0
+      23.0,
+      12.5
     ],
     [
-      9.68,
-      12.0
+      10.12,
+      12.5
     ],
     [
-      9.68,
-      -0.48
+      10.12,
+      -0.5
     ],
     [
-      -9.68,
-      -0.48
+      -10.12,
+      -0.5
     ],
     [
-      -9.68,
-      12.0
+      -10.12,
+      12.5
     ],
     [
-      -22.0,
-      12.0
+      -23.0,
+      12.5
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 55483,
-  "notes": "Official schedule: G+3, 55,483 sq. ft. U-courtyard electrical sciences block"
+  "notes": "OSM Quadrant A/C verified south of Main Block in SW Main Campus"
 }

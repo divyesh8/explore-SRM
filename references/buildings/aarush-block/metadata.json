@@ -4,40 +4,40 @@
   "shortName": "Aarush Block (G+2)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821322,
-  "lon": 80.04094,
-  "x": -247.0,
-  "z": 181.5,
-  "width": 8.5,
+  "lat": 12.819932,
+  "lon": 80.039635,
+  "x": -495.5,
+  "z": 361.5,
+  "width": 9.0,
   "depth": 6.5,
-  "rotY": -2.7302,
+  "rotY": 1.1903,
   "floors": 3,
   "floorLabel": "G + 2 (780 sq. ft.)",
   "height": 10.6,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Administrative building",
   "archType": "pavilion_small",
   "palette": "creamGold",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -4.25,
+      -4.5,
       -3.25
     ],
     [
-      4.25,
+      4.5,
       -3.25
     ],
     [
-      4.25,
+      4.5,
       3.25
     ],
     [
-      -4.25,
+      -4.5,
       3.25
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 780,
-  "notes": "Official schedule: G+2, 780 sq. ft. small low-rise institutional structure"
+  "notes": ""
 }

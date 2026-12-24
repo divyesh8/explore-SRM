@@ -47,7 +47,7 @@ export function Player() {
     if (!body || !collider || !kcc) return;
     const dt = Math.min(rawDt, 1 / 20);
     const store = useGameStore.getState();
-    const inOverlay = store.paused || Boolean(store.sign) || Boolean(store.dialogue) || store.topDownCamera;
+    const inOverlay = store.paused || Boolean(store.sign) || Boolean(store.dialogue) || store.inspectMode !== 'play';
     const enabled = playerState.controlsEnabled && !inOverlay;
     const m = motor.current;
     const firstPerson = store.cameraMode === 'first';

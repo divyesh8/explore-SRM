@@ -4,13 +4,13 @@
   "shortName": "Malligai Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820101,
-  "lon": 80.045158,
-  "x": 82.7,
-  "z": 278.7,
-  "width": 25.0,
-  "depth": 15.0,
-  "rotY": 0.0983,
+  "lat": 12.820369,
+  "lon": 80.045879,
+  "x": 182.2,
+  "z": 313.2,
+  "width": 26.0,
+  "depth": 16.0,
+  "rotY": -0.0,
   "floors": 7,
   "floorLabel": "G + 6 Women's Hostel",
   "height": 24.2,
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -12.5,
-      -7.5
+      -13.0,
+      -8.0
     ],
     [
-      12.5,
-      -7.5
+      13.0,
+      -8.0
     ],
     [
-      12.5,
-      7.5
+      13.0,
+      8.0
     ],
     [
-      -12.5,
-      7.5
+      -13.0,
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

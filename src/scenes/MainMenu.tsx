@@ -43,12 +43,12 @@ function spawnFacing(id: string, distOutside = 8): { pos: [number, number, numbe
 const QUICK_SPAWNS: { id: string; name: string; sub: string; pos: [number, number, number]; yaw: number }[] = [
   { id: 'gate', name: 'Pink Main Arch Gate & Potheri Station', sub: 'Primary Campus Entrance off Diagonal GST Road', pos: [SPAWN_POSITION.x, SPAWN_POSITION.y, SPAWN_POSITION.z], yaw: SPAWN_YAW },
   { id: 'ub', name: 'University Building (G+15) & Central Library', sub: 'Annexure II (R2FR) Atrium, UB Canteens & Standalone Library', ...spawnFacing('university-building', 11) },
-  { id: 'clock-java', name: 'Clock Tower, Java Food Court & Vendhar Square', sub: 'Central Roundabout (R2FV) & Multi-Stall Food Court', ...spawnFacing('java-food-court', 8) },
-  { id: 'techpark', name: 'SRM Tech Park I & Orange Tech Park II', sub: 'Annexure I (G+15 Yellow/Blue/Pink + Tech Park Canteen & Orange Tower)', ...spawnFacing('tech-park', 10) },
+  { id: 'clock-java', name: 'Clock Tower, Java & Vendhar Museum (2024)', sub: 'Central Roundabout, Java Food Court & Enterable Vendhar Museum', ...spawnFacing('vendhar-museum', 10) },
+  { id: 'techpark', name: 'SRM Tech Park I & Orange Tech Park II', sub: 'SRM Auditorium Rd (G+15 Yellow/Blue/Pink + 650-Seat Canteen & Orange Tower)', ...spawnFacing('tech-park', 10) },
   { id: 'auditorium', name: 'Dr. T. P. Ganesan Auditorium', sub: 'R2FW+WM3 Wide Auditorium, Front Ramps & Mini Halls I & II', ...spawnFacing('tp-ganesan-auditorium', 10) },
-  { id: 'hangars', name: 'Main Campus Engineering & Hangars', sub: 'Hi-Tech, Main Block, CRC (G+8), Mechanical & Aerospace Hangars', ...spawnFacing('aerospace-hangar', 9) },
-  { id: 'hostels', name: 'Hostel Enclaves (Paari, Meenakshi & Sannasi)', sub: 'All 24 Hostels (incl. Began & Kopperundevi G+15) in 3 Clusters', ...spawnFacing('kaari-hostel', 8) },
-  { id: 'medical', name: 'Global Hospitals, Sports & Aquatic Complex', sub: 'Mahatma Gandhi Road Hospitals (R2CX) & Dr. T. R. Paarivendhar Pool', ...spawnFacing('srm-global-hospitals', 10) },
+  { id: 'hangars', name: 'SW Main Campus Engineering & Hangars', sub: 'Hi-Tech, Main Block, CRC (G+8), Mechanical & Aerospace Hangars', ...spawnFacing('aerospace-hangar', 9) },
+  { id: 'hostels', name: 'Hostel Enclaves & N Block (G+19)', sub: 'All 24 Hostels (incl. G+19 N Block & Enterable Reception Lobbies)', ...spawnFacing('n-block-hostel', 10) },
+  { id: 'medical', name: '5-Spoke General Hospital, Global & Sports', sub: 'PF Hostel Rd Hospitals, Aquatic Complex & North Orange Stadium', ...spawnFacing('srm-global-hospitals', 10) },
 ];
 
 export function MainMenu() {
@@ -97,10 +97,10 @@ export function MainMenu() {
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-2 rounded-full border border-pink-400/40 bg-slate-950/75 px-3.5 py-1 text-[11px] font-bold tracking-wider text-pink-200 uppercase backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
-            SRMIST Kattankulathur  •  89 Road-Aligned Campus Structures
+            SRMIST Kattankulathur  •  96 1:1 OSM Campus Structures (2026)
           </div>
           <div className="hidden rounded-full border border-white/10 bg-slate-950/60 px-3 py-1 text-[11px] text-slate-300 backdrop-blur sm:block">
-            Main Campus  •  Annexure I  •  Annexure II  •  24 Hostels
+            Main Campus  •  Annexure I & II  •  3 Lakes  •  24 Hostels (G+19)
           </div>
         </div>
 
@@ -112,7 +112,7 @@ export function MainMenu() {
             Your Campus. Your World.
           </p>
           <p className="mt-2.5 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
-            Step off Potheri Station across diagonal GST Road through the Pink-and-White Main Arch Gate into a WGS84-aligned 3D digital twin of SRM KTR — 89 road-oriented buildings, 22 roads, 24 hostels, and iconic G+15 towers.
+            Step off Potheri Station across diagonal NH32 through the Pink-and-White Main Arch Gate into a true 1:1 OpenStreetMap-calibrated 3D recreation of SRM KTR — 96 structures, 23 roads, 3 lakes, Vendhar Museum (Oct 2024), 5-spoke SRM General Hospital, and G+19 N Block.
           </p>
 
           <div className="mt-7 flex w-full max-w-xs flex-col gap-2.5">
@@ -160,8 +160,8 @@ export function MainMenu() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <div>WASD Move • Shift Sprint • Space Jump • E Interact • M Map (7 Filters) • V Camera</div>
-          <div>Anchor: 12.8236°N, 80.0441°E</div>
+          <div>WASD Move • Shift Sprint • Space Jump • E Interact • M Map • T Ortho • B Inspect • F3 Grid</div>
+          <div>1:1 WGS84 Anchor: 12.8232°N, 80.0442°E</div>
         </div>
       </div>
 
@@ -207,16 +207,16 @@ export function MainMenu() {
       {screen === 'about' && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-slate-950/95 p-6 text-slate-100 shadow-2xl">
-            <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase">Phase 2 Reconstruction</div>
+            <div className="text-[11px] font-bold tracking-widest text-amber-400 uppercase">2026 Digital Campus Twin</div>
             <h2 className="mt-1 text-2xl font-extrabold text-white">SRM LIFE</h2>
             <p className="text-xs font-medium text-amber-200/90">Your Campus. Your World.</p>
 
             <div className="mt-4 space-y-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
               <p>
-                <strong>SRM LIFE</strong> reconstructs **85 real buildings and facilities** across the SRM Institute of Science and Technology, Kattankulathur campus anchored to `12.8236° N, 80.0441° E`.
+                <strong>SRM LIFE</strong> reconstructs <strong>96 real buildings and facilities</strong> across SRM Institute of Science and Technology, Kattankulathur at true 1:1 uncompressed metric scale anchored to <code>12.8232° N, 80.0442° E</code>.
               </p>
               <p>
-                Includes **Main Campus** (20 engineering blocks, Mechanical & Aerospace Hangars, Dr. T. P. Ganesan Auditorium), **Annexure I** (Yellow/Blue/Pink G+15 Tech Park, Orange Tech Park 2, Bioengineering, Raman Research Park, MBA, BEL, Architecture), **Annexure II** (G+15 University Building with Ground/5F/8F food outlets, standalone Central Library, Clock Tower, Java Food Court, Vendhar Square), **22 Hostels**, **Hospitals**, **Aquatic Complex**, and **Potheri Railway Station**.
+                Features <strong>3 OpenStreetMap lakes</strong> (Western Lake, Southern Potheri Lake & Eastern Lake), <strong>23 roads</strong> with Indian black-and-white kerbs & 4 covered walkways, <strong>Vendhar Museum (Oct 2024)</strong> enterable gallery, <strong>SRM School of Law (2025)</strong>, <strong>G+19 N Block</strong>, <strong>5-spoke SRM General Hospital</strong>, <strong>curved Medical College Hospital</strong>, <strong>G+15 University Building & Tech Park I/II</strong>, <strong>TP Ganesan Auditorium</strong>, <strong>Java Food Court</strong>, <strong>Vendhar Square</strong>, <strong>24 Hostels</strong>, and moving campus buses.
               </p>
             </div>
 

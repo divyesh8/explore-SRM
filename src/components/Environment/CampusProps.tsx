@@ -128,16 +128,30 @@ export function CampusProps({ includePhysics = true }: { includePhysics?: boolea
       b.box(bx, 1.25, bz, 8.65, 0.24, 2.48, 'paintBlue', { rotY: host.rotY });
     }
 
-    // Two-wheelers parked neatly inside each oriented parking zone
+    // Two-wheelers & student scooters parked neatly inside each oriented parking zone
     const scooterColors = ['paintBlue', 'terracotta', 'trim', 'black', 'yellow', 'plastic'] as const;
     for (const pz of ORIENTED_PARKING_ZONES) {
-      const cnt = Math.min(10, Math.floor((pz.width - 4) / 2.2));
+      const cnt = Math.min(12, Math.floor((pz.width - 4) / 2.2));
       for (let i = 0; i < cnt; i++) {
         const lx = -pz.width * 0.5 + 2.4 + i * 2.1;
         const [sx, sz] = localToWorldXZ(pz.x, pz.z, pz.rotY, lx, 0);
         const mat = scooterColors[i % scooterColors.length];
-        b.box(sx, 0.48, sz, 0.4, 0.36, 1.15, mat, { collide: true, rotY: pz.rotY });
+        b.box(sx, 0.48, sz, 0.44, 0.42, 1.25, mat, { collide: true, rotY: pz.rotY });
+        b.box(sx, 0.85, sz + 0.35, 0.55, 0.14, 0.14, 'black', { rotY: pz.rotY });
       }
+    }
+
+    // 4 OSM-verified Blue-and-White SRM Bus Shelters along Central Avenue & PF Hostel Road
+    const busStops: { x: number; z: number; rotY: number }[] = [
+      { x: -338, z: -9.8, rotY: 0 },     // SRM Out Gate Bus Stop
+      { x: -245, z: -9.8, rotY: 0 },     // University Building Bus Stop
+      { x: -26, z: -9.8, rotY: 0 },      // SRM Java Bus Stop
+      { x: 329, z: -26, rotY: Math.PI / 2 }, // SRM Hospital Bus Stop (PF Hostel Rd)
+    ];
+    for (const bs of busStops) {
+      b.box(bs.x, 1.4, bs.z, 5.2, 2.6, 0.16, 'paintBlue', { collide: true, rotY: bs.rotY });
+      b.box(bs.x, 2.75, bs.z, 5.6, 0.18, 2.2, 'trim', { rotY: bs.rotY });
+      b.box(bs.x, 0.5, bs.z, 4.4, 0.48, 0.52, 'terracotta', { collide: true, rotY: bs.rotY });
     }
 
     return { meshes: b.build(), colliders: b.colliders };

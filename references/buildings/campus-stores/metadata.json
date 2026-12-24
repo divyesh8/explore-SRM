@@ -1,43 +1,43 @@
 {
   "id": "campus-stores",
-  "name": "Campus Bookshop, Stationery & Xerox Stores",
-  "shortName": "Campus Stores",
+  "name": "Balaji Stores, Bookshop & DTP / Xerox Arcade",
+  "shortName": "Balaji & Campus Stores",
   "zone": "Annexure II",
   "category": "Facilities",
-  "lat": 12.822878,
-  "lon": 80.042981,
-  "x": -87.5,
-  "z": 57.5,
-  "width": 13.5,
-  "depth": 9.0,
-  "rotY": 3.0191,
+  "lat": 12.823372,
+  "lon": 80.043467,
+  "x": -79.6,
+  "z": -19.0,
+  "width": 16.0,
+  "depth": 10.0,
+  "rotY": -0.0,
   "floors": 1,
-  "floorLabel": "Ground Student Retail Shops",
-  "height": 4.6,
-  "archPreset": "Small administrative facility",
+  "floorLabel": "Ground Student Retail & Stationery",
+  "height": 4.8,
+  "archPreset": "Small commercial shop",
   "archType": "retail_strip",
   "palette": "ochre",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -6.75,
-      -4.5
+      -8.0,
+      -5.0
     ],
     [
-      6.75,
-      -4.5
+      8.0,
+      -5.0
     ],
     [
-      6.75,
-      4.5
+      8.0,
+      5.0
     ],
     [
-      -6.75,
-      4.5
+      -8.0,
+      5.0
     ]
   ],
-  "enterable": false,
-  "verificationStatus": "Partially verified",
+  "enterable": true,
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

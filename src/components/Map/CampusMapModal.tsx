@@ -6,12 +6,14 @@ import {
   BUILDINGS,
   CAMPUS_WALL_SEGMENTS,
   computeCampusRoute,
+  COVERED_WALKWAYS,
   localToWorldXZ,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
   RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
+  WATER_POLYGONS,
   WORLD_BOUNDS,
 } from '../../data/campusMap';
 import { playerState, SPAWN_POSITION, SPAWN_YAW } from '../../game/GameManager';
@@ -47,13 +49,15 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
   const navTargetId = useGameStore((s) => s.navTargetId);
   const setNavTarget = useGameStore((s) => s.setNavTarget);
   const setPaused = useGameStore((s) => s.setPaused);
+  const setInspectMode = useGameStore((s) => s.setInspectMode);
 
   const [category, setCategory] = useState<'All' | MapCategory>('All');
   const [query, setQuery] = useState('');
-  const [zoom, setZoom] = useState(1.02);
+  const [zoom, setZoom] = useState(1.06);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState<null | { sx: number; sy: number; px: number; py: number }>(null);
   const [selectedId, setSelectedId] = useState<string | null>(navTargetId ?? 'university-building');
+  const [compareOsm, setCompareOsm] = useState(false);
 
   const px = playerState.position.x;
   const pz = playerState.position.z;
@@ -97,38 +101,70 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
     requestLock();
   };
 
-  const handleTeleport = (pt: [number, number]) => {
-    playerState.teleport = { position: new THREE.Vector3(pt[0], 0.35, pt[1]) };
+  const handleTeleport = (pt: [number, number], targetCenter?: { x: number; z: number }) => {
+    let facing: number | undefined;
+    if (targetCenter) {
+      const dx = targetCenter.x - pt[0];
+      const dz = targetCenter.z - pt[1];
+      if (Math.hypot(dx, dz) > 0.5) {
+        facing = Math.atan2(-dx, -dz);
+      }
+    }
+    playerState.teleport = { position: new THREE.Vector3(pt[0], 0.35, pt[1]), facing };
+    setInspectMode('play');
     setPaused(false);
     onClose();
     requestLock();
   };
 
+  const handleInspect3D = (id: string) => {
+    const b = BUILDINGS.find((s) => s.id === id);
+    if (!b) return;
+    setInspectMode('building', b.id);
+    setPaused(false);
+    onClose();
+  };
+
   return (
     <div className="flex h-[86vh] w-[95vw] max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/96 text-slate-100 shadow-2xl backdrop-blur-xl md:flex-row">
-      {/* Left Interactive Campus Map Viewport (1:1 WGS84 Parity with 3D Scene) */}
+      {/* Left Interactive Campus Map Viewport (1:1 Metric WGS84 Parity + Side-by-Side OSM Comparison!) */}
       <div className="relative flex min-h-[280px] min-w-0 flex-1 flex-col overflow-hidden bg-[#162219]">
-        <div className="z-10 flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-slate-950/90 px-3 py-2.5">
-          {CATEGORY_FILTERS.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
-                category === cat
-                  ? 'bg-amber-400 text-slate-950'
-                  : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="z-10 flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 bg-slate-950/90 px-3 py-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {CATEGORY_FILTERS.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                  category === cat
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setCompareOsm((v) => !v)}
+            className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+              compareOsm
+                ? 'border-cyan-400 bg-cyan-400 text-slate-950'
+                : 'border-cyan-400/40 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20'
+            }`}
+            title="Compare our 1:1 Campus Map side-by-side against live OpenStreetMap SRM KTR"
+          >
+            {compareOsm ? 'Hide OSM Compare' : 'Compare OSM'}
+          </button>
         </div>
 
-        <div className="relative min-h-0 flex-1 overflow-hidden">
-          <div className="pointer-events-none absolute top-2.5 left-3 right-14 z-10 truncate rounded-xl border border-white/10 bg-slate-950/85 px-3 py-1.5 text-[10px] text-slate-300 backdrop-blur">
-            <span className="font-bold text-amber-300">WGS84 Anchor: 12.8236°N, 80.0441°E (North ↑)</span> • NW: ~35° GST Road & Potheri • SW: Main Campus • Center: UB, Library, Clock Tower & Java • NE: Tech Park & Auditorium • SE: Medical & Hostels
-          </div>
+        <div className={`relative min-h-0 flex-1 overflow-hidden ${compareOsm ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex'}`}>
+          <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden">
+            <div className="pointer-events-none absolute top-2.5 right-3 left-3 z-10 truncate rounded-xl border border-white/10 bg-slate-950/85 px-3 py-1.5 text-[10px] text-slate-300 backdrop-blur">
+              <span className="font-bold text-amber-300">1:1 WGS84: 12.8232°N, 80.0442°E (N ↑)</span> • 96 Structures • 23 Roads • 3 Lakes
+            </div>
 
           <div className="absolute right-3 bottom-3 z-10 flex flex-col gap-1.5">
             <button
@@ -191,27 +227,76 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
               strokeDasharray="7 4"
             />
 
-            {/* Oriented Green Zones, Potheri Lake (SW), Campus Park & Sports Field */}
+            {/* Three Iconic OpenStreetMap Water Bodies (Western Lake, Southern Potheri Lake & Eastern Lake) */}
+            {WATER_POLYGONS.map((wp) => {
+              const wcx = wp.points.reduce((a, p) => a + p[0], 0) / wp.points.length;
+              const wcz = wp.points.reduce((a, p) => a + p[1], 0) / wp.points.length;
+              return (
+                <g key={wp.id}>
+                  <polygon
+                    points={wp.points.map(([wx, wz]) => `${wx},${wz}`).join(' ')}
+                    fill="#1a587e"
+                    stroke="#60a5fa"
+                    strokeWidth={1.6}
+                  />
+                  <text
+                    x={wcx}
+                    y={wcz}
+                    textAnchor="middle"
+                    fill="#bae6fd"
+                    fontSize={10}
+                    fontWeight={700}
+                    style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2.5px' }}
+                  >
+                    {wp.name}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Oriented Green Zones, North Terracotta Stadium, Campus Park & South Sports Field */}
             {ORIENTED_GREEN_ZONES.map((g) => (
               <g key={g.id}>
                 <polygon
                   points={orientedBoxPoints(g.x, g.z, g.width, g.depth, g.rotY)}
-                  fill={g.kind === 'water' ? '#1c4f6e' : g.kind === 'field' ? '#386331' : '#2c5028'}
-                  stroke="rgba(255,255,255,0.14)"
+                  fill={
+                    g.kind === 'water'
+                      ? '#1c4f6e'
+                      : g.kind === 'stadium'
+                        ? '#9e5c34'
+                        : g.kind === 'field'
+                          ? '#386331'
+                          : '#2c5028'
+                  }
+                  stroke="rgba(255,255,255,0.16)"
                   strokeWidth={1.2}
                 />
                 <text
                   x={g.x}
                   y={g.z}
                   textAnchor="middle"
-                  fill="#cbd5e1"
-                  fontSize={7.2}
-                  fontWeight={600}
-                  style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2px' }}
+                  fill="#e2e8f0"
+                  fontSize={8.5}
+                  fontWeight={700}
+                  style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2.2px' }}
                 >
                   {g.name}
                 </text>
               </g>
+            ))}
+
+            {/* 4 Covered Walkways */}
+            {COVERED_WALKWAYS.map((cw) => (
+              <line
+                key={cw.id}
+                x1={cw.p1[0]}
+                y1={cw.p1[1]}
+                x2={cw.p2[0]}
+                y2={cw.p2[1]}
+                stroke="#93c5fd"
+                strokeWidth={cw.width}
+                strokeLinecap="round"
+              />
             ))}
 
             {/* Oriented Parking Areas */}
@@ -316,6 +401,29 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
               <polygon points="0,-9 6.5,7 0,3 -6.5,7" fill="#38bdf8" stroke="#0b1220" strokeWidth={1.6} />
             </g>
           </svg>
+          </div>
+
+          {compareOsm && (
+            <div className="relative flex h-full min-h-[220px] min-w-0 flex-col overflow-hidden border-t border-cyan-400/30 bg-slate-900 lg:border-t-0 lg:border-l">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-slate-950/90 px-3 py-1.5 text-[10px] text-cyan-200">
+                <span className="truncate font-bold">OpenStreetMap Reference — SRM KTR</span>
+                <a
+                  href="https://www.openstreetmap.org/#map=16/12.8232/80.0442"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="shrink-0 font-semibold text-amber-300 underline hover:text-amber-200"
+                >
+                  Open OSM ↗
+                </a>
+              </div>
+              <iframe
+                title="OpenStreetMap SRM KTR Reference"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=80.0365%2C12.8182%2C80.0525%2C12.8280&layer=mapnik"
+                className="min-h-0 w-full flex-1 border-0 bg-slate-800"
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
       </div>
 
@@ -387,18 +495,28 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
                 </span>
               </div>
               <p className="mt-1.5 leading-relaxed text-slate-300">{selected.description}</p>
-              <div className="mt-2.5 flex gap-2">
+              <div className="mt-2.5 flex gap-1.5">
                 <button
                   type="button"
                   onClick={() => handleSetGuide(selected.id)}
                   className="flex-1 rounded-lg bg-amber-400 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:bg-amber-300"
                 >
-                  Navigate Here
+                  Navigate
                 </button>
+                {BUILDINGS.some((b) => b.id === selected.id) && (
+                  <button
+                    type="button"
+                    onClick={() => handleInspect3D(selected.id)}
+                    className="rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-2 py-1.5 text-[11px] font-bold text-cyan-200 transition hover:bg-cyan-500/25"
+                    title="Inspect this building in 360° 3D Orbit Camera"
+                  >
+                    Inspect 3D
+                  </button>
+                )}
                 {selected.navTarget && (
                   <button
                     type="button"
-                    onClick={() => handleTeleport(selected.navTarget!)}
+                    onClick={() => handleTeleport(selected.navTarget!, selected.mapLabel)}
                     className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-white/20"
                   >
                     Teleport

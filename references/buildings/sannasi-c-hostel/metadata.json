@@ -4,15 +4,15 @@
   "shortName": "Sannasi C Block (G+5)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.825056,
-  "lon": 80.04893,
-  "x": 377.5,
-  "z": -116.0,
-  "width": 27.0,
-  "depth": 15.5,
-  "rotY": -3.0199,
+  "lat": 12.822462,
+  "lon": 80.043903,
+  "x": -32.2,
+  "z": 81.7,
+  "width": 32.0,
+  "depth": 20.0,
+  "rotY": -1.5708,
   "floors": 6,
-  "floorLabel": "G + 5 Men's Hostel",
+  "floorLabel": "G + 5 Hostel Block",
   "height": 21.0,
   "archPreset": "Hostel",
   "archType": "hostel_midrise",
@@ -20,32 +20,32 @@
   "footprintShape": "L",
   "footprint": [
     [
-      -13.5,
-      -7.75
+      -16.0,
+      -10.0
     ],
     [
-      13.5,
-      -7.75
+      16.0,
+      -10.0
     ],
     [
-      13.5,
-      -0.31
+      16.0,
+      -0.4
     ],
     [
-      -1.62,
-      -0.31
+      -1.92,
+      -0.4
     ],
     [
-      -1.62,
-      7.75
+      -1.92,
+      10.0
     ],
     [
-      -13.5,
-      7.75
+      -16.0,
+      10.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant C verified east of Kaari/Oori"
 }

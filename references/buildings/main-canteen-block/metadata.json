@@ -1,16 +1,16 @@
 {
   "id": "main-canteen-block",
   "name": "Main Campus Canteen Block",
-  "shortName": "Canteen Block (G+4)",
+  "shortName": "Main Canteen (G+4)",
   "zone": "Main Campus",
   "category": "Food & Cafeterias",
-  "lat": 12.822433,
-  "lon": 80.042294,
-  "x": -141.1,
-  "z": 93.0,
-  "width": 17.0,
+  "lat": 12.820558,
+  "lon": 80.04008,
+  "x": -447.2,
+  "z": 292.3,
+  "width": 18.0,
   "depth": 12.0,
-  "rotY": 0.4717,
+  "rotY": 0.5667,
   "floors": 5,
   "floorLabel": "G + 4 (8,374 sq. ft.)",
   "height": 18.2,
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -8.5,
+      -9.0,
       -6.0
     ],
     [
-      8.5,
+      9.0,
       -6.0
     ],
     [
-      8.5,
+      9.0,
       6.0
     ],
     [
-      -8.5,
+      -9.0,
       6.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 8374,
-  "notes": "Official schedule: G+4, 8,374 sq. ft. multi-storey Main Campus dining facility"
+  "notes": ""
 }

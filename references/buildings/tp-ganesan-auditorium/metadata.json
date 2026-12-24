@@ -4,15 +4,15 @@
   "shortName": "TP Ganesan Auditorium",
   "zone": "Annexure I",
   "category": "Landmarks",
-  "lat": 12.824375,
-  "lon": 80.046951,
-  "x": 222.8,
-  "z": -61.7,
-  "width": 56.0,
+  "lat": 12.824945,
+  "lon": 80.046781,
+  "x": 280.2,
+  "z": -193.0,
+  "width": 64.0,
   "depth": 44.0,
-  "rotY": -2.167,
+  "rotY": -0.0,
   "floors": 3,
-  "floorLabel": "G + 2 (3,000+ Hall, Ramps & Mini Halls)",
+  "floorLabel": "G + 2 (3,100 Seats, Ramps & Mini Halls)",
   "height": 20.5,
   "archPreset": "Auditorium",
   "archType": "auditorium",
@@ -20,24 +20,24 @@
   "footprintShape": "TRAP",
   "footprint": [
     [
-      -28.0,
+      -32.0,
       -22.0
     ],
     [
-      28.0,
+      32.0,
       -22.0
     ],
     [
-      22.96,
+      26.24,
       22.0
     ],
     [
-      -22.96,
+      -26.24,
       22.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified Plus Code R2FW+WM3; wide horizontal auditorium, front ramps & twin mini halls beneath ramps"
+  "notes": "OSM Quadrant B & R2FW+WM3 verified wide hall immediately east of Tech Park 2 on SRM Auditorium Road"
 }

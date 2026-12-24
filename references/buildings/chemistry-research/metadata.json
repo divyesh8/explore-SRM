@@ -4,16 +4,16 @@
   "shortName": "Chemistry Research (Ground)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826629,
-  "lon": 80.045475,
-  "x": 107.5,
-  "z": -241.3,
+  "lat": 12.826064,
+  "lon": 80.045428,
+  "x": 133.3,
+  "z": -316.8,
   "width": 26.0,
-  "depth": 16.5,
-  "rotY": 0.0445,
+  "depth": 17.0,
+  "rotY": -0.0,
   "floors": 1,
   "floorLabel": "Ground Floor (4,556 sq. ft.)",
-  "height": 5.2,
+  "height": 5.4,
   "archPreset": "Research building",
   "archType": "modern_lab",
   "palette": "creamBlue",
@@ -21,23 +21,23 @@
   "footprint": [
     [
       -13.0,
-      -8.25
+      -8.5
     ],
     [
       13.0,
-      -8.25
+      -8.5
     ],
     [
       13.0,
-      8.25
+      8.5
     ],
     [
       -13.0,
-      8.25
+      8.5
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 4556,
-  "notes": "Official Annexure-I schedule: Ground floor, 4,556 sq. ft. low-rise laboratory"
+  "notes": ""
 }

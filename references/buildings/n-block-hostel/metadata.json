@@ -1,43 +1,75 @@
 {
   "id": "n-block-hostel",
-  "name": "N Block Hostel",
-  "shortName": "N Block Hostel (G+6)",
+  "name": "N Block Premium AC Men's Hostel (G+19)",
+  "shortName": "N Block Hostel (G+19)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.826257,
-  "lon": 80.049658,
-  "x": 434.4,
-  "z": -211.6,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": -1.6406,
-  "floors": 7,
-  "floorLabel": "G + 6 Hostel Block",
-  "height": 24.0,
+  "lat": 12.820911,
+  "lon": 80.046831,
+  "x": 285.6,
+  "z": 253.2,
+  "width": 36.0,
+  "depth": 48.0,
+  "rotY": 3.1416,
+  "floors": 20,
+  "floorLabel": "G + 19 Premium AC Skyscraper Hostel (2025\u201326)",
+  "height": 66.5,
   "archPreset": "Hostel",
-  "archType": "hostel_midrise",
+  "archType": "hostel_tower",
   "palette": "ochre",
-  "footprintShape": "RECT",
+  "footprintShape": "H",
   "footprint": [
     [
-      -13.0,
-      -8.0
+      -18.0,
+      -24.0
     ],
     [
-      13.0,
-      -8.0
+      -7.92,
+      -24.0
     ],
     [
-      13.0,
-      8.0
+      -7.92,
+      -8.64
     ],
     [
-      -13.0,
-      8.0
+      7.92,
+      -8.64
+    ],
+    [
+      7.92,
+      -24.0
+    ],
+    [
+      18.0,
+      -24.0
+    ],
+    [
+      18.0,
+      24.0
+    ],
+    [
+      7.92,
+      24.0
+    ],
+    [
+      7.92,
+      8.64
+    ],
+    [
+      -7.92,
+      8.64
+    ],
+    [
+      -7.92,
+      24.0
+    ],
+    [
+      -18.0,
+      24.0
     ]
   ],
-  "enterable": false,
-  "verificationStatus": "Partially verified",
+  "enterable": true,
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant C/D & 2025-26 SRMIST verified G+19 (20-floor) north-facing flagship residential tower!"
 }

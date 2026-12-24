@@ -4,17 +4,17 @@
   "shortName": "Automobile Block (G+2)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821274,
-  "lon": 80.043271,
-  "x": -64.8,
-  "z": 185.3,
+  "lat": 12.819452,
+  "lon": 80.040129,
+  "x": -441.9,
+  "z": 414.6,
   "width": 38.0,
   "depth": 22.0,
-  "rotY": 0.3423,
+  "rotY": -2.6012,
   "floors": 3,
   "floorLabel": "G + 2 (33,963 sq. ft.)",
   "height": 11.8,
-  "archPreset": "Laboratory",
+  "archPreset": "Workshop / Hangar",
   "archType": "industrial_academic",
   "palette": "ochre",
   "footprintShape": "L",
@@ -45,7 +45,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 33963,
-  "notes": "Medium-height G+2 engineering & vehicle laboratory structure"
+  "notes": ""
 }

@@ -4,13 +4,13 @@
   "shortName": "MBA Block (G+4)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.825564,
-  "lon": 80.042713,
-  "x": -108.4,
-  "z": -156.4,
-  "width": 40.0,
-  "depth": 25.0,
-  "rotY": -2.2295,
+  "lat": 12.823806,
+  "lon": 80.043862,
+  "x": -36.7,
+  "z": -67.0,
+  "width": 38.0,
+  "depth": 28.0,
+  "rotY": -0.0,
   "floors": 5,
   "floorLabel": "G + 4 (66,933 sq. ft.)",
   "height": 18.8,
@@ -20,32 +20,32 @@
   "footprintShape": "L",
   "footprint": [
     [
-      -20.0,
-      -12.5
+      -19.0,
+      -14.0
     ],
     [
-      20.0,
-      -12.5
+      19.0,
+      -14.0
     ],
     [
-      20.0,
-      -0.5
+      19.0,
+      -0.56
     ],
     [
-      -2.4,
-      -0.5
+      -2.28,
+      -0.56
     ],
     [
-      -2.4,
-      12.5
+      -2.28,
+      14.0
     ],
     [
-      -20.0,
-      12.5
+      -19.0,
+      14.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 66933,
-  "notes": "Official Annexure-I schedule: G+4, 66,933.34 sq. ft."
+  "notes": "OSM Quadrant B verified immediately east of BEL Lab & south of Architecture Block"
 }

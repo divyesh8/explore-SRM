@@ -4,13 +4,13 @@
   "shortName": "PG Block (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821408,
-  "lon": 80.042187,
-  "x": -149.5,
-  "z": 174.6,
+  "lat": 12.82074,
+  "lon": 80.040376,
+  "x": -415.1,
+  "z": 272.2,
   "width": 18.0,
   "depth": 11.5,
-  "rotY": -0.7037,
+  "rotY": 0.5667,
   "floors": 4,
   "floorLabel": "G + 3 (7,487 sq. ft.)",
   "height": 14.8,
@@ -37,7 +37,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 7487,
-  "notes": "Official schedule: G+3, 7,487 sq. ft. compact postgraduate academic block"
+  "notes": ""
 }

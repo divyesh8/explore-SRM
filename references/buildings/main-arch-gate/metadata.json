@@ -1,20 +1,20 @@
 {
   "id": "main-arch-gate",
-  "name": "SRM Main Arch Gate (Pink & White Entrance)",
+  "name": "SRM Main Arch Gate (Pink & White Gateway)",
   "shortName": "SRM Main Arch Gate",
   "zone": "Transit & Frontage",
   "category": "Landmarks",
-  "lat": 12.821165,
-  "lon": 80.038601,
-  "x": -429.8,
-  "z": 194.0,
+  "lat": 12.821223,
+  "lon": 80.038386,
+  "x": -631.1,
+  "z": 218.7,
   "width": 10.0,
   "depth": 28.0,
-  "rotY": -0.4046,
+  "rotY": -0.5743,
   "floors": 1,
-  "floorLabel": "Monumental Pink & White Gateway",
+  "floorLabel": "Monumental Pink & White Archway",
   "height": 11.5,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Administrative building",
   "archType": "pink_arch_gate",
   "palette": "pinkWhite",
   "footprintShape": "RECT",
@@ -37,7 +37,7 @@
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified 12.8212 N, 80.0386 E right off GST Road opposite Potheri Station; primary spawn"
+  "notes": "Primary spawn gateway off NH32 facing SW Main Campus & Potheri Station"
 }

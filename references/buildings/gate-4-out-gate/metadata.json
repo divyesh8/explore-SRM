@@ -1,0 +1,43 @@
+{
+  "id": "gate-4-out-gate",
+  "name": "SRM Gate No. 4 / Out Gate Entrance",
+  "shortName": "Gate No. 4 / Out Gate",
+  "zone": "Transit & Frontage",
+  "category": "Landmarks",
+  "lat": 12.8232,
+  "lon": 80.040902,
+  "x": -358.0,
+  "z": 0.0,
+  "width": 9.0,
+  "depth": 24.0,
+  "rotY": 0.0,
+  "floors": 1,
+  "floorLabel": "West Central Campus Gateway (SRM Out Gate)",
+  "height": 9.2,
+  "archPreset": "Administrative building",
+  "archType": "pink_arch_gate",
+  "palette": "pinkWhite",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -4.5,
+      -12.0
+    ],
+    [
+      4.5,
+      -12.0
+    ],
+    [
+      4.5,
+      12.0
+    ],
+    [
+      -4.5,
+      12.0
+    ]
+  ],
+  "enterable": true,
+  "verificationStatus": "VERIFIED",
+  "officialSqFt": null,
+  "notes": "OSM verified SRM Out Gate Bus Stop entrance on Main Central Avenue east of West Triangular Lake"
+}

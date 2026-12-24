@@ -4,17 +4,17 @@
   "shortName": "CRC Block (G+8)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821761,
-  "lon": 80.042079,
-  "x": -157.9,
-  "z": 146.5,
+  "lat": 12.820238,
+  "lon": 80.039587,
+  "x": -500.7,
+  "z": 327.7,
   "width": 28.0,
   "depth": 17.0,
-  "rotY": -2.6699,
+  "rotY": 2.5749,
   "floors": 9,
   "floorLabel": "G + 8 (40,018 sq. ft.)",
   "height": 33.8,
-  "archPreset": "Tall academic tower",
+  "archPreset": "Large academic tower",
   "archType": "crc_enterable",
   "palette": "sandTerracotta",
   "footprintShape": "T",
@@ -32,19 +32,19 @@
       -0.68
     ],
     [
-      5.88,
+      6.16,
       -0.68
     ],
     [
-      5.88,
+      6.16,
       8.5
     ],
     [
-      -5.88,
+      -6.16,
       8.5
     ],
     [
-      -5.88,
+      -6.16,
       -0.68
     ],
     [
@@ -53,7 +53,7 @@
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 40018,
-  "notes": "Tall 9-level (G+8) classroom complex tower; enterable verandah, CRC-101 & stairs"
+  "notes": "Tall 9-level academic classroom tower with enterable CRC-101 lecture hall"
 }

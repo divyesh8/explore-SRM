@@ -9,6 +9,7 @@ import {
   RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
+  WATER_POLYGONS,
   WORLD_BOUNDS,
 } from '../../data/campusMap';
 import { playerState } from '../../game/GameManager';
@@ -74,17 +75,27 @@ export function AlignmentDebugOverlay() {
   const playerMarkerRef = useRef<THREE.Group>(null);
 
   const geometries = useMemo(() => {
-    // 1. World Coordinate Grid (50m minor, 100m major)
+    // 1. World Coordinate Grid across full 1:1 metric WORLD_BOUNDS (50m minor, 100m major)
     const minorGrid: number[] = [];
     const majorGrid: number[] = [];
     const yG = 0.25;
-    for (let x = -550; x <= 500; x += 50) {
+    for (let x = -850; x <= 900; x += 50) {
       const target = x % 100 === 0 ? majorGrid : minorGrid;
       target.push(x, yG, WORLD_BOUNDS.z1, x, yG, WORLD_BOUNDS.z2);
     }
-    for (let z = -350; z <= 400; z += 50) {
+    for (let z = -450; z <= 650; z += 50) {
       const target = z % 100 === 0 ? majorGrid : minorGrid;
       target.push(WORLD_BOUNDS.x1, yG, z, WORLD_BOUNDS.x2, yG, z);
+    }
+
+    // 1b. Lake Polygon Outlines (3 OpenStreetMap Lakes)
+    const waterOutlines: number[] = [];
+    for (const wp of WATER_POLYGONS) {
+      for (let i = 0; i < wp.points.length; i++) {
+        const a = wp.points[i];
+        const b = wp.points[(i + 1) % wp.points.length];
+        waterOutlines.push(a[0], 0.85, a[1], b[0], 0.85, b[1]);
+      }
     }
 
     // 2. Campus Boundary + NW GST Boundary Wall
@@ -169,6 +180,7 @@ export function AlignmentDebugOverlay() {
     return {
       minorGrid: createLineSegmentsGeo(minorGrid),
       majorGrid: createLineSegmentsGeo(majorGrid),
+      waterOutlines: createLineSegmentsGeo(waterOutlines),
       boundary: createLineSegmentsGeo(boundary),
       roads: createLineSegmentsGeo(roads),
       footprints: createLineSegmentsGeo(footprints),
@@ -177,18 +189,19 @@ export function AlignmentDebugOverlay() {
     };
   }, []);
 
-  // Geographic (lat, lon) grid markers every 200m + Building ID/Name/WGS84 badges
+  // Geographic (lat, lon) grid markers across true 1:1 extent + Building ID/Name/Dimensions/Rotation badges
   const geoMarkers = useMemo(() => {
     const pts: { x: number; z: number; label: string; tex: THREE.CanvasTexture }[] = [];
     for (const [gx, gz] of [
       [0, 0],
-      [-400, 200],
-      [-200, 0],
-      [200, 0],
-      [0, -200],
-      [0, 200],
-      [300, -200],
-      [300, 200],
+      [-600, 200],
+      [-300, 0],
+      [300, 0],
+      [600, 0],
+      [0, -300],
+      [0, 300],
+      [400, -300],
+      [400, 300],
     ] as const) {
       const { lat, lon } = worldToGeo(gx, gz);
       const label = `${lat.toFixed(4)}N, ${lon.toFixed(4)}E`;
@@ -199,9 +212,10 @@ export function AlignmentDebugOverlay() {
 
   const buildingBadges = useMemo(() => {
     return BUILDINGS.map((b) => {
+      const rotDeg = Math.round((b.rotY * 180) / Math.PI);
       const tex = makeBadgeTexture(
         `${b.shortName}`,
-        `${b.id} | ${b.lat.toFixed(4)}N ${b.lon.toFixed(4)}E`,
+        `${b.id} | ${Math.round(b.width)}x${Math.round(b.depth)}x${Math.round(b.height)}m ${rotDeg}°`,
         b.color,
       );
       return { b, tex };
@@ -245,6 +259,11 @@ export function AlignmentDebugOverlay() {
         <lineBasicMaterial color="#f472b6" />
       </lineSegments>
 
+      {/* Lake Polygon Boundaries */}
+      <lineSegments geometry={geometries.waterOutlines}>
+        <lineBasicMaterial color="#38bdf8" />
+      </lineSegments>
+
       {/* Road Centre Lines & Roundabouts */}
       <lineSegments geometry={geometries.roads}>
         <lineBasicMaterial color="#22d3ee" />
@@ -261,8 +280,8 @@ export function AlignmentDebugOverlay() {
         <lineBasicMaterial color="#4ade80" />
       </lineSegments>
 
-      {/* Monumental True North Arrow at Top-Center-Right of Campus (-Z = North, clear of Top-Left HUD) */}
-      <group position={[110, 26, -310]}>
+      {/* Monumental True North Arrow at Top-Center-Right of Campus (-Z = North, clear of HUD & buildings) */}
+      <group position={[120, 28, -420]}>
         <mesh position={[0, 0, 22]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[8, 44]} />
           <meshBasicMaterial color="#ef4444" side={THREE.DoubleSide} />

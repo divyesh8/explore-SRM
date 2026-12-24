@@ -4,15 +4,15 @@
   "shortName": "Agasthiyar Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.826774,
-  "lon": 80.04769,
-  "x": 280.6,
-  "z": -252.8,
-  "width": 29.0,
-  "depth": 16.5,
-  "rotY": 0.1267,
+  "lat": 12.820838,
+  "lon": 80.042869,
+  "x": -144.5,
+  "z": 261.3,
+  "width": 32.0,
+  "depth": 20.0,
+  "rotY": -1.5708,
   "floors": 10,
-  "floorLabel": "G + 9 Residential Tower",
+  "floorLabel": "G + 9 Men's Hostel",
   "height": 34.0,
   "archPreset": "Hostel",
   "archType": "hostel_tower",
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -14.5,
-      -8.25
+      -16.0,
+      -10.0
     ],
     [
-      14.5,
-      -8.25
+      16.0,
+      -10.0
     ],
     [
-      14.5,
-      8.25
+      16.0,
+      10.0
     ],
     [
-      -14.5,
-      8.25
+      -16.0,
+      10.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant C verified Row 5 above Potheri Lake"
 }

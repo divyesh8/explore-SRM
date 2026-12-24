@@ -6,6 +6,7 @@ export type Gender = 'male' | 'female';
 export type GraphicsQuality = 'low' | 'medium' | 'high';
 export type TimeOfDay = 'morning' | 'afternoon' | 'evening';
 export type CameraMode = 'third' | 'first';
+export type InspectCameraMode = 'play' | 'ortho' | 'building';
 
 /* --- Part 4: Full Character Studio Types --- */
 export type FacePreset = 'classic' | 'sharp' | 'soft' | 'round';
@@ -109,6 +110,8 @@ interface GameState {
   cameraMode: CameraMode;
   alignmentDebug: boolean;
   topDownCamera: boolean;
+  inspectMode: InspectCameraMode;
+  inspectBuildingId: string | null;
 
   currentZone: string | null;
   currentZoneId: string | null;
@@ -141,6 +144,8 @@ interface GameState {
   toggleAlignmentDebug: () => void;
   setTopDownCamera: (v: boolean) => void;
   toggleTopDownCamera: () => void;
+  setInspectMode: (mode: InspectCameraMode, buildingId?: string | null) => void;
+  setInspectBuildingId: (id: string | null) => void;
   setZone: (zone: string | null, sub?: string | null, id?: string | null) => void;
   setPrompt: (p: string | null) => void;
   setSign: (s: SignContent | null) => void;
@@ -243,6 +248,8 @@ export const useGameStore = create<GameState>()(
       cameraMode: 'third',
       alignmentDebug: false,
       topDownCamera: false,
+      inspectMode: 'play',
+      inspectBuildingId: 'university-building',
       currentZone: null,
       currentZoneId: null,
       currentZoneSub: null,
@@ -319,8 +326,19 @@ export const useGameStore = create<GameState>()(
       toggleCameraMode: () => set({ cameraMode: get().cameraMode === 'third' ? 'first' : 'third' }),
       setAlignmentDebug: (alignmentDebug) => set({ alignmentDebug }),
       toggleAlignmentDebug: () => set({ alignmentDebug: !get().alignmentDebug }),
-      setTopDownCamera: (topDownCamera) => set({ topDownCamera }),
-      toggleTopDownCamera: () => set({ topDownCamera: !get().topDownCamera }),
+      setTopDownCamera: (topDownCamera) =>
+        set({ topDownCamera, inspectMode: topDownCamera ? 'ortho' : 'play' }),
+      toggleTopDownCamera: () => {
+        const next = get().inspectMode !== 'ortho';
+        set({ topDownCamera: next, inspectMode: next ? 'ortho' : 'play' });
+      },
+      setInspectMode: (inspectMode, buildingId) =>
+        set((st) => ({
+          inspectMode,
+          topDownCamera: inspectMode === 'ortho',
+          inspectBuildingId: buildingId !== undefined ? buildingId : st.inspectBuildingId ?? 'university-building',
+        })),
+      setInspectBuildingId: (inspectBuildingId) => set({ inspectBuildingId }),
       setZone: (currentZone, sub = null, id = null) => {
         const st = get();
         if (st.currentZone !== currentZone || st.currentZoneSub !== sub || st.currentZoneId !== id) {

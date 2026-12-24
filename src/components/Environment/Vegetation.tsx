@@ -93,7 +93,7 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
   const graphics = useGameStore((s) => s.settings.graphics);
   const shadowsOn = graphics !== 'low';
 
-  const { palms, shadeTrees, bushes } = useMemo(() => {
+  const { palms, shadeTrees, gulmoharTrees, bushes } = useMemo(() => {
     const rand = seeded(2031);
     const palmList: TreePlacement[] = [];
     const bushList: TreePlacement[] = [];
@@ -162,21 +162,29 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
       }
     }
 
-    const targetTrees = graphics === 'low' ? 75 : graphics === 'medium' ? 130 : 185;
+    const targetTrees = graphics === 'low' ? 110 : graphics === 'medium' ? 185 : 260;
     let tries = 0;
     const bw = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1 - 40;
     const bd = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1 - 40;
-    while (shadeList.length < targetTrees && tries < 2800) {
+    while (shadeList.length < targetTrees && tries < 3600) {
       tries++;
       const x = WORLD_BOUNDS.x1 + 20 + rand() * bw;
       const z = WORLD_BOUNDS.z1 + 20 + rand() * bd;
       if (isOccupied(x, z, 3.8)) continue;
-      if (shadeList.some((t) => Math.hypot(t.x - x, t.z - z) < 13)) continue;
+      if (shadeList.some((t) => Math.hypot(t.x - x, t.z - z) < 14)) continue;
       if (palmList.some((t) => Math.hypot(t.x - x, t.z - z) < 7)) continue;
       shadeList.push({ x, z, scale: 0.9 + rand() * 0.38, rot: rand() * Math.PI * 2 });
     }
 
-    return { palms: palmList, shadeTrees: shadeList, bushes: bushList };
+    // Separate ~18% as Chennai Red-Flowering Gulmohar (Delonix regia) ornamental trees!
+    const gulmohars: TreePlacement[] = [];
+    const greenShades: TreePlacement[] = [];
+    shadeList.forEach((t, idx) => {
+      if (idx % 6 === 0) gulmohars.push(t);
+      else greenShades.push(t);
+    });
+
+    return { palms: palmList, shadeTrees: greenShades, gulmoharTrees: gulmohars, bushes: bushList };
   }, [graphics]);
 
   const geos = useMemo(() => {
@@ -185,7 +193,9 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
     const bush = new THREE.DodecahedronGeometry(0.62, 1);
     bush.scale(1.15, 0.78, 1.15);
     bush.translate(0, 0.45, 0);
-    return { palm, shade, bush };
+    const planter = new THREE.CylinderGeometry(0.62, 0.56, 0.45, 10);
+    planter.translate(0, 0.22, 0);
+    return { palm, shade, bush, planter };
   }, []);
 
   const mats = useMemo(
@@ -194,6 +204,8 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
       palmCrown: new THREE.MeshStandardMaterial({ color: '#3e7031', roughness: 0.8 }),
       bark: new THREE.MeshStandardMaterial({ color: '#5b4634', roughness: 0.95 }),
       canopy: new THREE.MeshStandardMaterial({ color: '#3c6b2c', roughness: 0.86 }),
+      gulmohar: new THREE.MeshStandardMaterial({ color: '#d4482e', roughness: 0.82 }),
+      planter: new THREE.MeshStandardMaterial({ color: '#b55b3c', roughness: 0.84 }),
       bush: new THREE.MeshStandardMaterial({ color: '#4d7f34', roughness: 0.85 }),
     }),
     [],
@@ -201,8 +213,11 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
 
   const palmTrunkRef = useRef<THREE.InstancedMesh>(null);
   const palmCrownRef = useRef<THREE.InstancedMesh>(null);
+  const palmPlanterRef = useRef<THREE.InstancedMesh>(null);
   const shadeTrunkRef = useRef<THREE.InstancedMesh>(null);
   const shadeCanopyRef = useRef<THREE.InstancedMesh>(null);
+  const gulTrunkRef = useRef<THREE.InstancedMesh>(null);
+  const gulCanopyRef = useRef<THREE.InstancedMesh>(null);
   const bushRef = useRef<THREE.InstancedMesh>(null);
 
   useEffect(() => {
@@ -222,17 +237,21 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
         }
       }
     };
-    fill(palms, palmTrunkRef.current, palmCrownRef.current);
+    fill(palms, palmTrunkRef.current, palmCrownRef.current, palmPlanterRef.current);
     fill(shadeTrees, shadeTrunkRef.current, shadeCanopyRef.current);
+    fill(gulmoharTrees, gulTrunkRef.current, gulCanopyRef.current);
     fill(bushes, bushRef.current);
-  }, [palms, shadeTrees, bushes]);
+  }, [palms, shadeTrees, gulmoharTrees, bushes]);
 
   return (
     <group>
+      <instancedMesh ref={palmPlanterRef} args={[geos.planter, mats.planter, palms.length]} receiveShadow={shadowsOn} />
       <instancedMesh ref={palmTrunkRef} args={[geos.palm.trunk, mats.palmTrunk, palms.length]} castShadow={shadowsOn} />
       <instancedMesh ref={palmCrownRef} args={[geos.palm.crown, mats.palmCrown, palms.length]} castShadow={shadowsOn} />
       <instancedMesh ref={shadeTrunkRef} args={[geos.shade.trunk, mats.bark, shadeTrees.length]} castShadow={shadowsOn} />
       <instancedMesh ref={shadeCanopyRef} args={[geos.shade.canopy, mats.canopy, shadeTrees.length]} castShadow={shadowsOn} />
+      <instancedMesh ref={gulTrunkRef} args={[geos.shade.trunk, mats.bark, gulmoharTrees.length]} castShadow={shadowsOn} />
+      <instancedMesh ref={gulCanopyRef} args={[geos.shade.canopy, mats.gulmohar, gulmoharTrees.length]} castShadow={shadowsOn} />
       <instancedMesh ref={bushRef} args={[geos.bush, mats.bush, bushes.length]} castShadow={shadowsOn} />
 
       {includePhysics && (
@@ -242,6 +261,9 @@ export function Vegetation({ includePhysics = true }: { includePhysics?: boolean
           ))}
           {shadeTrees.map((t, i) => (
             <CylinderCollider key={`s-${i}`} args={[2.0, 0.38]} position={[t.x, 2.0, t.z]} collisionGroups={SOFT_COLLISION} />
+          ))}
+          {gulmoharTrees.map((t, i) => (
+            <CylinderCollider key={`g-${i}`} args={[2.0, 0.38]} position={[t.x, 2.0, t.z]} collisionGroups={SOFT_COLLISION} />
           ))}
         </RigidBody>
       )}

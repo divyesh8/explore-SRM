@@ -1,43 +1,43 @@
 {
   "id": "structural-testing-lab",
-  "name": "Structural Lab & Structural Testing Lab",
+  "name": "Structural Testing Laboratory",
   "shortName": "Structural Testing Lab (G+1)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821679,
-  "lon": 80.045292,
-  "x": 93.2,
-  "z": 153.0,
-  "width": 36.0,
-  "depth": 22.0,
-  "rotY": -2.3463,
+  "lat": 12.820001,
+  "lon": 80.040245,
+  "x": -429.3,
+  "z": 353.9,
+  "width": 28.0,
+  "depth": 19.0,
+  "rotY": 0.5404,
   "floors": 2,
-  "floorLabel": "G + 1 High-Bay Lab (21,329 sq. ft.)",
+  "floorLabel": "G + 1 Heavy Reaction-Floor Lab",
   "height": 10.4,
-  "archPreset": "Laboratory",
+  "archPreset": "Workshop / Hangar",
   "archType": "sawtooth_workshop",
-  "palette": "concreteTeal",
+  "palette": "hangarBlue",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -18.0,
-      -11.0
+      -14.0,
+      -9.5
     ],
     [
-      18.0,
-      -11.0
+      14.0,
+      -9.5
     ],
     [
-      18.0,
-      11.0
+      14.0,
+      9.5
     ],
     [
-      -18.0,
-      11.0
+      -14.0,
+      9.5
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
-  "officialSqFt": 21329,
-  "notes": "Wide industrial academic reaction-floor & structural testing laboratory"
+  "verificationStatus": "APPROXIMATE",
+  "officialSqFt": 10665,
+  "notes": ""
 }

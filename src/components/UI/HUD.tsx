@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { worldToGeo } from '../../data/campusCoordinates';
 import { LANDMARKS } from '../../data/campusLandmarks';
+import { BUILDINGS } from '../../data/campusMap';
 import { CAMPUS_COLLECTIBLES, CAMPUS_MISSIONS, getDailyChallenges } from '../../data/missions';
 import { playerState, triggerWaveEmote } from '../../game/GameManager';
 import { isTouchDevice } from '../../game/input';
@@ -58,6 +59,11 @@ export function HUD() {
   const toggleAlignmentDebug = useGameStore((s) => s.toggleAlignmentDebug);
   const topDownCamera = useGameStore((s) => s.topDownCamera);
   const toggleTopDownCamera = useGameStore((s) => s.toggleTopDownCamera);
+  const inspectMode = useGameStore((s) => s.inspectMode);
+  const inspectBuildingId = useGameStore((s) => s.inspectBuildingId);
+  const setInspectMode = useGameStore((s) => s.setInspectMode);
+  const setInspectBuildingId = useGameStore((s) => s.setInspectBuildingId);
+  const currentZoneId = useGameStore((s) => s.currentZoneId);
   const timeOfDay = useGameStore((s) => s.settings.timeOfDay);
   const showFps = useGameStore((s) => s.settings.showFps);
   const paused = useGameStore((s) => s.paused);
@@ -70,7 +76,7 @@ export function HUD() {
   const touch = isTouchDevice();
 
   useEffect(() => {
-    if (!alignmentDebug && !topDownCamera) return;
+    if (!alignmentDebug && inspectMode === 'play') return;
     const id = window.setInterval(() => {
       const px = playerState.position.x;
       const pz = playerState.position.z;
@@ -78,7 +84,10 @@ export function HUD() {
       setCoordsTick({ x: Math.round(px), z: Math.round(pz), lat: g.lat, lon: g.lon });
     }, 200);
     return () => window.clearInterval(id);
-  }, [alignmentDebug, topDownCamera]);
+  }, [alignmentDebug, inspectMode]);
+
+  const inspectedBuilding = BUILDINGS.find((b) => b.id === inspectBuildingId) ?? BUILDINGS[0];
+  const inspectedIdx = BUILDINGS.findIndex((b) => b.id === inspectedBuilding.id);
 
   useEffect(() => {
     const onLock = () => setLocked(Boolean(document.pointerLockElement));
@@ -210,23 +219,93 @@ export function HUD() {
             </div>
           )}
 
-          {(alignmentDebug || topDownCamera) && (
-            <div className="pointer-events-auto rounded-xl border border-cyan-400/50 bg-slate-950/90 px-3 py-2 font-mono text-[10px] text-cyan-100 shadow-lg backdrop-blur">
+          {(alignmentDebug || inspectMode !== 'play') && (
+            <div className="pointer-events-auto rounded-xl border border-cyan-400/50 bg-slate-950/92 px-3 py-2.5 font-mono text-[10px] text-cyan-100 shadow-lg backdrop-blur">
               <div className="flex items-center justify-between font-bold text-cyan-300">
-                <span>ALIGNMENT INSPECTOR</span>
+                <span>DEV CAMPUS INSPECTOR (1:1)</span>
                 <span className="text-amber-300">NORTH ↑ (-Z)</span>
               </div>
-              <div className="mt-1 text-slate-200">
+              {/* 3-Mode Camera Switcher (Section 14) */}
+              <div className="mt-1.5 grid grid-cols-3 gap-1">
+                {([
+                  ['play', 'Play'],
+                  ['ortho', 'Top [T]'],
+                  ['building', '360° [B]'],
+                ] as const).map(([m, label]) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => {
+                      setInspectMode(m);
+                      if (m !== 'play') releaseLock();
+                    }}
+                    className={`rounded-md px-1.5 py-1 text-[10px] font-bold transition ${
+                      inspectMode === m
+                        ? 'bg-cyan-400 text-slate-950'
+                        : 'border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-1.5 text-slate-200">
                 Player: ({coordsTick.x}m, {coordsTick.z}m) • {coordsTick.lat.toFixed(5)}°N, {coordsTick.lon.toFixed(5)}°E
               </div>
-              <div className="mt-1 text-[9px] text-slate-400">
-                Cyan: Roads • Yellow: Footprints • Orange: BBox • Green: Entrance Dir • Pink: Wall
-              </div>
-              {topDownCamera && (
-                <div className="mt-1 text-[9px] text-amber-200">
-                  Top-Down Mode: WASD pan • Scroll zoom • T exit
+              {inspectMode === 'building' && inspectedBuilding && (
+                <div className="mt-2 space-y-1.5 border-t border-white/10 pt-2">
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setInspectBuildingId(BUILDINGS[(inspectedIdx - 1 + BUILDINGS.length) % BUILDINGS.length].id)}
+                      className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-bold hover:bg-white/15"
+                    >
+                      ◀
+                    </button>
+                    <select
+                      value={inspectedBuilding.id}
+                      onChange={(e) => setInspectBuildingId(e.target.value)}
+                      className="min-w-0 flex-1 rounded border border-white/15 bg-slate-900 px-1.5 py-0.5 text-[10px] text-amber-200 outline-none"
+                    >
+                      {BUILDINGS.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.shortName}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => setInspectBuildingId(BUILDINGS[(inspectedIdx + 1) % BUILDINGS.length].id)}
+                      className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-bold hover:bg-white/15"
+                    >
+                      ▶
+                    </button>
+                  </div>
+                  <div className="text-[9.5px] leading-relaxed text-slate-300">
+                    <div>
+                      <span className="text-slate-400">ID:</span> {inspectedBuilding.id} ({inspectedBuilding.verificationStatus})
+                    </div>
+                    <div>
+                      <span className="text-slate-400">Size:</span> {inspectedBuilding.width}m × {inspectedBuilding.depth}m × {inspectedBuilding.height}m ({inspectedBuilding.floors}F)
+                    </div>
+                    <div>
+                      <span className="text-slate-400">Pose:</span> ({inspectedBuilding.position[0]}m, {inspectedBuilding.position[2]}m) • Rot {Math.round((inspectedBuilding.rotY * 180) / Math.PI)}°
+                    </div>
+                    <div>
+                      <span className="text-slate-400">WGS84:</span> {inspectedBuilding.lat.toFixed(5)}°N, {inspectedBuilding.lon.toFixed(5)}°E
+                    </div>
+                  </div>
+                  <div className="text-[9px] text-amber-200">Drag / A-D-W-S orbit • Scroll zoom • B exit</div>
                 </div>
               )}
+              {inspectMode === 'ortho' && (
+                <div className="mt-1 text-[9px] text-amber-200">
+                  Ortho Map Mode: WASD pan • Scroll zoom • T exit
+                </div>
+              )}
+              <div className="mt-1 text-[9px] text-slate-400">
+                Cyan: Roads • Blue: Lakes • Yellow: Footprints • Green: Entrances
+              </div>
             </div>
           )}
         </div>
@@ -282,13 +361,32 @@ export function HUD() {
                 if (!topDownCamera) releaseLock();
               }}
               className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur transition ${
-                topDownCamera
+                inspectMode === 'ortho'
                   ? 'border-cyan-400 bg-cyan-500/25 text-cyan-100'
                   : 'border-white/15 bg-slate-950/75 text-slate-200 hover:border-cyan-400/60'
               }`}
-              title="Top-Down Alignment Inspection Camera (T)"
+              title="Top-Down Orthographic Campus Camera (T)"
             >
               Top [T]
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (inspectMode === 'building') {
+                  setInspectMode('play');
+                } else {
+                  setInspectMode('building', currentZoneId ?? inspectBuildingId ?? 'university-building');
+                  releaseLock();
+                }
+              }}
+              className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur transition ${
+                inspectMode === 'building'
+                  ? 'border-amber-400 bg-amber-500/25 text-amber-100'
+                  : 'border-white/15 bg-slate-950/75 text-slate-200 hover:border-amber-400/60'
+              }`}
+              title="360° Building Inspection Camera (B)"
+            >
+              Inspect [B]
             </button>
             <button
               type="button"

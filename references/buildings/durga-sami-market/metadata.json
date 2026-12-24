@@ -1,51 +1,51 @@
 {
   "id": "durga-sami-market",
-  "name": "Durga Sami Student Market Arcade",
+  "name": "Durga Sami & Potheri Student Market",
   "shortName": "Durga Sami Market",
   "zone": "Transit & Frontage",
   "category": "Facilities",
-  "lat": 12.822374,
-  "lon": 80.039459,
-  "x": -362.7,
-  "z": 97.7,
+  "lat": 12.820176,
+  "lon": 80.037564,
+  "x": -720.3,
+  "z": 334.5,
   "width": 28.0,
-  "depth": 13.0,
-  "rotY": -2.1885,
+  "depth": 14.0,
+  "rotY": -2.1833,
   "floors": 2,
-  "floorLabel": "G + 1 Stationery & Student Shops",
+  "floorLabel": "G + 1 Stationery, Xerox & General Shops",
   "height": 7.6,
-  "archPreset": "Cafeteria",
+  "archPreset": "Small commercial shop",
   "archType": "market_arcade",
   "palette": "ochre",
   "footprintShape": "L",
   "footprint": [
     [
       -14.0,
-      -6.5
+      -7.0
     ],
     [
       14.0,
-      -6.5
+      -7.0
     ],
     [
       14.0,
-      -0.26
+      -0.28
     ],
     [
       -1.68,
-      -0.26
+      -0.28
     ],
     [
       -1.68,
-      6.5
+      7.0
     ],
     [
       -14.0,
-      6.5
+      7.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Approximate",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
-  "notes": "Student daily-needs & stationery arcade along Potheri / Gate 4 frontage"
+  "notes": ""
 }

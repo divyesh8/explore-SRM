@@ -1,43 +1,43 @@
 {
   "id": "sports-ground",
-  "name": "SRM Sports Ground Pavilion & Covered Bleachers",
-  "shortName": "Sports Ground Pavilion",
+  "name": "A.G. Milkha Singh Stadium Pavilion & Bleachers",
+  "shortName": "Sports Stadium Pavilion",
   "zone": "Main Campus",
   "category": "Sports",
-  "lat": 12.822364,
-  "lon": 80.046363,
-  "x": 176.9,
-  "z": 98.5,
-  "width": 34.0,
-  "depth": 11.0,
-  "rotY": -0.2608,
+  "lat": 12.824438,
+  "lon": 80.046581,
+  "x": 258.4,
+  "z": -137.0,
+  "width": 38.0,
+  "depth": 12.0,
+  "rotY": 3.1416,
   "floors": 1,
-  "floorLabel": "Athletics & Football Field Grandstand",
+  "floorLabel": "North Athletics & Cricket Grandstand",
   "height": 8.8,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Sports facility",
   "archType": "sports_pavilion",
   "palette": "park",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -17.0,
-      -5.5
+      -19.0,
+      -6.0
     ],
     [
-      17.0,
-      -5.5
+      19.0,
+      -6.0
     ],
     [
-      17.0,
-      5.5
+      19.0,
+      6.0
     ],
     [
-      -17.0,
-      5.5
+      -19.0,
+      6.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Perimeter pavilion overlooking the open Sports Ground field"
+  "notes": "Overlooks the large North Stadium athletics/cricket field between Vendhar Square & PF HOSTEL ROAD"
 }

@@ -3,12 +3,14 @@ import {
   BUILDINGS,
   CAMPUS_WALL_SEGMENTS,
   computeCampusRoute,
+  COVERED_WALKWAYS,
   localToWorldXZ,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
   RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
+  WATER_POLYGONS,
 } from '../../data/campusMap';
 import { LANDMARKS } from '../../data/campusLandmarks';
 import { cameraState, playerState } from '../../game/GameManager';
@@ -82,7 +84,12 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       ctx.fillStyle = '#1e2e21';
       ctx.fillRect(0, 0, SIZE, SIZE);
 
-      // Oriented green spaces, Potheri Lake & sports field
+      // Three custom OpenStreetMap lakes
+      for (const wp of WATER_POLYGONS) {
+        drawPoly(wp.points, '#1a587e', 'rgba(96,165,250,0.6)');
+      }
+
+      // Oriented green spaces, North Orange Stadium & South sports field
       for (const g of ORIENTED_GREEN_ZONES) {
         drawOrientedBox(
           g.x,
@@ -90,8 +97,18 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
           g.width,
           g.depth,
           g.rotY,
-          g.kind === 'water' ? '#1e4d6b' : g.kind === 'field' ? '#365e30' : '#2d4f28',
+          g.kind === 'water' ? '#1e4d6b' : g.kind === 'stadium' ? '#9e5c34' : g.kind === 'field' ? '#365e30' : '#2d4f28',
         );
+      }
+
+      // Covered walkways
+      ctx.strokeStyle = '#93c5fd';
+      ctx.lineWidth = 2.2;
+      for (const cw of COVERED_WALKWAYS) {
+        ctx.beginPath();
+        ctx.moveTo(toX(cw.p1[0]), toY(cw.p1[1]));
+        ctx.lineTo(toX(cw.p2[0]), toY(cw.p2[1]));
+        ctx.stroke();
       }
 
       // Oriented parking areas

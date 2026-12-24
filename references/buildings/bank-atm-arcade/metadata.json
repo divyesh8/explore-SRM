@@ -1,43 +1,43 @@
 {
   "id": "bank-atm-arcade",
-  "name": "SBI / City Union Bank & Campus ATMs",
-  "shortName": "Bank & ATMs",
+  "name": "Indian Bank, HDFC & City Union Bank + ATMs",
+  "shortName": "Campus Banks & ATMs",
   "zone": "Annexure II",
   "category": "Facilities",
-  "lat": 12.822966,
-  "lon": 80.042225,
-  "x": -146.5,
-  "z": 50.5,
-  "width": 14.0,
-  "depth": 9.5,
-  "rotY": 3.0191,
+  "lat": 12.823372,
+  "lon": 80.043028,
+  "x": -127.2,
+  "z": -19.0,
+  "width": 16.0,
+  "depth": 10.0,
+  "rotY": -0.0,
   "floors": 2,
-  "floorLabel": "G + 1 Bank Branch & ATM Lobby",
+  "floorLabel": "G + 1 Bank Branches & ATM Lobby",
   "height": 7.2,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Small commercial shop",
   "archType": "retail_strip",
   "palette": "blueCream",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -7.0,
-      -4.75
+      -8.0,
+      -5.0
     ],
     [
-      7.0,
-      -4.75
+      8.0,
+      -5.0
     ],
     [
-      7.0,
-      4.75
+      8.0,
+      5.0
     ],
     [
-      -7.0,
-      4.75
+      -8.0,
+      5.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
-  "notes": "Compact standalone bank & ATM facility near UB / Central Library"
+  "notes": ""
 }

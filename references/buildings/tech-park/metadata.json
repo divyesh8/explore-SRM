@@ -4,15 +4,15 @@
   "shortName": "SRM Tech Park I (G+15)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.824718,
-  "lon": 80.045183,
-  "x": 84.6,
-  "z": -89.1,
-  "width": 60.0,
-  "depth": 36.0,
-  "rotY": 3.1007,
+  "lat": 12.824917,
+  "lon": 80.045428,
+  "x": 133.3,
+  "z": -190.0,
+  "width": 58.0,
+  "depth": 38.0,
+  "rotY": -0.0,
   "floors": 16,
-  "floorLabel": "G + 15 (271,076 sq. ft.)",
+  "floorLabel": "G + 15 (271,076 sq. ft. + 650-Seat Canteen)",
   "height": 59.0,
   "archPreset": "Technology tower",
   "archType": "tech_park_1",
@@ -20,56 +20,56 @@
   "footprintShape": "H",
   "footprint": [
     [
-      -30.0,
-      -18.0
+      -29.0,
+      -19.0
     ],
     [
-      -13.2,
-      -18.0
+      -12.76,
+      -19.0
     ],
     [
-      -13.2,
-      -6.48
+      -12.76,
+      -6.84
     ],
     [
-      13.2,
-      -6.48
+      12.76,
+      -6.84
     ],
     [
-      13.2,
-      -18.0
+      12.76,
+      -19.0
     ],
     [
-      30.0,
-      -18.0
+      29.0,
+      -19.0
     ],
     [
-      30.0,
-      18.0
+      29.0,
+      19.0
     ],
     [
-      13.2,
-      18.0
+      12.76,
+      19.0
     ],
     [
-      13.2,
-      6.48
+      12.76,
+      6.84
     ],
     [
-      -13.2,
-      6.48
+      -12.76,
+      6.84
     ],
     [
-      -13.2,
-      18.0
+      -12.76,
+      19.0
     ],
     [
-      -30.0,
-      18.0
+      -29.0,
+      19.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 271076,
-  "notes": "Verified 12.82472 N, 80.04500 E; yellow/blue G+15 tower with pink horizontal bands & Ground Tech Park Canteen"
+  "notes": "OSM Quadrant B verified north of SRM Auditorium Road; yellow/blue/pink facade + Ground Tech Park Canteen"
 }

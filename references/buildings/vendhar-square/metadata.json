@@ -1,59 +1,59 @@
 {
   "id": "vendhar-square",
-  "name": "Vendhar Square Food & Commercial Plaza",
+  "name": "Vendhar Square Caf\u00e9 & Hangout Plaza",
   "shortName": "Vendhar Square",
   "zone": "Annexure II",
   "category": "Food & Cafeterias",
-  "lat": 12.823035,
-  "lon": 80.044792,
-  "x": 54.1,
-  "z": 45.0,
-  "width": 35.0,
-  "depth": 23.0,
-  "rotY": -2.8144,
+  "lat": 12.823901,
+  "lon": 80.045473,
+  "x": 138.2,
+  "z": -77.5,
+  "width": 42.0,
+  "depth": 28.0,
+  "rotY": 1.5708,
   "floors": 2,
-  "floorLabel": "Open Courtyard Food Outlets & Seating",
+  "floorLabel": "Open Courtyard Food Outlets & Caf\u00e9",
   "height": 7.8,
-  "archPreset": "Cafeteria",
+  "archPreset": "Food court",
   "archType": "vendhar_square",
   "palette": "terracottaCream",
   "footprintShape": "U",
   "footprint": [
     [
-      -17.5,
-      -11.5
+      -21.0,
+      -14.0
     ],
     [
-      17.5,
-      -11.5
+      21.0,
+      -14.0
     ],
     [
-      17.5,
-      11.5
+      21.0,
+      14.0
     ],
     [
-      7.7,
-      11.5
+      9.24,
+      14.0
     ],
     [
-      7.7,
-      -0.46
+      9.24,
+      -0.56
     ],
     [
-      -7.7,
-      -0.46
+      -9.24,
+      -0.56
     ],
     [
-      -7.7,
-      11.5
+      -9.24,
+      14.0
     ],
     [
-      -17.5,
-      11.5
+      -21.0,
+      14.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified Plus Code R2FW+83 separate food & hangout plaza"
+  "notes": "OSM Quadrant B verified Vendhar Square immediately NE of Clock Tower Roundabout (R2FW+83)"
 }

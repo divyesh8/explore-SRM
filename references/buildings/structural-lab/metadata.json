@@ -1,0 +1,43 @@
+{
+  "id": "structural-lab",
+  "name": "Structural Engineering Laboratory",
+  "shortName": "Structural Lab (G+1)",
+  "zone": "Main Campus",
+  "category": "Academic Buildings",
+  "lat": 12.819773,
+  "lon": 80.040647,
+  "x": -385.7,
+  "z": 379.1,
+  "width": 28.0,
+  "depth": 19.0,
+  "rotY": -2.6012,
+  "floors": 2,
+  "floorLabel": "G + 1 Structural Lab Bay",
+  "height": 10.2,
+  "archPreset": "Workshop / Hangar",
+  "archType": "sawtooth_workshop",
+  "palette": "concreteTeal",
+  "footprintShape": "RECT",
+  "footprint": [
+    [
+      -14.0,
+      -9.5
+    ],
+    [
+      14.0,
+      -9.5
+    ],
+    [
+      14.0,
+      9.5
+    ],
+    [
+      -14.0,
+      9.5
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "APPROXIMATE",
+  "officialSqFt": 10664,
+  "notes": ""
+}

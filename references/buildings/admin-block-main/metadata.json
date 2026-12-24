@@ -4,17 +4,17 @@
   "shortName": "Admin Block (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.821093,
-  "lon": 80.040492,
-  "x": -282.0,
-  "z": 199.7,
+  "lat": 12.820352,
+  "lon": 80.038307,
+  "x": -639.7,
+  "z": 315.1,
   "width": 16.0,
   "depth": 11.0,
-  "rotY": -2.7302,
+  "rotY": 0.9453,
   "floors": 4,
   "floorLabel": "G + 3 (5,666 sq. ft.)",
   "height": 14.8,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Administrative building",
   "archType": "glass_office",
   "palette": "creamBlue",
   "footprintShape": "RECT",
@@ -37,7 +37,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 5666,
-  "notes": "Official schedule: G+3, 5,666 sq. ft. (~132 m2/floor) administrative building"
+  "notes": ""
 }

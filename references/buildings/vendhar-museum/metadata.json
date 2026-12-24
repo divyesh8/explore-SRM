@@ -1,0 +1,59 @@
+{
+  "id": "vendhar-museum",
+  "name": "Vendhar Museum \u2014 Makers of the Modern World (Oct 2024)",
+  "shortName": "Vendhar Museum (2024)",
+  "zone": "Annexure I",
+  "category": "Landmarks",
+  "lat": 12.823844,
+  "lon": 80.04455,
+  "x": 38.0,
+  "z": -71.3,
+  "width": 42.0,
+  "depth": 31.0,
+  "rotY": 1.5708,
+  "floors": 2,
+  "floorLabel": "14,000 sq. ft. \u2022 30 Zones \u2022 500+ Exhibits",
+  "height": 11.5,
+  "archPreset": "Research building",
+  "archType": "vendhar_museum",
+  "palette": "creamGold",
+  "footprintShape": "U",
+  "footprint": [
+    [
+      -21.0,
+      -15.5
+    ],
+    [
+      21.0,
+      -15.5
+    ],
+    [
+      21.0,
+      15.5
+    ],
+    [
+      9.24,
+      15.5
+    ],
+    [
+      9.24,
+      -0.62
+    ],
+    [
+      -9.24,
+      -0.62
+    ],
+    [
+      -9.24,
+      15.5
+    ],
+    [
+      -21.0,
+      15.5
+    ]
+  ],
+  "enterable": true,
+  "verificationStatus": "VERIFIED",
+  "officialSqFt": 14000,
+  "notes": "Inaugurated Oct 17, 2024; R2FV+QX7 on Swami Vivekananda Rd \u2014 enterable sculpture & AI exhibition hall!"
+}

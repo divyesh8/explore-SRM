@@ -1,43 +1,43 @@
 {
   "id": "transport-service-station",
-  "name": "SRM Transport Service Station & Bus Depot",
-  "shortName": "Transport Service Station",
+  "name": "Maintenance Department & Transport Service Station",
+  "shortName": "Maintenance & Transport",
   "zone": "Medical & Facilities",
   "category": "Transport",
-  "lat": 12.820257,
-  "lon": 80.047581,
-  "x": 272.0,
-  "z": 266.3,
-  "width": 34.0,
-  "depth": 20.0,
-  "rotY": 1.7173,
-  "floors": 1,
-  "floorLabel": "University Fleet Maintenance Bay",
-  "height": 7.4,
-  "archPreset": "Industrial hangar",
+  "lat": 12.8216,
+  "lon": 80.049036,
+  "x": 524.9,
+  "z": 177.0,
+  "width": 42.0,
+  "depth": 26.0,
+  "rotY": 3.1416,
+  "floors": 2,
+  "floorLabel": "G + 1 Campus Maintenance & Fleet Depot",
+  "height": 8.2,
+  "archPreset": "Workshop / Hangar",
   "archType": "sawtooth_workshop",
   "palette": "transit",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -17.0,
-      -10.0
+      -21.0,
+      -13.0
     ],
     [
-      17.0,
-      -10.0
+      21.0,
+      -13.0
     ],
     [
-      17.0,
-      10.0
+      21.0,
+      13.0
     ],
     [
-      -17.0,
-      10.0
+      -21.0,
+      13.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Partially verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant D verified Maintanence Department SE of Medical College overlooking Eastern Lake!"
 }

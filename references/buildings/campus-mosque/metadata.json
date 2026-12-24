@@ -1,43 +1,43 @@
 {
   "id": "campus-mosque",
-  "name": "Campus Masjid & Prayer Hall",
+  "name": "Campus Mosque & Prayer Hall",
   "shortName": "Mosque & Prayer Hall",
   "zone": "Medical & Facilities",
   "category": "Facilities",
-  "lat": 12.822212,
-  "lon": 80.047042,
-  "x": 229.9,
-  "z": 110.6,
-  "width": 15.0,
-  "depth": 14.0,
-  "rotY": -0.2608,
+  "lat": 12.822866,
+  "lon": 80.04285,
+  "x": -146.5,
+  "z": 36.9,
+  "width": 20.0,
+  "depth": 16.0,
+  "rotY": -1.5708,
   "floors": 1,
-  "floorLabel": "Domed Prayer Hall & Minaret",
-  "height": 12.0,
-  "archPreset": "Small administrative facility",
+  "floorLabel": "Domed Mosque & Prayer Hall",
+  "height": 12.2,
+  "archPreset": "Administrative building",
   "archType": "mosque_dome",
   "palette": "offwhiteGreen",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -7.5,
-      -7.0
+      -10.0,
+      -8.0
     ],
     [
-      7.5,
-      -7.0
+      10.0,
+      -8.0
     ],
     [
-      7.5,
-      7.0
+      10.0,
+      8.0
     ],
     [
-      -7.5,
-      7.0
+      -10.0,
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Approximate",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant C verified Mosque & Church site directly north of Kaari Hostel"
 }

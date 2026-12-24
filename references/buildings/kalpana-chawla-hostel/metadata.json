@@ -4,13 +4,13 @@
   "shortName": "Kalpana Chawla Hostel (G+5)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.819617,
-  "lon": 80.045082,
-  "x": 76.7,
-  "z": 317.3,
-  "width": 27.0,
-  "depth": 15.5,
-  "rotY": -3.0433,
+  "lat": 12.821047,
+  "lon": 80.045829,
+  "x": 176.8,
+  "z": 238.2,
+  "width": 28.0,
+  "depth": 18.0,
+  "rotY": 3.1416,
   "floors": 6,
   "floorLabel": "G + 5 AC Women's Hostel",
   "height": 21.0,
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -13.5,
-      -7.75
+      -14.0,
+      -9.0
     ],
     [
-      13.5,
-      -7.75
+      14.0,
+      -9.0
     ],
     [
-      13.5,
-      7.75
+      14.0,
+      9.0
     ],
     [
-      -13.5,
-      7.75
+      -14.0,
+      9.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
   "notes": ""
 }

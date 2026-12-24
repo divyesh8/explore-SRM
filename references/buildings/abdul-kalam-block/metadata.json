@@ -4,17 +4,17 @@
   "shortName": "Dr. Abdul Kalam Block (G+1)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.822061,
-  "lon": 80.042593,
-  "x": -117.8,
-  "z": 122.6,
+  "lat": 12.819782,
+  "lon": 80.038493,
+  "x": -619.5,
+  "z": 378.1,
   "width": 18.0,
   "depth": 12.0,
-  "rotY": -2.6699,
+  "rotY": 2.6066,
   "floors": 2,
   "floorLabel": "G + 1 (4,470 sq. ft.)",
   "height": 8.2,
-  "archPreset": "Laboratory",
+  "archPreset": "Research building",
   "archType": "modern_lab",
   "palette": "creamBlue",
   "footprintShape": "RECT",
@@ -37,7 +37,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 4470,
-  "notes": "Official schedule: G+1, 4,470 sq. ft. low-rise institutional structure"
+  "notes": ""
 }

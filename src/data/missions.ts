@@ -33,16 +33,22 @@ export const CAMPUS_MISSIONS: CampusMission[] = [
     targetLandmarkId: 'java-food-court',
   },
   {
+    id: 'm-vendhar-museum',
+    title: 'Vendhar Museum (Oct 2024)',
+    description: 'Walk along Swami Vivekananda Rd near Clock Tower to enter the newly inaugurated 14,000 sq.ft. Vendhar Museum.',
+    targetLandmarkId: 'vendhar-museum',
+  },
+  {
     id: 'm-tech-parks',
     title: 'Tech Park I & Orange Tech Park II',
-    description: 'Head north into Annexure I to visit SRM Tech Park I (with Tech Park Canteen) and separate orange Tech Park II.',
+    description: 'Head north along SRM Auditorium Road to visit SRM Tech Park I (650-seat Canteen), orange Tech Park II & Auditorium.',
     targetLandmarkId: 'tech-park',
   },
   {
-    id: 'm-hangars',
-    title: 'Engineering Hangars',
-    description: 'Inspect the wide-span Mechanical & Aerospace Engineering Hangars along the Main Campus workshop road.',
-    targetLandmarkId: 'aerospace-hangar',
+    id: 'm-nblock-g19',
+    title: 'N Block G+19 & Hostel Cluster',
+    description: 'Explore the southern Potheri Lakefront hostels and enter the 20-floor N Block Premium AC Hostel lobby.',
+    targetLandmarkId: 'n-block-hostel',
   },
 ];
 
@@ -68,6 +74,7 @@ export const CAMPUS_COLLECTIBLES: CollectibleDef[] = [
   { id: 'col-audi', name: 'Milan Convocation Crest', hint: 'Inside Dr. T. P. Ganesan Auditorium Foyer', position: bLocal('tp-ganesan-auditorium', 0, 1.55, 14.5) },
   { id: 'col-tp1', name: 'Tech Park AI Core', hint: 'Inside SRM Tech Park I Skylit Central Atrium', position: bLocal('tech-park', 0, 1.35, 5.0) },
   { id: 'col-aero', name: 'Aerospace Wing Pin', hint: 'Beside the trainer aircraft in the Aerospace Hangar', position: bLocal('aerospace-hangar', 0, 1.25, 6.0) },
+  { id: 'col-museum', name: 'Vendhar Museum Space Medallion', hint: 'Inside Vendhar Museum (Oct 2024) central exhibition gallery', position: bLocal('vendhar-museum', 0, 1.35, 3.5) },
   { id: 'col-aquatic', name: 'Aquatic Championship Medal', hint: 'On Dr. T. R. Paarivendhar Aquatic Complex pool deck', position: bLocal('aquatic-complex', 0, 1.2, 10.6) },
 ];
 

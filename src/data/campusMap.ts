@@ -1,12 +1,16 @@
 import { CAMPUS_STRUCTURES, type ArchitecturalPreset, type CampusStructure, type MapCategory } from './buildings';
 import {
   CAMPUS_WALL_SEGMENTS,
+  COVERED_WALKWAYS,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
   RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
+  WATER_POLYGONS,
+  type CoveredWalkwayDef,
   type OrientedZoneBox,
+  type WaterPolygonDef,
 } from './campusRoads';
 
 export interface Rect {
@@ -34,17 +38,19 @@ export interface RoadSegmentDef {
   median: boolean;
 }
 
-export const WORLD_BOUNDS: Rect = { x1: -575, z1: -365, x2: 510, z2: 430 };
+export const WORLD_BOUNDS: Rect = { x1: -860, z1: -480, x2: 920, z2: 650 };
 
 export {
   CAMPUS_WALL_SEGMENTS,
+  COVERED_WALKWAYS,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
   RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
+  WATER_POLYGONS,
 };
-export type { OrientedZoneBox };
+export type { CoveredWalkwayDef, OrientedZoneBox, WaterPolygonDef };
 
 /** Arbitrary-angle road segments derived directly from WGS84 road polylines. */
 export const ROAD_SEGMENTS: RoadSegmentDef[] = ROAD_CENTRELINES.flatMap((rc) => {
@@ -165,15 +171,15 @@ export const BUILDINGS: CampusBuildingPlacement[] = CAMPUS_STRUCTURES.map((s) =>
   // Front entrance sits on local +Z face (+s.depth / 2), facing directly onto the fronting road!
   const frontDoor = localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5);
   const navPt: [number, number] =
-    s.id === 'main-arch-gate'
+    s.id === 'main-arch-gate' || s.id === 'gate-4-out-gate'
       ? localToWorldXZ(s.x, s.z, s.rotY, 10, 0)
       : s.id === 'clock-tower'
-        ? [s.x, s.z + 20]
-        : localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5 + 3.8);
+        ? [s.x, s.z + 22]
+        : localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5 + 4.2);
 
   // Short pedestrian access path connecting front entrance (+Z) to the nearest road kerb
   let accessWalkway: CampusBuildingPlacement['accessWalkway'] = null;
-  if (s.id !== 'main-arch-gate' && s.id !== 'clock-tower') {
+  if (s.id !== 'main-arch-gate' && s.id !== 'gate-4-out-gate' && s.id !== 'clock-tower') {
     let bestD = Infinity;
     let bestQ: [number, number] | null = null;
     let roadHalf = 5;
@@ -249,14 +255,36 @@ export function insideOrientedBox(
   return Math.abs(lx) <= width * 0.5 + pad && Math.abs(lz) <= depth * 0.5 + pad;
 }
 
-/** True OBB & Arbitrary-Angle Road Segment occupancy check — zero trees on roads or inside buildings! */
+export function pointInPolygon(px: number, pz: number, poly: [number, number][]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, zi] = poly[i];
+    const [xj, zj] = poly[j];
+    const intersect = zi > pz !== zj > pz && px < ((xj - xi) * (pz - zi)) / (zj - zi + 1e-9) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+/** True OBB, Arbitrary-Angle Road & 3-Lake Water Polygon occupancy check — zero trees on roads, lakes, or inside buildings! */
 export function isOccupied(x: number, z: number, pad = 2.2): boolean {
   for (const seg of ROAD_SEGMENTS) {
     const hit = distPointToSeg(x, z, seg.x1, seg.z1, seg.x2, seg.z2);
-    if (hit.d <= seg.width * 0.5 + pad + 0.8) return true;
+    if (hit.d <= seg.width * 0.5 + pad + 1.4) return true;
   }
   for (const rb of ROUNDABOUTS) {
     if (Math.hypot(x - rb.x, z - rb.z) <= rb.outerR + pad) return true;
+  }
+  for (const wp of WATER_POLYGONS) {
+    if (pointInPolygon(x, z, wp.points)) return true;
+    for (let i = 0; i < wp.points.length; i++) {
+      const a = wp.points[i];
+      const b = wp.points[(i + 1) % wp.points.length];
+      if (distPointToSeg(x, z, a[0], a[1], b[0], b[1]).d <= pad + 3.5) return true;
+    }
+  }
+  for (const cw of COVERED_WALKWAYS) {
+    if (distPointToSeg(x, z, cw.p1[0], cw.p1[1], cw.p2[0], cw.p2[1]).d <= cw.width * 0.5 + pad + 1.0) return true;
   }
   for (const wall of CAMPUS_WALL_SEGMENTS) {
     for (let i = 0; i < wall.length - 1; i++) {
@@ -268,13 +296,13 @@ export function isOccupied(x: number, z: number, pad = 2.2): boolean {
   if (railHit.d <= 6.5 + pad) return true;
 
   for (const b of BUILDINGS) {
-    if (insideOrientedBox(x, z, b.position[0], b.position[2], b.width, b.depth, b.rotY, pad + 2.2)) return true;
+    if (insideOrientedBox(x, z, b.position[0], b.position[2], b.width, b.depth, b.rotY, pad + 2.4)) return true;
   }
   for (const p of ORIENTED_PARKING_ZONES) {
-    if (insideOrientedBox(x, z, p.x, p.z, p.width, p.depth, p.rotY, pad + 0.5)) return true;
+    if (insideOrientedBox(x, z, p.x, p.z, p.width, p.depth, p.rotY, pad + 0.8)) return true;
   }
   for (const g of ORIENTED_GREEN_ZONES) {
-    if ((g.kind === 'field' || g.kind === 'water') && insideOrientedBox(x, z, g.x, g.z, g.width, g.depth, g.rotY, pad + 1.5)) {
+    if ((g.kind === 'field' || g.kind === 'stadium' || g.kind === 'water') && insideOrientedBox(x, z, g.x, g.z, g.width, g.depth, g.rotY, pad + 1.8)) {
       return true;
     }
   }

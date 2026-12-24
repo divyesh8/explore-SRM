@@ -4,40 +4,40 @@
   "shortName": "Aquatic Complex (Pool)",
   "zone": "Main Campus",
   "category": "Sports",
-  "lat": 12.823891,
-  "lon": 80.045349,
-  "x": 97.6,
-  "z": -23.2,
-  "width": 38.0,
-  "depth": 25.0,
-  "rotY": 0.3272,
+  "lat": 12.822748,
+  "lon": 80.04663,
+  "x": 263.8,
+  "z": 50.0,
+  "width": 54.0,
+  "depth": 38.0,
+  "rotY": 3.1416,
   "floors": 1,
-  "floorLabel": "Olympic 8-Lane Swimming Pool & Spectator Deck",
-  "height": 7.2,
-  "archPreset": "Cafeteria",
+  "floorLabel": "Olympic 8-Lane Swimming Pool & Spectator Canopy",
+  "height": 7.4,
+  "archPreset": "Sports facility",
   "archType": "aquatic_pool",
   "palette": "cyanWhite",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -19.0,
-      -12.5
+      -27.0,
+      -19.0
     ],
     [
-      19.0,
-      -12.5
+      27.0,
+      -19.0
     ],
     [
-      19.0,
-      12.5
+      27.0,
+      19.0
     ],
     [
-      -19.0,
-      12.5
+      -27.0,
+      19.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified ~12.8239 N, 80.0450-80.0455 E Olympic-standard swimming pool complex"
+  "notes": "OSM Quadrant B/D verified blue rectangular Olympic pool in NE corner of South Sports Ground!"
 }

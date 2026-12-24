@@ -4,13 +4,13 @@
   "shortName": "Nelson Mandela Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.825404,
-  "lon": 80.047668,
-  "x": 278.8,
-  "z": -143.7,
-  "width": 33.0,
-  "depth": 17.5,
-  "rotY": 0.1217,
+  "lat": 12.821262,
+  "lon": 80.042878,
+  "x": -143.5,
+  "z": 214.4,
+  "width": 36.0,
+  "depth": 22.0,
+  "rotY": -1.5708,
   "floors": 10,
   "floorLabel": "G + 9 Premium AC Hostel",
   "height": 34.5,
@@ -20,40 +20,40 @@
   "footprintShape": "U",
   "footprint": [
     [
-      -16.5,
-      -8.75
+      -18.0,
+      -11.0
     ],
     [
-      16.5,
-      -8.75
+      18.0,
+      -11.0
     ],
     [
-      16.5,
-      8.75
+      18.0,
+      11.0
     ],
     [
-      7.26,
-      8.75
+      7.92,
+      11.0
     ],
     [
-      7.26,
-      -0.35
+      7.92,
+      -0.44
     ],
     [
-      -7.26,
-      -0.35
+      -7.92,
+      -0.44
     ],
     [
-      -7.26,
-      8.75
+      -7.92,
+      11.0
     ],
     [
-      -16.5,
-      8.75
+      -18.0,
+      11.0
     ]
   ],
-  "enterable": false,
-  "verificationStatus": "Verified",
+  "enterable": true,
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant C verified Row 4 below Adhiyaman Hostel \u2014 enterable ground reception lobby!"
 }

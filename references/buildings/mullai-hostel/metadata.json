@@ -4,13 +4,13 @@
   "shortName": "Mullai Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.819957,
-  "lon": 80.04367,
-  "x": -33.6,
-  "z": 290.2,
+  "lat": 12.820369,
+  "lon": 80.044004,
+  "x": -21.3,
+  "z": 313.2,
   "width": 25.0,
-  "depth": 15.0,
-  "rotY": 0.0983,
+  "depth": 16.0,
+  "rotY": -0.0,
   "floors": 7,
   "floorLabel": "G + 6 Women's Hostel",
   "height": 24.2,
@@ -21,31 +21,31 @@
   "footprint": [
     [
       -12.5,
-      -7.5
+      -8.0
     ],
     [
       12.5,
-      -7.5
+      -8.0
     ],
     [
       12.5,
-      -0.3
+      -0.32
     ],
     [
       -1.5,
-      -0.3
+      -0.32
     ],
     [
       -1.5,
-      7.5
+      8.0
     ],
     [
       -12.5,
-      7.5
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

@@ -1,75 +1,75 @@
 {
   "id": "bioengineering-block",
   "name": "Biotechnology / Bioengineering Block",
-  "shortName": "Biotechnology Block (G+6)",
+  "shortName": "Biotech Block (G+6)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.824906,
-  "lon": 80.043893,
-  "x": -16.2,
-  "z": -104.0,
-  "width": 45.0,
-  "depth": 26.0,
-  "rotY": 1.2193,
+  "lat": 12.824881,
+  "lon": 80.043994,
+  "x": -22.4,
+  "z": -186.0,
+  "width": 46.0,
+  "depth": 30.0,
+  "rotY": -0.0,
   "floors": 7,
   "floorLabel": "G + 6 (120,554 sq. ft.)",
   "height": 26.2,
-  "archPreset": "Laboratory",
+  "archPreset": "Research building",
   "archType": "stepped_fins",
   "palette": "tealWhite",
   "footprintShape": "H",
   "footprint": [
     [
-      -22.5,
-      -13.0
+      -23.0,
+      -15.0
     ],
     [
-      -9.9,
-      -13.0
+      -10.12,
+      -15.0
     ],
     [
-      -9.9,
-      -4.68
+      -10.12,
+      -5.4
     ],
     [
-      9.9,
-      -4.68
+      10.12,
+      -5.4
     ],
     [
-      9.9,
-      -13.0
+      10.12,
+      -15.0
     ],
     [
-      22.5,
-      -13.0
+      23.0,
+      -15.0
     ],
     [
-      22.5,
-      13.0
+      23.0,
+      15.0
     ],
     [
-      9.9,
-      13.0
+      10.12,
+      15.0
     ],
     [
-      9.9,
-      4.68
+      10.12,
+      5.4
     ],
     [
-      -9.9,
-      4.68
+      -10.12,
+      5.4
     ],
     [
-      -9.9,
-      13.0
+      -10.12,
+      15.0
     ],
     [
-      -22.5,
-      13.0
+      -23.0,
+      15.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 120554,
-  "notes": "Official Annexure-I schedule: G+6, 120,554 sq. ft. major laboratory complex"
+  "notes": "OSM Quadrant B verified directly north of Architecture Block across SRM Auditorium Road"
 }

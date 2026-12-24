@@ -4,48 +4,40 @@
   "shortName": "Sannasi A Block (G+5)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.824885,
-  "lon": 80.047505,
-  "x": 266.1,
-  "z": -102.4,
-  "width": 27.0,
-  "depth": 15.5,
-  "rotY": -3.0199,
+  "lat": 12.822539,
+  "lon": 80.044605,
+  "x": 44.0,
+  "z": 73.1,
+  "width": 28.0,
+  "depth": 18.0,
+  "rotY": 1.5708,
   "floors": 6,
-  "floorLabel": "G + 5 Men's Hostel",
+  "floorLabel": "G + 5 Hostel Block",
   "height": 21.0,
   "archPreset": "Hostel",
   "archType": "hostel_midrise",
-  "palette": "sandTerracotta",
-  "footprintShape": "L",
+  "palette": "ochre",
+  "footprintShape": "RECT",
   "footprint": [
     [
-      -13.5,
-      -7.75
+      -14.0,
+      -9.0
     ],
     [
-      13.5,
-      -7.75
+      14.0,
+      -9.0
     ],
     [
-      13.5,
-      -0.31
+      14.0,
+      9.0
     ],
     [
-      -1.62,
-      -0.31
-    ],
-    [
-      -1.62,
-      7.75
-    ],
-    [
-      -13.5,
-      7.75
+      -14.0,
+      9.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

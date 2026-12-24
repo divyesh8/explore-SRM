@@ -1,0 +1,87 @@
+{
+  "id": "srm-general-hospital",
+  "name": "SRM General Hospital (5-Spoke Radial Complex)",
+  "shortName": "SRM General Hospital",
+  "zone": "Medical & Facilities",
+  "category": "Facilities",
+  "lat": 12.822983,
+  "lon": 80.048641,
+  "x": 482.0,
+  "z": 24.0,
+  "width": 92.0,
+  "depth": 86.0,
+  "rotY": 0.0,
+  "floors": 7,
+  "floorLabel": "G + 6 Radial Multi-Wing Hospital + F-Block Food Court",
+  "height": 26.5,
+  "archPreset": "Hospital",
+  "archType": "radial_hospital",
+  "palette": "hospitalWhite",
+  "footprintShape": "STAR",
+  "footprint": [
+    [
+      -7.7,
+      -42.31
+    ],
+    [
+      7.7,
+      -42.31
+    ],
+    [
+      11.12,
+      -15.31
+    ],
+    [
+      37.86,
+      -20.39
+    ],
+    [
+      42.61,
+      -5.75
+    ],
+    [
+      17.99,
+      5.85
+    ],
+    [
+      31.09,
+      29.7
+    ],
+    [
+      18.64,
+      38.75
+    ],
+    [
+      0.0,
+      18.92
+    ],
+    [
+      -18.64,
+      38.75
+    ],
+    [
+      -31.09,
+      29.7
+    ],
+    [
+      -17.99,
+      5.85
+    ],
+    [
+      -42.61,
+      -5.75
+    ],
+    [
+      -37.86,
+      -20.39
+    ],
+    [
+      -11.12,
+      -15.31
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "VERIFIED",
+  "officialSqFt": null,
+  "notes": "OSM Quadrant D iconic radiating 5-spoke star hospital footprint east of SRM Global Hospitals!"
+}

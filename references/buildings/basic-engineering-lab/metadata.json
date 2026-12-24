@@ -1,59 +1,59 @@
 {
   "id": "basic-engineering-lab",
-  "name": "Basic Engineering Lab (BEL Block)",
-  "shortName": "Basic Engineering Lab (G+5)",
+  "name": "Basic Engineering Lab (BEL Lab)",
+  "shortName": "BEL Lab (G+5)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.824766,
-  "lon": 80.042083,
-  "x": -157.6,
-  "z": -92.9,
-  "width": 42.0,
-  "depth": 25.0,
-  "rotY": -2.2295,
+  "lat": 12.823732,
+  "lon": 80.042942,
+  "x": -136.5,
+  "z": -58.9,
+  "width": 38.0,
+  "depth": 28.0,
+  "rotY": -1.5708,
   "floors": 6,
   "floorLabel": "G + 5 (80,842 sq. ft.)",
   "height": 22.4,
-  "archPreset": "Laboratory",
+  "archPreset": "Research building",
   "archType": "courtyard_academic",
   "palette": "sandBlue",
   "footprintShape": "U",
   "footprint": [
     [
-      -21.0,
-      -12.5
+      -19.0,
+      -14.0
     ],
     [
-      21.0,
-      -12.5
+      19.0,
+      -14.0
     ],
     [
-      21.0,
-      12.5
+      19.0,
+      14.0
     ],
     [
-      9.24,
-      12.5
+      8.36,
+      14.0
     ],
     [
-      9.24,
-      -0.5
+      8.36,
+      -0.56
     ],
     [
-      -9.24,
-      -0.5
+      -8.36,
+      -0.56
     ],
     [
-      -9.24,
-      12.5
+      -8.36,
+      14.0
     ],
     [
-      -21.0,
-      12.5
+      -19.0,
+      14.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 80842,
-  "notes": "Official Annexure-I schedule: G+5, 80,842.22 sq. ft."
+  "notes": "OSM Quadrant A/B verified east of UB & west of MBA Block"
 }

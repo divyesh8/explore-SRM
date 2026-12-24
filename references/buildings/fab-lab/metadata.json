@@ -1,43 +1,43 @@
 {
   "id": "fab-lab",
-  "name": "SRM Fab Lab (Rapid Prototyping Center)",
+  "name": "SRM Fab Lab (DEI Prototyping Lab)",
   "shortName": "Fab Lab",
-  "zone": "Annexure II",
+  "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.823076,
-  "lon": 80.041024,
-  "x": -240.4,
-  "z": 41.7,
+  "lat": 12.824804,
+  "lon": 80.042218,
+  "x": -215.1,
+  "z": -177.5,
   "width": 22.0,
-  "depth": 14.0,
-  "rotY": 3.0191,
+  "depth": 15.0,
+  "rotY": -0.0,
   "floors": 2,
-  "floorLabel": "G + 1 DEI Maker Lab",
+  "floorLabel": "G + 1 Rapid Prototyping Maker Lab",
   "height": 8.2,
-  "archPreset": "Laboratory",
+  "archPreset": "Research building",
   "archType": "modern_lab",
   "palette": "tealWhite",
   "footprintShape": "RECT",
   "footprint": [
     [
       -11.0,
-      -7.0
+      -7.5
     ],
     [
       11.0,
-      -7.0
+      -7.5
     ],
     [
       11.0,
-      7.0
+      7.5
     ],
     [
       -11.0,
-      7.0
+      7.5
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

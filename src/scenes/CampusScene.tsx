@@ -8,12 +8,14 @@ import { CampusNPCs } from '../components/Character/CampusNPCs';
 import { Player } from '../components/Character/Player';
 import { AlignmentDebugOverlay } from '../components/Environment/AlignmentDebugOverlay';
 import { CampusProps } from '../components/Environment/CampusProps';
+import { CampusTraffic } from '../components/Environment/CampusTraffic';
 import { GroundAndRoads } from '../components/Environment/GroundAndRoads';
 import { MainGateAndWall } from '../components/Environment/MainGateAndWall';
 import { SkyAndLighting } from '../components/Environment/SkyAndLighting';
 import { Vegetation } from '../components/Environment/Vegetation';
 import { CampusCollectibles } from '../components/Interactions/CampusCollectibles';
 import { NavigationGuide3D } from '../components/Map/NavigationGuide3D';
+import { ambientAudio } from '../game/AmbientAudio';
 import { SPAWN_POSITION } from '../game/GameManager';
 import { updateWorld } from '../game/WorldManager';
 import { requestLock, useGameInput } from '../hooks/useGameInput';
@@ -46,16 +48,24 @@ function WorldSimulationTick({ onProgress }: { onProgress: (stage: number) => vo
 export function CampusScene() {
   useGameInput();
   const graphics = useGameStore((s) => s.settings.graphics);
+  const masterVolume = useGameStore((s) => s.settings.masterVolume);
   const paused = useGameStore((s) => s.paused);
   const sign = useGameStore((s) => s.sign);
   const dialogue = useGameStore((s) => s.dialogue);
   const alignmentDebug = useGameStore((s) => s.alignmentDebug);
-  const topDownCamera = useGameStore((s) => s.topDownCamera);
+  const inspectMode = useGameStore((s) => s.inspectMode);
   const [loadStage, setLoadStage] = useState(0);
 
   useEffect(() => {
     setLoadStage(0);
+    return () => {
+      ambientAudio.stop();
+    };
   }, []);
+
+  useEffect(() => {
+    ambientAudio.setState(!paused, masterVolume);
+  }, [paused, masterVolume]);
 
   const dpr: [number, number] = graphics === 'low' ? [0.8, 1] : graphics === 'medium' ? [1, 1.5] : [1, 2];
 
@@ -64,7 +74,9 @@ export function CampusScene() {
       id="game-canvas"
       className="fixed inset-0 select-none bg-[#0b1220]"
       onMouseDown={() => {
-        if (!paused && !sign && !dialogue && !topDownCamera) requestLock();
+        ambientAudio.start();
+        ambientAudio.setState(!paused, masterVolume);
+        if (!paused && !sign && !dialogue && inspectMode === 'play') requestLock();
       }}
     >
       <Canvas
@@ -76,21 +88,22 @@ export function CampusScene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.04,
         }}
-        camera={{ fov: 60, near: 0.08, far: 1600, position: [SPAWN_POSITION.x - 6, 3.2, SPAWN_POSITION.z] }}
+        camera={{ fov: 60, near: 0.08, far: 3000, position: [SPAWN_POSITION.x - 6, 3.2, SPAWN_POSITION.z] }}
       >
         <Suspense fallback={null}>
           <SkyAndLighting followPlayer />
           <Physics gravity={[0, -24, 0]} timeStep="vary" paused={paused}>
             <GroundAndRoads />
             <MainGateAndWall />
-            {/* Stage 0+: All 85 distance-streamed campus structures */}
+            {/* Stage 0+: All 96 distance-streamed 1:1 OSM campus structures */}
             <SRMCampusBuildings />
-            {/* Stage 1+: Instanced Palms & Shade Trees */}
+            {/* Stage 1+: Instanced Palms (terracotta planters), Shade Trees & Red Gulmohars */}
             {loadStage >= 1 && <Vegetation />}
-            {/* Stage 2+: Streetlights, Buses, Vehicles, Bicycles & Collectibles */}
+            {/* Stage 2+: Streetlights, Bus Shelters, Moving Campus Traffic & Collectibles */}
             {loadStage >= 2 && (
               <>
                 <CampusProps />
+                <CampusTraffic />
                 <CampusCollectibles />
               </>
             )}

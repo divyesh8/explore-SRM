@@ -4,40 +4,40 @@
   "shortName": "Post Office",
   "zone": "Annexure II",
   "category": "Facilities",
-  "lat": 12.822927,
-  "lon": 80.042603,
-  "x": -117.0,
-  "z": 53.6,
-  "width": 10.5,
+  "lat": 12.823365,
+  "lon": 80.043247,
+  "x": -103.4,
+  "z": -18.2,
+  "width": 11.0,
   "depth": 8.5,
-  "rotY": 3.0191,
+  "rotY": -0.0,
   "floors": 1,
   "floorLabel": "Ground India Post Branch",
   "height": 4.4,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Small commercial shop",
   "archType": "pavilion_small",
   "palette": "terracottaCream",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -5.25,
+      -5.5,
       -4.25
     ],
     [
-      5.25,
+      5.5,
       -4.25
     ],
     [
-      5.25,
+      5.5,
       4.25
     ],
     [
-      -5.25,
+      -5.5,
       4.25
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
-  "notes": "Compact standalone India Post facility"
+  "notes": ""
 }

@@ -1,18 +1,18 @@
 {
   "id": "d-block-hostel",
-  "name": "D Block Hostel",
-  "shortName": "D Block Hostel (G+6)",
+  "name": "D-Block Men's Hostel",
+  "shortName": "D-Block Mens Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.825697,
-  "lon": 80.049619,
-  "x": 431.3,
-  "z": -167.0,
-  "width": 26.0,
-  "depth": 16.0,
-  "rotY": -1.6406,
+  "lat": 12.822097,
+  "lon": 80.048759,
+  "x": 494.8,
+  "z": 122.0,
+  "width": 30.0,
+  "depth": 20.0,
+  "rotY": -0.0,
   "floors": 7,
-  "floorLabel": "G + 6 Hostel Block",
+  "floorLabel": "G + 6 Men's Hostel (Lakeside)",
   "height": 24.0,
   "archPreset": "Hostel",
   "archType": "hostel_midrise",
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -13.0,
-      -8.0
+      -15.0,
+      -10.0
     ],
     [
-      13.0,
-      -8.0
+      15.0,
+      -10.0
     ],
     [
-      13.0,
-      8.0
+      15.0,
+      10.0
     ],
     [
-      -13.0,
-      8.0
+      -15.0,
+      10.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Partially verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": ""
+  "notes": "OSM Quadrant D verified SE of SRM General Hospital overlooking the Eastern Lake!"
 }

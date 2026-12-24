@@ -62,6 +62,7 @@ function SignBanner({
 
 const CUSTOM_BANNER_IDS = new Set([
   'main-arch-gate',
+  'gate-4-out-gate',
   'clock-tower',
   'university-building',
   'central-library',
@@ -70,7 +71,10 @@ const CUSTOM_BANNER_IDS = new Set([
   'tp-ganesan-auditorium',
   'java-food-court',
   'vendhar-square',
+  'vendhar-museum',
   'potheri-station',
+  'n-block-hostel',
+  'srm-general-hospital',
 ]);
 
 function CampusBuildingInstance({
@@ -86,11 +90,17 @@ function CampusBuildingInstance({
   cullDistance: number;
   forceAllVisible: boolean;
 }) {
-  const isHero = b.floors >= 8 || b.category === 'Landmarks' || b.id === 'potheri-station';
+  const isHero =
+    b.floors >= 7 ||
+    b.category === 'Landmarks' ||
+    b.id === 'potheri-station' ||
+    b.id === 'srm-general-hospital' ||
+    b.id === 'medical-college-hospital' ||
+    b.id === 'n-block-hostel';
   const initDist = Math.hypot(SPAWN_POSITION.x - b.position[0], SPAWN_POSITION.z - b.position[2]);
-  const [meshVis, setMeshVis] = useState(!includePhysics || forceAllVisible || isHero || initDist <= 340);
+  const [meshVis, setMeshVis] = useState(!includePhysics || forceAllVisible || isHero || initDist <= 420);
   const [physVis, setPhysVis] = useState(includePhysics && initDist <= 185);
-  const [signVis, setSignVis] = useState(initDist <= 135);
+  const [signVis, setSignVis] = useState(initDist <= 145);
   const timer = useRef(Math.random() * 0.35);
 
   useFrame((_, dt) => {
@@ -98,10 +108,10 @@ function CampusBuildingInstance({
     if (timer.current < 0.36) return;
     timer.current = 0;
     const d = Math.hypot(playerState.position.x - b.position[0], playerState.position.z - b.position[2]);
-    const maxMesh = isHero ? 980 : cullDistance;
+    const maxMesh = isHero ? 1500 : cullDistance;
     const wantMesh = !includePhysics || forceAllVisible || d <= maxMesh;
     const wantPhys = includePhysics && d <= 175;
-    const wantSign = !forceAllVisible && d <= 125;
+    const wantSign = !forceAllVisible && d <= 140;
     if (wantMesh !== meshVis) setMeshVis(wantMesh);
     if (wantPhys !== physVis) setPhysVis(wantPhys);
     if (wantSign !== signVis) setSignVis(wantSign);
@@ -164,10 +174,11 @@ export function SRMCampusBuildings({
 }) {
   const graphics = useGameStore((s) => s.settings.graphics);
   const topDownCamera = useGameStore((s) => s.topDownCamera);
+  const inspectMode = useGameStore((s) => s.inspectMode);
   const alignmentDebug = useGameStore((s) => s.alignmentDebug);
   const shadowsOn = graphics !== 'low';
   const cullDistance = graphics === 'low' ? 290 : graphics === 'medium' ? 440 : 650;
-  const forceAllVisible = topDownCamera || alignmentDebug;
+  const forceAllVisible = topDownCamera || alignmentDebug || inspectMode !== 'play';
 
   const list = useMemo(
     () => (zoneFilter ? BUILDINGS.filter((b) => zoneFilter.includes(b.zone)) : BUILDINGS),
@@ -175,27 +186,35 @@ export function SRMCampusBuildings({
   );
 
   const gate = BUILDINGS.find((b) => b.id === 'main-arch-gate');
+  const gate4 = BUILDINGS.find((b) => b.id === 'gate-4-out-gate');
   const vendhar = BUILDINGS.find((b) => b.id === 'vendhar-square');
+  const museum = BUILDINGS.find((b) => b.id === 'vendhar-museum');
   const java = BUILDINGS.find((b) => b.id === 'java-food-court');
   const ub = BUILDINGS.find((b) => b.id === 'university-building');
   const lib = BUILDINGS.find((b) => b.id === 'central-library');
   const audi = BUILDINGS.find((b) => b.id === 'tp-ganesan-auditorium');
   const tp1 = BUILDINGS.find((b) => b.id === 'tech-park');
   const tp2 = BUILDINGS.find((b) => b.id === 'tech-park-2');
+  const nblock = BUILDINGS.find((b) => b.id === 'n-block-hostel');
+  const genHosp = BUILDINGS.find((b) => b.id === 'srm-general-hospital');
   const campusPark = ORIENTED_GREEN_ZONES.find((g) => g.id === 'campus-park');
 
   const potheriSign = getLocalWorld('potheri-station', -6, 0.95, 11.2, 0);
   const vendharSign = getLocalWorld('vendhar-square', 0, 0.25, -5.5, 0);
+  const museumSign = getLocalWorld('vendhar-museum', 0, 0.48, 8.5, 0);
   const javaSign = getLocalWorld('java-food-court', 0, 0.28, -7.2, 0);
   const ubCanteenSign = getLocalWorld('university-building', -27.5, 0.5, 0, Math.PI / 2);
   const ubDirSign = getLocalWorld('university-building', 0, 0.5, -5.5, 0);
   const libSign = getLocalWorld('central-library', 0, 0.45, 7.5, 0);
   const tpCanteenSign = getLocalWorld('tech-park', -25.0, 0.48, 0, Math.PI / 2);
+  const nblockSign = getLocalWorld('n-block-hostel', 0, 0.48, 17.5, 0);
+  const storeSign = getLocalWorld('campus-stores', 0, 0.48, 1.5, 0);
   const aeroSign = getLocalWorld('aerospace-hangar', 0, 0.3, 9.5, 0);
   const crcDoor = getLocalWorld('crc-block', -4.2, 0.45, 8.2, 0);
   const tpLabDoor = getLocalWorld('tech-park', 10.0, 0.48, 2.0, Math.PI / 2);
 
   const benchVendhar = getLocalWorld('vendhar-square', 0, 0.25, 8.5, Math.PI);
+  const benchMuseum = getLocalWorld('vendhar-museum', 0, 0.48, 1.8, Math.PI);
   const benchJava1 = getLocalWorld('java-food-court', -3.5, 0.28, 9.2, Math.PI);
   const benchJava2 = getLocalWorld('java-food-court', 3.5, 0.28, 9.2, Math.PI);
   const benchUb = getLocalWorld('university-building', -20.5, 0.52, 0, -Math.PI / 2);
@@ -314,13 +333,74 @@ export function SRMCampusBuildings({
         </group>
       )}
 
+      {gate4 && (
+        <group position={gate4.position} rotation={[0, gate4.rotY, 0]}>
+          <SignBanner
+            position={[-1.35, 7.0, 0]}
+            rotationY={-Math.PI / 2}
+            width={15.6}
+            height={1.15}
+            bg="#a33355"
+            lines={['SRM GATE NO. 4  •  OUT GATE', 'CENTRAL AVENUE  •  UB • LIBRARY • CLOCK TOWER']}
+          />
+          <SignBanner
+            position={[1.35, 7.0, 0]}
+            rotationY={Math.PI / 2}
+            width={15.6}
+            height={1.15}
+            bg="#a33355"
+            lines={['SRM OUT GATE  •  BUS STOP', 'WESTERN LAKEFRONT ROAD']}
+          />
+        </group>
+      )}
+
+      {museum && (
+        <group position={museum.position} rotation={[0, museum.rotY, 0]}>
+          <SignBanner
+            position={[0, 7.2, museum.depth * 0.5 + 3.65]}
+            rotationY={0}
+            width={16.5}
+            height={1.05}
+            bg="#1b2c4e"
+            accent="#f5c542"
+            lines={['VENDHAR MUSEUM (OCT 2024)', 'MAKERS OF THE MODERN WORLD  •  30 ZONES • AI GALLERY']}
+          />
+        </group>
+      )}
+
+      {nblock && (
+        <group position={nblock.position} rotation={[0, nblock.rotY, 0]}>
+          <SignBanner
+            position={[0, 4.3, nblock.depth * 0.5 + 2.4]}
+            rotationY={0}
+            width={12.0}
+            height={0.9}
+            bg="#693b14"
+            lines={['N BLOCK MEN\'S HOSTEL (G+19)', '20-FLOOR PREMIUM AC TOWER  •  POTHERI LAKEFRONT']}
+          />
+        </group>
+      )}
+
+      {genHosp && (
+        <group position={genHosp.position} rotation={[0, genHosp.rotY, 0]}>
+          <SignBanner
+            position={[-44.0, 4.5, 0]}
+            rotationY={-Math.PI / 2}
+            width={14.0}
+            height={0.95}
+            bg="#144478"
+            lines={['SRM GENERAL HOSPITAL', '5-WING RADIAL CLINICAL COMPLEX  •  F-BLOCK FOOD COURT']}
+          />
+        </group>
+      )}
+
       {tp2 && (
         <group position={tp2.position} rotation={[0, tp2.rotY, 0]}>
           <SignBanner
-            position={[-tp2.width * 0.19, 5.15, tp2.depth * 0.5 + 3.95]}
+            position={[-tp2.width * 0.19, 8.65, tp2.depth * 0.5 + 3.95]}
             rotationY={0}
-            width={14.0}
-            height={0.9}
+            width={13.5}
+            height={0.92}
             bg="#9c3c11"
             lines={['SRM TECH PARK II', 'SEPARATE ORANGE G+15 TECHNOLOGY TOWER']}
           />
@@ -500,7 +580,64 @@ export function SRMCampusBuildings({
             />
           )}
 
+          {museumSign && (
+            <InteractiveSign
+              id="sign-vendhar-museum"
+              position={museumSign.pos}
+              rotationY={museumSign.yaw}
+              width={2.1}
+              height={0.95}
+              bg="#1b2c4e"
+              boardLines={['VENDHAR MUSEUM — MAKERS OF THE MODERN WORLD', 'Inaugurated Oct 17, 2024 • 14,000 sq.ft. • 30 Zones']}
+              title="Vendhar Museum (Oct 2024) — Exhibition Guide"
+              body={
+                'VENDHAR MUSEUM — "MAKERS OF THE MODERN WORLD"\n\n' +
+                '• Inaugurated October 17, 2024 on Swami Vivekananda Rd (Plus Code R2FV+QX7)\n' +
+                '• 14,000 sq. ft. featuring 30 thematic zones, 500+ exhibits & 19 lifelike sculptures\n' +
+                '• West Wing: Space & Rocketry (ISRO / Elon Musk showcase)\n' +
+                '• East Wing: Immersive AI Cinema & SRMIST Founding Heritage Gallery'
+              }
+            />
+          )}
+
+          {nblockSign && (
+            <InteractiveSign
+              id="sign-nblock-lobby"
+              position={nblockSign.pos}
+              rotationY={nblockSign.yaw}
+              width={1.85}
+              height={0.9}
+              bg="#693b14"
+              boardLines={['N BLOCK HOSTEL (G+19) RECEPTION', '20 Floors • Express Elevators • Biometric Entry']}
+              title="N Block Premium AC Men's Hostel (G+19)"
+              body={
+                'N BLOCK PREMIUM AC MEN\'S HOSTEL — POTHERI LAKEFRONT\n\n' +
+                '• Verified 2025–26 SRM KTR G+19 (20-floor, 66.5 m) flagship residential skyscraper\n' +
+                '• Overlooks Potheri Lake to the south and SRM Sports Ground to the north\n' +
+                '• Ground Floor: Warden Office, Security Desk & Express Lift Core'
+              }
+            />
+          )}
+
+          {storeSign && (
+            <InteractiveSign
+              id="sign-balaji-stores"
+              position={storeSign.pos}
+              rotationY={storeSign.yaw}
+              width={1.7}
+              height={0.85}
+              bg="#7d4a1b"
+              boardLines={['BALAJI STORES & XEROX ARCADE', 'Record Books • Stationery • DTP • Snacks']}
+              title="Balaji & Campus Stores"
+              body={
+                'BALAJI STORES & STUDENT BOOKSHOP (CENTRAL AVENUE)\n\n' +
+                '• Lab record notebooks, engineering drawing kits, DTP/Xerox printing, and student essentials.'
+              }
+            />
+          )}
+
           {benchVendhar && <InteractiveBench id="bench-vendhar-1" position={benchVendhar.pos} rotationY={benchVendhar.yaw} variant="garden" />}
+          {benchMuseum && <InteractiveBench id="bench-museum-1" position={benchMuseum.pos} rotationY={benchMuseum.yaw} variant="granite" />}
           {benchJava1 && <InteractiveBench id="bench-java-1" position={benchJava1.pos} rotationY={benchJava1.yaw} variant="garden" />}
           {benchJava2 && <InteractiveBench id="bench-java-2" position={benchJava2.pos} rotationY={benchJava2.yaw} variant="garden" />}
           {benchUb && <InteractiveBench id="bench-ub-canteen" position={benchUb.pos} rotationY={benchUb.yaw} variant="granite" />}

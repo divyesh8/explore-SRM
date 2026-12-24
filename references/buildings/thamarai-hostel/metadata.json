@@ -4,13 +4,13 @@
   "shortName": "Thamarai Hostel (G+6)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.820029,
-  "lon": 80.044414,
-  "x": 24.5,
-  "z": 284.4,
+  "lat": 12.820369,
+  "lon": 80.044507,
+  "x": 33.3,
+  "z": 313.2,
   "width": 25.0,
-  "depth": 15.0,
-  "rotY": 0.0983,
+  "depth": 16.0,
+  "rotY": -0.0,
   "floors": 7,
   "floorLabel": "G + 6 Women's Hostel",
   "height": 24.2,
@@ -21,23 +21,23 @@
   "footprint": [
     [
       -12.5,
-      -7.5
+      -8.0
     ],
     [
       12.5,
-      -7.5
+      -8.0
     ],
     [
       12.5,
-      7.5
+      8.0
     ],
     [
       -12.5,
-      7.5
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

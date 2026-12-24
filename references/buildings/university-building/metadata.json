@@ -4,72 +4,72 @@
   "shortName": "University Building (G+15)",
   "zone": "Annexure II",
   "category": "Landmarks",
-  "lat": 12.823722,
-  "lon": 80.041808,
-  "x": -179.1,
-  "z": -9.7,
-  "width": 70.0,
-  "depth": 38.0,
-  "rotY": -0.1225,
+  "lat": 12.82358,
+  "lon": 80.041783,
+  "x": -262.4,
+  "z": -42.0,
+  "width": 72.0,
+  "depth": 46.0,
+  "rotY": -0.0,
   "floors": 16,
   "floorLabel": "G + 15 (466,419 sq. ft.)",
   "height": 58.5,
-  "archPreset": "Tall academic tower",
+  "archPreset": "Large academic tower",
   "archType": "university_building",
   "palette": "ubFacade",
   "footprintShape": "H",
   "footprint": [
     [
-      -35.0,
-      -19.0
+      -36.0,
+      -23.0
     ],
     [
-      -15.4,
-      -19.0
+      -15.84,
+      -23.0
     ],
     [
-      -15.4,
-      -6.84
+      -15.84,
+      -8.28
     ],
     [
-      15.4,
-      -6.84
+      15.84,
+      -8.28
     ],
     [
-      15.4,
-      -19.0
+      15.84,
+      -23.0
     ],
     [
-      35.0,
-      -19.0
+      36.0,
+      -23.0
     ],
     [
-      35.0,
-      19.0
+      36.0,
+      23.0
     ],
     [
-      15.4,
-      19.0
+      15.84,
+      23.0
     ],
     [
-      15.4,
-      6.84
+      15.84,
+      8.28
     ],
     [
-      -15.4,
-      6.84
+      -15.84,
+      8.28
     ],
     [
-      -15.4,
-      19.0
+      -15.84,
+      23.0
     ],
     [
-      -35.0,
-      19.0
+      -36.0,
+      23.0
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 466419,
-  "notes": "Verified Plus Code R2FR+CRC; monumental G+15 stepped multi-wing tower with Ground/5F/8F food outlets"
+  "notes": "OSM Quadrant A & R2FR+CRC verified north of University Building Bus Stop; Ground UB Canteen, 5F/6F Amul & Seema's Cafe, 8F outlets"
 }

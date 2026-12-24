@@ -1,20 +1,20 @@
 {
   "id": "estate-office",
-  "name": "Campus Estate Office",
+  "name": "SRM University Estate Office",
   "shortName": "Estate Office (G+2)",
   "zone": "Main Campus",
   "category": "Facilities",
-  "lat": 12.820867,
-  "lon": 80.039893,
-  "x": -328.8,
-  "z": 217.7,
+  "lat": 12.819338,
+  "lon": 80.0393,
+  "x": -531.9,
+  "z": 427.3,
   "width": 11.0,
   "depth": 7.5,
-  "rotY": -2.7302,
+  "rotY": 2.6066,
   "floors": 3,
   "floorLabel": "G + 2 (1,628 sq. ft.)",
   "height": 11.0,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Administrative building",
   "archType": "pavilion_small",
   "palette": "ochre",
   "footprintShape": "RECT",
@@ -37,7 +37,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 1628,
-  "notes": "Official schedule: G+2, 1,628 sq. ft. compact administrative maintenance office"
+  "notes": ""
 }

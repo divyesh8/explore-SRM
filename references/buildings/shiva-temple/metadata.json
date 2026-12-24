@@ -1,0 +1,59 @@
+{
+  "id": "shiva-temple",
+  "name": "SRM Sri Shiva Temple",
+  "shortName": "Shiva Temple",
+  "zone": "Hostels",
+  "category": "Facilities",
+  "lat": 12.821568,
+  "lon": 80.044647,
+  "x": 48.5,
+  "z": 180.6,
+  "width": 13.0,
+  "depth": 13.0,
+  "rotY": 1.5708,
+  "floors": 1,
+  "floorLabel": "Shiva Temple Shrine",
+  "height": 9.0,
+  "archPreset": "Administrative building",
+  "archType": "temple_gopuram",
+  "palette": "temple",
+  "footprintShape": "T",
+  "footprint": [
+    [
+      -6.5,
+      -6.5
+    ],
+    [
+      6.5,
+      -6.5
+    ],
+    [
+      6.5,
+      -0.52
+    ],
+    [
+      2.86,
+      -0.52
+    ],
+    [
+      2.86,
+      6.5
+    ],
+    [
+      -2.86,
+      6.5
+    ],
+    [
+      -2.86,
+      -0.52
+    ],
+    [
+      -6.5,
+      -0.52
+    ]
+  ],
+  "enterable": false,
+  "verificationStatus": "VERIFIED",
+  "officialSqFt": null,
+  "notes": "OSM Quadrant C Om-icon verified SE of Sannasi Hostel Mess!"
+}

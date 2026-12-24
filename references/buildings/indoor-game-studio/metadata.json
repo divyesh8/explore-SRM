@@ -1,43 +1,43 @@
 {
   "id": "indoor-game-studio",
-  "name": "SRM Indoor Game Studio & Badminton Arena",
-  "shortName": "Indoor Game Studio",
+  "name": "SRM Indoor Stadium & Badminton Arena",
+  "shortName": "Indoor Stadium",
   "zone": "Main Campus",
   "category": "Sports",
-  "lat": 12.823811,
-  "lon": 80.04685,
-  "x": 214.9,
-  "z": -16.8,
-  "width": 26.0,
-  "depth": 18.0,
-  "rotY": -0.2366,
+  "lat": 12.821457,
+  "lon": 80.045428,
+  "x": 133.3,
+  "z": 192.8,
+  "width": 30.0,
+  "depth": 20.0,
+  "rotY": -0.0,
   "floors": 2,
-  "floorLabel": "Indoor Courts & Table Tennis Hall",
+  "floorLabel": "Indoor Badminton, Table Tennis & Squash",
   "height": 10.5,
-  "archPreset": "Industrial hangar",
+  "archPreset": "Sports facility",
   "archType": "barrel_hangar",
   "palette": "creamGold",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -13.0,
-      -9.0
+      -15.0,
+      -10.0
     ],
     [
-      13.0,
-      -9.0
+      15.0,
+      -10.0
     ],
     [
-      13.0,
-      9.0
+      15.0,
+      10.0
     ],
     [
-      -13.0,
-      9.0
+      -15.0,
+      10.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Partially verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

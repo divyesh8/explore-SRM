@@ -1,18 +1,18 @@
 {
   "id": "central-library",
   "name": "SRM Central Library",
-  "shortName": "SRM Library (G+3)",
+  "shortName": "SRM Central Library (G+3)",
   "zone": "Annexure II",
   "category": "Landmarks",
-  "lat": 12.823462,
-  "lon": 80.042862,
-  "x": -96.8,
-  "z": 11.0,
-  "width": 34.0,
-  "depth": 25.0,
-  "rotY": -0.1225,
+  "lat": 12.823498,
+  "lon": 80.042324,
+  "x": -203.6,
+  "z": -33.0,
+  "width": 36.0,
+  "depth": 28.0,
+  "rotY": -0.0,
   "floors": 4,
-  "floorLabel": "G + 3 Standalone Central Library",
+  "floorLabel": "G + 3 Standalone Central Library (1.5L sq.ft.)",
   "height": 16.8,
   "archPreset": "Academic block",
   "archType": "central_library",
@@ -20,40 +20,40 @@
   "footprintShape": "T",
   "footprint": [
     [
-      -17.0,
-      -12.5
+      -18.0,
+      -14.0
     ],
     [
-      17.0,
-      -12.5
+      18.0,
+      -14.0
     ],
     [
-      17.0,
-      -1.0
+      18.0,
+      -1.12
     ],
     [
-      7.14,
-      -1.0
+      7.92,
+      -1.12
     ],
     [
-      7.14,
-      12.5
+      7.92,
+      14.0
     ],
     [
-      -7.14,
-      12.5
+      -7.92,
+      14.0
     ],
     [
-      -7.14,
-      -1.0
+      -7.92,
+      -1.12
     ],
     [
-      -17.0,
-      -1.0
+      -18.0,
+      -1.12
     ]
   ],
   "enterable": true,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified Plus Code R2FR+CXX; standalone library a short walk (~65m) ESE of University Building"
+  "notes": "OSM book icon & R2FR+CXX verified immediately east of University Building"
 }

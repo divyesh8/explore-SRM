@@ -1,43 +1,43 @@
 {
   "id": "campus-laundry",
-  "name": "Central Student Laundry Facility",
-  "shortName": "Central Laundry",
+  "name": "Vanga Laundry & Central Student Laundry",
+  "shortName": "Vanga Central Laundry",
   "zone": "Hostels",
   "category": "Facilities",
-  "lat": 12.823703,
-  "lon": 80.048782,
-  "x": 365.9,
-  "z": -8.2,
-  "width": 18.0,
-  "depth": 12.0,
-  "rotY": 0.1934,
+  "lat": 12.825279,
+  "lon": 80.049035,
+  "x": 524.8,
+  "z": -230.0,
+  "width": 20.0,
+  "depth": 14.0,
+  "rotY": -0.0,
   "floors": 2,
   "floorLabel": "G + 1 Automated Hostel Laundry",
   "height": 7.6,
-  "archPreset": "Small administrative facility",
+  "archPreset": "Small commercial shop",
   "archType": "modern_lab",
   "palette": "sandBlue",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -9.0,
-      -6.0
+      -10.0,
+      -7.0
     ],
     [
-      9.0,
-      -6.0
+      10.0,
+      -7.0
     ],
     [
-      9.0,
-      6.0
+      10.0,
+      7.0
     ],
     [
-      -9.0,
-      6.0
+      -10.0,
+      7.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Partially verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

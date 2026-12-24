@@ -4,13 +4,13 @@
   "shortName": "Senbagam Hostel (G+5)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.819689,
-  "lon": 80.045826,
-  "x": 134.9,
-  "z": 311.5,
+  "lat": 12.820369,
+  "lon": 80.04339,
+  "x": -87.9,
+  "z": 313.2,
   "width": 26.0,
-  "depth": 15.5,
-  "rotY": -3.0433,
+  "depth": 16.0,
+  "rotY": -0.0,
   "floors": 6,
   "floorLabel": "G + 5 Women's Hostel",
   "height": 21.0,
@@ -21,23 +21,23 @@
   "footprint": [
     [
       -13.0,
-      -7.75
+      -8.0
     ],
     [
       13.0,
-      -7.75
+      -8.0
     ],
     [
       13.0,
-      7.75
+      8.0
     ],
     [
       -13.0,
-      7.75
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

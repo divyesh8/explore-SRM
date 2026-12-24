@@ -4,15 +4,15 @@
   "shortName": "Manoranjitham Hostel (G+9)",
   "zone": "Hostels",
   "category": "Hostels",
-  "lat": 12.819533,
-  "lon": 80.044276,
-  "x": 13.8,
-  "z": 324.0,
-  "width": 28.0,
-  "depth": 16.5,
-  "rotY": -3.0433,
+  "lat": 12.821041,
+  "lon": 80.04628,
+  "x": 225.8,
+  "z": 238.8,
+  "width": 30.0,
+  "depth": 19.0,
+  "rotY": 3.1416,
   "floors": 10,
-  "floorLabel": "G + 9 Hostel",
+  "floorLabel": "G + 9 Hostel Tower",
   "height": 34.0,
   "archPreset": "Hostel",
   "archType": "hostel_tower",
@@ -20,32 +20,32 @@
   "footprintShape": "L",
   "footprint": [
     [
-      -14.0,
-      -8.25
+      -15.0,
+      -9.5
     ],
     [
-      14.0,
-      -8.25
+      15.0,
+      -9.5
     ],
     [
-      14.0,
-      -0.33
+      15.0,
+      -0.38
     ],
     [
-      -1.68,
-      -0.33
+      -1.8,
+      -0.38
     ],
     [
-      -1.68,
-      8.25
+      -1.8,
+      9.5
     ],
     [
-      -14.0,
-      8.25
+      -15.0,
+      9.5
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
   "notes": ""
 }

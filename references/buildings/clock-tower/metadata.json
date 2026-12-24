@@ -4,56 +4,56 @@
   "shortName": "Clock Tower",
   "zone": "Annexure II",
   "category": "Landmarks",
-  "lat": 12.823,
-  "lon": 80.0437,
-  "x": -31.3,
-  "z": 47.8,
-  "width": 13.0,
-  "depth": 13.0,
+  "lat": 12.8232,
+  "lon": 80.044826,
+  "x": 68.0,
+  "z": 0.0,
+  "width": 14.0,
+  "depth": 14.0,
   "rotY": 0.0,
   "floors": 1,
-  "floorLabel": "18m Four-Face Monumental Spire",
-  "height": 18.2,
-  "archPreset": "Small administrative facility",
+  "floorLabel": "18.5m Four-Face Monumental Spire",
+  "height": 18.5,
+  "archPreset": "Administrative building",
   "archType": "clock_tower",
   "palette": "clockCream",
   "footprintShape": "OCT",
   "footprint": [
     [
-      6.01,
-      2.49
+      6.47,
+      2.68
     ],
     [
-      2.49,
-      6.01
+      2.68,
+      6.47
     ],
     [
-      -2.49,
-      6.01
+      -2.68,
+      6.47
     ],
     [
-      -6.01,
-      2.49
+      -6.47,
+      2.68
     ],
     [
-      -6.01,
-      -2.49
+      -6.47,
+      -2.68
     ],
     [
-      -2.49,
-      -6.01
+      -2.68,
+      -6.47
     ],
     [
-      2.49,
-      -6.01
+      2.68,
+      -6.47
     ],
     [
-      6.01,
-      -2.49
+      6.47,
+      -2.68
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified Plus Code R2FV+5WG central roundabout monument"
+  "notes": "Central 4-way roundabout monument east of Java & south of Vendhar Square (R2FV+5WG)"
 }

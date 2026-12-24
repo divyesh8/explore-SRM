@@ -1,16 +1,16 @@
 {
   "id": "east-hostel-mess",
-  "name": "Meenakshi & Women's Hostel Mess",
-  "shortName": "Women's Hostel Mess",
+  "name": "Girls Hostel Central Mess & Vanga Laundry",
+  "shortName": "Girls Hostel Mess",
   "zone": "Hostels",
   "category": "Food & Cafeterias",
-  "lat": 12.820573,
-  "lon": 80.045148,
-  "x": 81.9,
-  "z": 241.1,
-  "width": 25.0,
-  "depth": 14.5,
-  "rotY": 2.3125,
+  "lat": 12.820369,
+  "lon": 80.042991,
+  "x": -131.2,
+  "z": 313.2,
+  "width": 26.0,
+  "depth": 16.0,
+  "rotY": -0.0,
   "floors": 2,
   "floorLabel": "G + 1 Women's Dining Hall",
   "height": 8.4,
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -12.5,
-      -7.25
+      -13.0,
+      -8.0
     ],
     [
-      12.5,
-      -7.25
+      13.0,
+      -8.0
     ],
     [
-      12.5,
-      7.25
+      13.0,
+      8.0
     ],
     [
-      -12.5,
-      7.25
+      -13.0,
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,
   "notes": ""
 }

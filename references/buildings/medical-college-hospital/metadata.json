@@ -4,72 +4,96 @@
   "shortName": "Medical College Hospital",
   "zone": "Medical & Facilities",
   "category": "Facilities",
-  "lat": 12.820415,
-  "lon": 80.048249,
-  "x": 324.2,
-  "z": 253.7,
-  "width": 56.0,
-  "depth": 32.0,
-  "rotY": -1.4243,
+  "lat": 12.820758,
+  "lon": 80.047795,
+  "x": 390.2,
+  "z": 270.2,
+  "width": 68.0,
+  "depth": 56.0,
+  "rotY": -1.5708,
   "floors": 7,
-  "floorLabel": "G + 6 Teaching Hospital Complex",
+  "floorLabel": "G + 6 Teaching Hospital (1,200 Beds)",
   "height": 26.5,
-  "archPreset": "Research building",
-  "archType": "hospital_wing",
+  "archPreset": "Hospital",
+  "archType": "crescent_hospital",
   "palette": "hospitalWhite",
-  "footprintShape": "H",
+  "footprintShape": "CRESCENT",
   "footprint": [
     [
-      -28.0,
-      -16.0
+      -30.29,
+      -12.71
     ],
     [
-      -12.32,
-      -16.0
+      -20.52,
+      -22.32
     ],
     [
-      -12.32,
-      -5.76
+      -6.63,
+      -27.46
     ],
     [
-      12.32,
-      -5.76
+      8.58,
+      -27.09
     ],
     [
-      12.32,
-      -16.0
+      22.08,
+      -21.29
     ],
     [
-      28.0,
-      -16.0
+      31.15,
+      -11.22
     ],
     [
-      28.0,
-      16.0
+      33.97,
+      1.1
     ],
     [
-      12.32,
-      16.0
+      29.99,
+      13.2
     ],
     [
-      12.32,
-      5.76
+      19.98,
+      22.65
     ],
     [
-      -12.32,
-      5.76
+      10.39,
+      11.78
     ],
     [
-      -12.32,
-      16.0
+      15.59,
+      6.86
     ],
     [
-      -28.0,
-      16.0
+      17.67,
+      0.57
+    ],
+    [
+      16.2,
+      -5.83
+    ],
+    [
+      11.48,
+      -11.07
+    ],
+    [
+      4.46,
+      -14.09
+    ],
+    [
+      -3.45,
+      -14.28
+    ],
+    [
+      -10.67,
+      -11.61
+    ],
+    [
+      -15.75,
+      -6.61
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Verified Plus Code R2CX+777 on southeastern healthcare campus"
+  "notes": "OSM Quadrant D & R2CX+777 verified curved crescent wing south of General Hospital"
 }

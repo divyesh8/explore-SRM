@@ -4,13 +4,13 @@
   "shortName": "B.Arch A Block (G+5)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826543,
-  "lon": 80.043825,
-  "x": -21.5,
-  "z": -234.4,
-  "width": 22.0,
-  "depth": 15.5,
-  "rotY": 0.0531,
+  "lat": 12.824402,
+  "lon": 80.043379,
+  "x": -89.1,
+  "z": -133.0,
+  "width": 24.0,
+  "depth": 16.0,
+  "rotY": 3.1416,
   "floors": 6,
   "floorLabel": "G + 5 (20,726 sq. ft.)",
   "height": 21.8,
@@ -20,24 +20,24 @@
   "footprintShape": "RECT",
   "footprint": [
     [
-      -11.0,
-      -7.75
+      -12.0,
+      -8.0
     ],
     [
-      11.0,
-      -7.75
+      12.0,
+      -8.0
     ],
     [
-      11.0,
-      7.75
+      12.0,
+      8.0
     ],
     [
-      -11.0,
-      7.75
+      -12.0,
+      8.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 20726,
-  "notes": "Official Annexure-I schedule: separate Architecture Block - A (G+5, 20,726 sq. ft.)"
+  "notes": ""
 }

@@ -113,7 +113,15 @@ export function useGameInput() {
       }
       if (e.code === 'KeyT' && !e.repeat) {
         st.toggleTopDownCamera();
-        if (store.getState().topDownCamera) releaseLock();
+        if (store.getState().inspectMode !== 'play') releaseLock();
+      }
+      if (e.code === 'KeyB' && !e.repeat) {
+        if (st.inspectMode === 'building') {
+          st.setInspectMode('play');
+        } else {
+          st.setInspectMode('building', st.currentZoneId ?? st.inspectBuildingId ?? 'university-building');
+          releaseLock();
+        }
       }
       if ((e.code === 'KeyH' || e.code === 'Digit1') && !e.repeat) triggerWaveEmote();
       if (e.code === 'KeyF' && !e.repeat) st.setSettings({ showFps: !st.settings.showFps });
@@ -163,7 +171,7 @@ export function useGameInput() {
     const onLockChange = () => {
       const st = store.getState();
       if (!document.pointerLockElement) {
-        if (!intentionalUnlock && st.screen === 'playing' && !st.paused && !st.sign && !st.dialogue && !st.topDownCamera) {
+        if (!intentionalUnlock && st.screen === 'playing' && !st.paused && !st.sign && !st.dialogue && st.inspectMode === 'play') {
           st.setPaused(true);
           lastAutoPause = performance.now();
         }

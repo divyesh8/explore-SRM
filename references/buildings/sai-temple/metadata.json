@@ -1,0 +1,59 @@
+{
+  "id": "sai-temple",
+  "name": "SRM Sri Sai Baba Temple",
+  "shortName": "Sai Temple",
+  "zone": "Transit & Frontage",
+  "category": "Facilities",
+  "lat": 12.824877,
+  "lon": 80.041032,
+  "x": -343.9,
+  "z": -185.5,
+  "width": 18.0,
+  "depth": 15.0,
+  "rotY": -1.7976,
+  "floors": 1,
+  "floorLabel": "Campus Sai Temple Shrine",
+  "height": 9.4,
+  "archPreset": "Administrative building",
+  "archType": "temple_gopuram",
+  "palette": "temple",
+  "footprintShape": "T",
+  "footprint": [
+    [
+      -9.0,
+      -7.5
+    ],
+    [
+      9.0,
+      -7.5
+    ],
+    [
+      9.0,
+      -0.6
+    ],
+    [
+      3.96,
+      -0.6
+    ],
+    [
+      3.96,
+      7.5
+    ],
+    [
+      -3.96,
+      7.5
+    ],
+    [
+      -3.96,
+      -0.6
+    ],
+    [
+      -9.0,
+      -0.6
+    ]
+  ],
+  "enterable": true,
+  "verificationStatus": "VERIFIED",
+  "officialSqFt": null,
+  "notes": "OSM Quadrant A verified NW north of SRM Hotel beside the 5 green outdoor sports courts"
+}

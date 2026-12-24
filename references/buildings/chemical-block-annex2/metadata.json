@@ -1,51 +1,51 @@
 {
   "id": "chemical-block-annex2",
-  "name": "Chemical Block (Annexure II)",
+  "name": "Chemical Engineering Block",
   "shortName": "Chemical Block (G+2)",
   "zone": "Annexure II",
   "category": "Academic Buildings",
-  "lat": 12.824044,
-  "lon": 80.040765,
-  "x": -260.6,
-  "z": -35.4,
-  "width": 28.0,
-  "depth": 18.0,
-  "rotY": 0.8902,
+  "lat": 12.824389,
+  "lon": 80.042029,
+  "x": -235.6,
+  "z": -131.5,
+  "width": 30.0,
+  "depth": 19.0,
+  "rotY": 3.1416,
   "floors": 3,
   "floorLabel": "G + 2 (17,252 sq. ft.)",
   "height": 11.6,
-  "archPreset": "Laboratory",
+  "archPreset": "Academic block",
   "archType": "academic_verandah",
   "palette": "sandTerracotta",
   "footprintShape": "L",
   "footprint": [
     [
-      -14.0,
-      -9.0
+      -15.0,
+      -9.5
     ],
     [
-      14.0,
-      -9.0
+      15.0,
+      -9.5
     ],
     [
-      14.0,
-      -0.36
+      15.0,
+      -0.38
     ],
     [
-      -1.68,
-      -0.36
+      -1.8,
+      -0.38
     ],
     [
-      -1.68,
-      9.0
+      -1.8,
+      9.5
     ],
     [
-      -14.0,
-      9.0
+      -15.0,
+      9.5
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "APPROXIMATE",
   "officialSqFt": 17252,
-  "notes": "Official schedule Annexure-II: G+2, 17,252.20 sq. ft."
+  "notes": ""
 }

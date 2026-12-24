@@ -4,13 +4,13 @@
   "shortName": "Mechanical B (G+3)",
   "zone": "Main Campus",
   "category": "Academic Buildings",
-  "lat": 12.820476,
-  "lon": 80.040917,
-  "x": -248.8,
-  "z": 248.8,
+  "lat": 12.821256,
+  "lon": 80.040146,
+  "x": -440.0,
+  "z": 215.1,
   "width": 33.0,
   "depth": 19.0,
-  "rotY": 0.3137,
+  "rotY": 2.5415,
   "floors": 4,
   "floorLabel": "G + 3 (29,201 sq. ft.)",
   "height": 15.2,
@@ -45,7 +45,7 @@
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 29201,
   "notes": ""
 }

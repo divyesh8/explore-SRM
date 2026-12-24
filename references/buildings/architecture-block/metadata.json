@@ -1,16 +1,16 @@
 {
   "id": "architecture-block",
-  "name": "School of Architecture (B.Arch Main Studio)",
-  "shortName": "B.Arch Block (G+5)",
+  "name": "School of Architecture (Main Studio)",
+  "shortName": "Architecture Block (G+5)",
   "zone": "Annexure I",
   "category": "Academic Buildings",
-  "lat": 12.826517,
-  "lon": 80.043255,
-  "x": -66.0,
-  "z": -232.3,
-  "width": 24.0,
-  "depth": 16.0,
-  "rotY": 0.0531,
+  "lat": 12.824384,
+  "lon": 80.043862,
+  "x": -36.7,
+  "z": -131.0,
+  "width": 30.0,
+  "depth": 20.0,
+  "rotY": 3.1416,
   "floors": 6,
   "floorLabel": "G + 5 (23,788 sq. ft.)",
   "height": 22.0,
@@ -20,32 +20,32 @@
   "footprintShape": "L",
   "footprint": [
     [
-      -12.0,
-      -8.0
+      -15.0,
+      -10.0
     ],
     [
-      12.0,
-      -8.0
+      15.0,
+      -10.0
     ],
     [
-      12.0,
-      -0.32
+      15.0,
+      -0.4
     ],
     [
-      -1.44,
-      -0.32
+      -1.8,
+      -0.4
     ],
     [
-      -1.44,
-      8.0
+      -1.8,
+      10.0
     ],
     [
-      -12.0,
-      8.0
+      -15.0,
+      10.0
     ]
   ],
   "enterable": false,
-  "verificationStatus": "Verified",
+  "verificationStatus": "VERIFIED",
   "officialSqFt": 23788,
-  "notes": "Official Annexure-I schedule: separate B.Arch building (G+5, 23,787.62 sq. ft.)"
+  "notes": "OSM Quadrant B verified directly north of MBA Block along SRM Auditorium Road"
 }
