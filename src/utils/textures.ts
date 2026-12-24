@@ -272,6 +272,78 @@ export function getRoadTexture(lanes: number, hasMedian: boolean, lengthRepeat: 
   return t;
 }
 
+/** Dedicated 3-lane + paved shoulder one-way National Highway 32 (GST Road) carriageway texture with directional arrows. */
+export function getHighwayCarriagewayTexture(direction: 'NE' | 'SW', lengthRepeat: number): THREE.Texture {
+  const key = `nh32:${direction}:${lengthRepeat}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const w = 512;
+  const h = 512;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d')!;
+  const asphalt = makeCanvas(256);
+  noiseFill(asphalt.getContext('2d')!, 256, '#393c42', 0.08, 17, 1.3);
+  ctx.drawImage(asphalt, 0, 0, w, 256);
+  ctx.drawImage(asphalt, 0, 256, w, 256);
+
+  // Outer paved shoulder (slightly lighter weathered asphalt on outer edge)
+  const shoulderW = 58;
+  const innerRight = direction === 'NE'; // NE carriageway is NW of median -> median is on its RIGHT (+X in local plane!)
+  const shoulderX = innerRight ? 0 : w - shoulderW;
+  const medianEdgeX = innerRight ? w - 12 : 6;
+  const outerLineX = innerRight ? shoulderW : w - shoulderW - 6;
+
+  ctx.fillStyle = 'rgba(120, 122, 126, 0.22)';
+  ctx.fillRect(shoulderX, 0, shoulderW, h);
+
+  // Solid yellow median-side edge line & solid white shoulder edge line
+  ctx.fillStyle = '#eab308';
+  ctx.fillRect(medianEdgeX, 0, 6, h);
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(outerLineX, 0, 6, h);
+
+  // 2 dashed white lane dividers separating 3 full highway traffic lanes
+  const driveStart = innerRight ? shoulderW + 6 : 12;
+  const driveW = w - shoulderW - 18;
+  const laneW = driveW / 3;
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.9)';
+  for (const li of [1, 2]) {
+    const lx = driveStart + li * laneW - 3;
+    for (let y = 12; y < h; y += 96) {
+      ctx.fillRect(lx, y, 6, 48);
+    }
+  }
+
+  // Painted white directional arrows in center of each of the 3 lanes
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+  for (let li = 0; li < 3; li++) {
+    const cx = driveStart + (li + 0.5) * laneW;
+    const cy = 256;
+    const sgn = direction === 'NE' ? -1 : 1; // -Y in UV points along +length of rotated carriageway
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + sgn * 48);
+    ctx.lineTo(cx - 18, cy + sgn * 10);
+    ctx.lineTo(cx - 7, cy + sgn * 10);
+    ctx.lineTo(cx - 7, cy - sgn * 42);
+    ctx.lineTo(cx + 7, cy - sgn * 42);
+    ctx.lineTo(cx + 7, cy + sgn * 10);
+    ctx.lineTo(cx + 18, cy + sgn * 10);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(1, lengthRepeat);
+  t.anisotropy = 8;
+  t.colorSpace = THREE.SRGBColorSpace;
+  cache.set(key, t);
+  return t;
+}
+
 /** Signboard texture with text. */
 export function makeSignTexture(lines: string[], opts: { bg?: string; fg?: string; accent?: string; w?: number; h?: number } = {}) {
   const w = opts.w ?? 1024;

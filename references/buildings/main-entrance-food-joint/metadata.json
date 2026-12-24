@@ -1,16 +1,16 @@
 {
   "id": "main-entrance-food-joint",
-  "name": "SRM University Canteen (Gate 4 / Entrance Food Joint)",
+  "name": "SRM Gate 4 Entrance Food Joint & Tea Stalls",
   "shortName": "Entrance Food Joint",
   "zone": "Transit & Frontage",
   "category": "Food & Cafeterias",
-  "lat": 12.82161,
-  "lon": 80.038573,
-  "x": -610.8,
-  "z": 175.9,
+  "lat": 12.821508,
+  "lon": 80.038577,
+  "x": -610.3,
+  "z": 187.2,
   "width": 24.0,
-  "depth": 14.0,
-  "rotY": -2.191,
+  "depth": 13.0,
+  "rotY": -2.1663,
   "floors": 1,
   "floorLabel": "Roadside Tiffin, Parotta & Juice Stalls",
   "height": 5.4,
@@ -21,31 +21,31 @@
   "footprint": [
     [
       -12.0,
-      -7.0
+      -6.5
     ],
     [
       12.0,
-      -7.0
+      -6.5
     ],
     [
       12.0,
-      -0.28
+      -0.26
     ],
     [
       -1.44,
-      -0.28
+      -0.26
     ],
     [
       -1.44,
-      7.0
+      6.5
     ],
     [
       -12.0,
-      7.0
+      6.5
     ]
   ],
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Student eatery strip opposite Potheri Station / Gate 4 side"
+  "notes": "Student eatery strip on NH Service Road right outside SRM Gate No. 4 opposite Potheri Station"
 }

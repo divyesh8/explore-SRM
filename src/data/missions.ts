@@ -9,9 +9,15 @@ export interface CampusMission {
 
 export const CAMPUS_MISSIONS: CampusMission[] = [
   {
+    id: 'm-potheri-overbridge-gate4',
+    title: 'Potheri Station → Overbridge → Gate 4',
+    description: 'Walk from Potheri Railway Station across the elevated NHAI Pedestrian Overbridge over 6-lane GST Road (NH32) and enter SRM Gate No. 4!',
+    targetLandmarkId: 'main-arch-gate',
+  },
+  {
     id: 'm-pink-gate-clock',
-    title: 'Pink Arch Gate to Clock Tower',
-    description: 'Walk from SRM Main Arch Gate along College Road past Hi-Tech & Main Block to the Clock Tower roundabout.',
+    title: 'Gate 4 to Clock Tower',
+    description: 'Walk from SRM Gate No. 4 / Arch Gate past SW Main Campus & University Building to the Clock Tower roundabout.',
     targetLandmarkId: 'clock-tower',
   },
   {

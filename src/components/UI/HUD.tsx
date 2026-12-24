@@ -3,7 +3,7 @@ import { worldToGeo } from '../../data/campusCoordinates';
 import { LANDMARKS } from '../../data/campusLandmarks';
 import { BUILDINGS } from '../../data/campusMap';
 import { CAMPUS_COLLECTIBLES, CAMPUS_MISSIONS, getDailyChallenges } from '../../data/missions';
-import { playerState, triggerWaveEmote } from '../../game/GameManager';
+import { playerState, triggerWaveEmote, cameraState } from '../../game/GameManager';
 import { isTouchDevice } from '../../game/input';
 import { releaseLock, requestLock } from '../../hooks/useGameInput';
 import { useGameStore } from '../../store/gameStore';
@@ -63,6 +63,8 @@ export function HUD() {
   const inspectBuildingId = useGameStore((s) => s.inspectBuildingId);
   const setInspectMode = useGameStore((s) => s.setInspectMode);
   const setInspectBuildingId = useGameStore((s) => s.setInspectBuildingId);
+  const debugLayers = useGameStore((s) => s.debugLayers);
+  const toggleDebugLayer = useGameStore((s) => s.toggleDebugLayer);
   const currentZoneId = useGameStore((s) => s.currentZoneId);
   const timeOfDay = useGameStore((s) => s.settings.timeOfDay);
   const showFps = useGameStore((s) => s.settings.showFps);
@@ -299,13 +301,67 @@ export function HUD() {
                 </div>
               )}
               {inspectMode === 'ortho' && (
-                <div className="mt-1 text-[9px] text-amber-200">
-                  Ortho Map Mode: WASD pan • Scroll zoom • T exit
+                <div className="mt-1.5 space-y-1">
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        cameraState.topDownCenter.set(-705, 245);
+                        cameraState.topDownHeight = 1650;
+                      }}
+                      className="flex-1 rounded border border-amber-400/50 bg-amber-400/15 px-1.5 py-0.5 text-[9.5px] font-bold text-amber-200 hover:bg-amber-400/25"
+                    >
+                      Station → NH32 → Gate 4
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        cameraState.topDownCenter.set(-140, 55);
+                        cameraState.topDownHeight = 6800;
+                      }}
+                      className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-200 hover:bg-white/15"
+                    >
+                      Full 1:1
+                    </button>
+                  </div>
+                  <div className="text-[9px] text-amber-200">
+                    Ortho Map: WASD pan • Scroll zoom • T exit
+                  </div>
                 </div>
               )}
-              <div className="mt-1 text-[9px] text-slate-400">
-                Cyan: Roads • Blue: Lakes • Yellow: Footprints • Green: Entrances
-              </div>
+              {alignmentDebug && (
+                <div className="mt-2 border-t border-white/10 pt-1.5">
+                  <div className="mb-1 text-[9px] font-bold text-cyan-300 uppercase">Debug Layers (11 Toggles)</div>
+                  <div className="flex flex-wrap gap-1">
+                    {([
+                      ['gstHighway', 'NH32'],
+                      ['railwayTracks', 'Tracks'],
+                      ['railwayStation', 'Station'],
+                      ['overbridge', 'FOB'],
+                      ['campusBoundary', 'Campus'],
+                      ['externalRoads', 'ExtRds'],
+                      ['externalBuildings', 'Potheri'],
+                      ['walls', 'Walls'],
+                      ['trees', 'Trees'],
+                      ['streetlights', 'Lights'],
+                      ['geoGrid', 'Grid'],
+                    ] as const).map(([key, lbl]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => toggleDebugLayer(key)}
+                        className={`rounded px-1.5 py-0.5 text-[9px] font-bold transition ${
+                          debugLayers[key]
+                            ? 'bg-cyan-400/30 text-cyan-100 ring-1 ring-cyan-400/60'
+                            : 'bg-white/5 text-slate-500 hover:text-slate-300'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

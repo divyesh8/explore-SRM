@@ -38,7 +38,7 @@ export interface RoadSegmentDef {
   median: boolean;
 }
 
-export const WORLD_BOUNDS: Rect = { x1: -860, z1: -480, x2: 920, z2: 650 };
+export const WORLD_BOUNDS: Rect = { x1: -1280, z1: -640, x2: 960, z2: 720 };
 
 export {
   CAMPUS_WALL_SEGMENTS,

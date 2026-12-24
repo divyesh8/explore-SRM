@@ -7,11 +7,14 @@ import {
   localToWorldXZ,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
-  RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
   WATER_POLYGONS,
 } from '../../data/campusMap';
+import { EXTERNAL_ROADS } from '../../data/external/externalRoads';
+import { GST_CARRIAGEWAYS, PEDESTRIAN_OVERBRIDGE } from '../../data/external/highways';
+import { RAILWAY_TRACKS } from '../../data/external/railways';
+import { EXTERNAL_BUILDINGS, EXTERNAL_WATER_POLYGONS } from '../../data/external/surroundings';
 import { LANDMARKS } from '../../data/campusLandmarks';
 import { cameraState, playerState } from '../../game/GameManager';
 import { useGameStore } from '../../store/gameStore';
@@ -84,8 +87,8 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
       ctx.fillStyle = '#1e2e21';
       ctx.fillRect(0, 0, SIZE, SIZE);
 
-      // Three custom OpenStreetMap lakes
-      for (const wp of WATER_POLYGONS) {
+      // All 4 custom OpenStreetMap lakes (3 campus + NW lake)
+      for (const wp of [...WATER_POLYGONS, ...EXTERNAL_WATER_POLYGONS]) {
         drawPoly(wp.points, '#1a587e', 'rgba(96,165,250,0.6)');
       }
 
@@ -116,15 +119,51 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
         drawOrientedBox(p.x, p.z, p.width, p.depth, p.rotY, '#383e47');
       }
 
-      // Diagonal railway corridor
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 2.2;
+      // 3 Electrified Railway Tracks
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(toX(RAILWAY_CORRIDOR[0][0]), toY(RAILWAY_CORRIDOR[0][1]));
-      ctx.lineTo(toX(RAILWAY_CORRIDOR[1][0]), toY(RAILWAY_CORRIDOR[1][1]));
-      ctx.stroke();
+      for (const tr of RAILWAY_TRACKS) {
+        ctx.beginPath();
+        tr.points.forEach(([rx, rz], idx) => {
+          if (idx === 0) ctx.moveTo(toX(rx), toY(rz));
+          else ctx.lineTo(toX(rx), toY(rz));
+        });
+        ctx.stroke();
+      }
       ctx.setLineDash([]);
+
+      // External Local Roads (Potheri Village & West Potheri)
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const er of EXTERNAL_ROADS) {
+        ctx.strokeStyle = '#5a6370';
+        ctx.lineWidth = Math.max(2, er.width * SCALE);
+        ctx.beginPath();
+        er.points.forEach(([rx, rz], idx) => {
+          if (idx === 0) ctx.moveTo(toX(rx), toY(rz));
+          else ctx.lineTo(toX(rx), toY(rz));
+        });
+        ctx.stroke();
+      }
+
+      // 6-Lane Divided GST Road / NH32 (Orange dual carriageway)
+      for (const cw of GST_CARRIAGEWAYS) {
+        ctx.strokeStyle = '#e07a52';
+        ctx.lineWidth = Math.max(3, cw.width * SCALE);
+        ctx.beginPath();
+        cw.points.forEach(([rx, rz], idx) => {
+          if (idx === 0) ctx.moveTo(toX(rx), toY(rz));
+          else ctx.lineTo(toX(rx), toY(rz));
+        });
+        ctx.stroke();
+      }
+
+      // External Surroundings Buildings
+      for (const eb of EXTERNAL_BUILDINGS) {
+        if (Math.hypot(eb.x - px, eb.z - pz) > 250) continue;
+        drawOrientedBox(eb.x, eb.z, eb.width, eb.depth, eb.rotY, '#475569');
+      }
 
       // True arbitrary-angle WGS84 road network
       ctx.lineCap = 'round';
@@ -152,7 +191,15 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
         ctx.fill();
       }
 
-      // Diagonal NW compound wall along GST Road
+      // NHAI Pedestrian Overbridge across 6-lane NH32
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 4.0;
+      ctx.beginPath();
+      ctx.moveTo(toX(PEDESTRIAN_OVERBRIDGE.nwLandingWorld[0]), toY(PEDESTRIAN_OVERBRIDGE.nwLandingWorld[1]));
+      ctx.lineTo(toX(PEDESTRIAN_OVERBRIDGE.seLandingWorld[0]), toY(PEDESTRIAN_OVERBRIDGE.seLandingWorld[1]));
+      ctx.stroke();
+
+      // Verified short SRM entrance frontage walls
       ctx.strokeStyle = '#f472b6';
       ctx.lineWidth = 2;
       for (const seg of CAMPUS_WALL_SEGMENTS) {

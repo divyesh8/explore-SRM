@@ -8,6 +8,34 @@ export type TimeOfDay = 'morning' | 'afternoon' | 'evening';
 export type CameraMode = 'third' | 'first';
 export type InspectCameraMode = 'play' | 'ortho' | 'building';
 
+export interface DebugLayers {
+  campusBoundary: boolean;
+  externalRoads: boolean;
+  gstHighway: boolean;
+  railwayTracks: boolean;
+  railwayStation: boolean;
+  overbridge: boolean;
+  walls: boolean;
+  trees: boolean;
+  streetlights: boolean;
+  externalBuildings: boolean;
+  geoGrid: boolean;
+}
+
+export const DEFAULT_DEBUG_LAYERS: DebugLayers = {
+  campusBoundary: true,
+  externalRoads: true,
+  gstHighway: true,
+  railwayTracks: true,
+  railwayStation: true,
+  overbridge: true,
+  walls: true,
+  trees: false,
+  streetlights: false,
+  externalBuildings: true,
+  geoGrid: true,
+};
+
 /* --- Part 4: Full Character Studio Types --- */
 export type FacePreset = 'classic' | 'sharp' | 'soft' | 'round';
 export type EyeShape = 'almond' | 'round' | 'hooded' | 'upturned';
@@ -112,6 +140,7 @@ interface GameState {
   topDownCamera: boolean;
   inspectMode: InspectCameraMode;
   inspectBuildingId: string | null;
+  debugLayers: DebugLayers;
 
   currentZone: string | null;
   currentZoneId: string | null;
@@ -146,6 +175,7 @@ interface GameState {
   toggleTopDownCamera: () => void;
   setInspectMode: (mode: InspectCameraMode, buildingId?: string | null) => void;
   setInspectBuildingId: (id: string | null) => void;
+  toggleDebugLayer: (layer: keyof DebugLayers) => void;
   setZone: (zone: string | null, sub?: string | null, id?: string | null) => void;
   setPrompt: (p: string | null) => void;
   setSign: (s: SignContent | null) => void;
@@ -250,6 +280,7 @@ export const useGameStore = create<GameState>()(
       topDownCamera: false,
       inspectMode: 'play',
       inspectBuildingId: 'university-building',
+      debugLayers: { ...DEFAULT_DEBUG_LAYERS },
       currentZone: null,
       currentZoneId: null,
       currentZoneSub: null,
@@ -339,6 +370,8 @@ export const useGameStore = create<GameState>()(
           inspectBuildingId: buildingId !== undefined ? buildingId : st.inspectBuildingId ?? 'university-building',
         })),
       setInspectBuildingId: (inspectBuildingId) => set({ inspectBuildingId }),
+      toggleDebugLayer: (layer) =>
+        set((st) => ({ debugLayers: { ...st.debugLayers, [layer]: !st.debugLayers[layer] } })),
       setZone: (currentZone, sub = null, id = null) => {
         const st = get();
         if (st.currentZone !== currentZone || st.currentZoneSub !== sub || st.currentZoneId !== id) {

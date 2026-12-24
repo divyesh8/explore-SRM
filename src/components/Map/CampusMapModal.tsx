@@ -10,12 +10,15 @@ import {
   localToWorldXZ,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
-  RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
   WATER_POLYGONS,
   WORLD_BOUNDS,
 } from '../../data/campusMap';
+import { EXTERNAL_ROADS } from '../../data/external/externalRoads';
+import { GST_CARRIAGEWAYS, PEDESTRIAN_OVERBRIDGE } from '../../data/external/highways';
+import { RAILWAY_TRACKS } from '../../data/external/railways';
+import { EXTERNAL_BUILDINGS, EXTERNAL_WATER_POLYGONS } from '../../data/external/surroundings';
 import { playerState, SPAWN_POSITION, SPAWN_YAW } from '../../game/GameManager';
 import { requestLock } from '../../hooks/useGameInput';
 import { useGameStore } from '../../store/gameStore';
@@ -216,19 +219,20 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
           >
             <rect x={WORLD_BOUNDS.x1} y={WORLD_BOUNDS.z1} width={baseW} height={baseH} fill="#1d2d21" />
 
-            {/* Diagonal Chennai-Chengalpattu Suburban Railway Track */}
-            <line
-              x1={RAILWAY_CORRIDOR[0][0]}
-              y1={RAILWAY_CORRIDOR[0][1]}
-              x2={RAILWAY_CORRIDOR[1][0]}
-              y2={RAILWAY_CORRIDOR[1][1]}
-              stroke="#94a3b8"
-              strokeWidth={3.2}
-              strokeDasharray="7 4"
-            />
+            {/* 3 Parallel Electrified Broad-Gauge Railway Tracks (Chennai Beach <-> Chengalpattu) */}
+            {RAILWAY_TRACKS.map((tr) => (
+              <polyline
+                key={tr.id}
+                points={tr.points.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                fill="none"
+                stroke="#cbd5e1"
+                strokeWidth={2.0}
+                strokeDasharray="6 4"
+              />
+            ))}
 
-            {/* Three Iconic OpenStreetMap Water Bodies (Western Lake, Southern Potheri Lake & Eastern Lake) */}
-            {WATER_POLYGONS.map((wp) => {
+            {/* All 4 OpenStreetMap Water Bodies (3 Campus Lakes + Unnamed NW Lake) */}
+            {[...WATER_POLYGONS, ...EXTERNAL_WATER_POLYGONS].map((wp) => {
               const wcx = wp.points.reduce((a, p) => a + p[0], 0) / wp.points.length;
               const wcz = wp.points.reduce((a, p) => a + p[1], 0) / wp.points.length;
               return (
@@ -253,6 +257,43 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
                 </g>
               );
             })}
+
+            {/* External Local Roads (Potheri Village, Abode Valley, West Potheri) */}
+            {EXTERNAL_ROADS.map((er) => (
+              <polyline
+                key={er.id}
+                points={er.points.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                fill="none"
+                stroke="#5b6472"
+                strokeWidth={er.width}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            ))}
+
+            {/* 6-Lane Divided GST Road / National Highway 32 (Orange Dual Carriageway matching OSM!) */}
+            {GST_CARRIAGEWAYS.map((cw) => (
+              <polyline
+                key={cw.id}
+                points={cw.points.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                fill="none"
+                stroke="#e07a52"
+                strokeWidth={cw.width}
+                strokeLinecap="round"
+              />
+            ))}
+
+            {/* External Potheri Village, Abode Valley, West Potheri & Estancia/Zoho Surroundings */}
+            {EXTERNAL_BUILDINGS.map((eb) => (
+              <polygon
+                key={eb.id}
+                points={orientedBoxPoints(eb.x, eb.z, eb.width, eb.depth, eb.rotY)}
+                fill="#475569"
+                stroke="#1e293b"
+                strokeWidth={1.0}
+                opacity={0.85}
+              />
+            ))}
 
             {/* Oriented Green Zones, North Terracotta Stadium, Campus Park & South Sports Field */}
             {ORIENTED_GREEN_ZONES.map((g) => (
@@ -329,7 +370,45 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
               </g>
             ))}
 
-            {/* Diagonal NW Campus Boundary Wall along GST Road */}
+            {/* NHAI Elevated Pedestrian Overbridge (FOB) across 6-Lane NH32 + Footpaths */}
+            <g>
+              <polyline
+                points={PEDESTRIAN_OVERBRIDGE.stationAccessPath.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                fill="none"
+                stroke="#22d3ee"
+                strokeWidth={4.2}
+                strokeLinecap="round"
+              />
+              <polyline
+                points={PEDESTRIAN_OVERBRIDGE.gate4AccessPath.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                fill="none"
+                stroke="#22d3ee"
+                strokeWidth={4.2}
+                strokeLinecap="round"
+              />
+              <line
+                x1={PEDESTRIAN_OVERBRIDGE.nwLandingWorld[0]}
+                y1={PEDESTRIAN_OVERBRIDGE.nwLandingWorld[1]}
+                x2={PEDESTRIAN_OVERBRIDGE.seLandingWorld[0]}
+                y2={PEDESTRIAN_OVERBRIDGE.seLandingWorld[1]}
+                stroke="#fde047"
+                strokeWidth={6.5}
+                strokeLinecap="round"
+              />
+              <text
+                x={PEDESTRIAN_OVERBRIDGE.centerX}
+                y={PEDESTRIAN_OVERBRIDGE.centerZ - 12}
+                textAnchor="middle"
+                fill="#fde047"
+                fontSize={8.5}
+                fontWeight={800}
+                style={{ paintOrder: 'stroke', stroke: '#0b1220', strokeWidth: '2.5px' }}
+              >
+                NH32 Pedestrian Overbridge
+              </text>
+            </g>
+
+            {/* Verified Short SRM Entrance Frontage Walls */}
             {CAMPUS_WALL_SEGMENTS.map((seg, idx) => (
               <polyline
                 key={idx}
@@ -418,7 +497,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
               </div>
               <iframe
                 title="OpenStreetMap SRM KTR Reference"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=80.0365%2C12.8182%2C80.0525%2C12.8280&layer=mapnik"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=80.0320%2C12.8165%2C80.0535%2C12.8295&layer=mapnik"
                 className="min-h-0 w-full flex-1 border-0 bg-slate-800"
                 loading="lazy"
               />
@@ -538,7 +617,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             }}
             className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
           >
-            Spawn at Pink Arch Gate
+            Spawn at Potheri Station
           </button>
           <button
             type="button"

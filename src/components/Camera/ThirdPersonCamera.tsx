@@ -34,14 +34,14 @@ export function ThirdPersonCamera() {
 
   useEffect(() => {
     if (inspectMode === 'ortho') {
-      // Narrow 12° telephoto nadir view covers the full 1:1 1.8km x 1.1km campus without perspective distortion
+      // Narrow 12° telephoto nadir view covers Potheri Station + 6-lane NH32 + full 1:1 SRM KTR campus
       camera.fov = 12;
       camera.near = 400;
-      camera.far = 9000;
+      camera.far = 11500;
       camera.up.set(0, 0, -1); // True North (-Z) is UP on screen!
       camera.updateProjectionMatrix();
-      cameraState.topDownHeight = 5600;
-      cameraState.topDownCenter.set(20, 35);
+      cameraState.topDownHeight = 6800;
+      cameraState.topDownCenter.set(-140, 55);
     } else if (inspectMode === 'building') {
       camera.fov = 45;
       camera.near = 0.25;
@@ -77,14 +77,14 @@ export function ThirdPersonCamera() {
         if (input.left) cameraState.topDownCenter.x -= panSpeed * dt;
         if (input.right) cameraState.topDownCenter.x += panSpeed * dt;
         if (input.zoomDelta !== 0) {
-          cameraState.topDownHeight = Math.max(900, Math.min(7600, cameraState.topDownHeight + input.zoomDelta * 3.5));
+          cameraState.topDownHeight = Math.max(900, Math.min(9200, cameraState.topDownHeight + input.zoomDelta * 3.8));
           input.zoomDelta = 0;
         }
         input.lookDX = 0;
         input.lookDY = 0;
       }
-      cameraState.topDownCenter.x = Math.max(-820, Math.min(860, cameraState.topDownCenter.x));
-      cameraState.topDownCenter.y = Math.max(-460, Math.min(620, cameraState.topDownCenter.y));
+      cameraState.topDownCenter.x = Math.max(-1220, Math.min(920, cameraState.topDownCenter.x));
+      cameraState.topDownCenter.y = Math.max(-620, Math.min(700, cameraState.topDownCenter.y));
       camera.up.set(0, 0, -1);
       camera.position.set(cameraState.topDownCenter.x, cameraState.topDownHeight, cameraState.topDownCenter.y);
       camera.lookAt(cameraState.topDownCenter.x, 0, cameraState.topDownCenter.y);

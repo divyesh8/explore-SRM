@@ -9,8 +9,8 @@ import { Player } from '../components/Character/Player';
 import { AlignmentDebugOverlay } from '../components/Environment/AlignmentDebugOverlay';
 import { CampusProps } from '../components/Environment/CampusProps';
 import { CampusTraffic } from '../components/Environment/CampusTraffic';
+import { ExternalEnvironment } from '../components/Environment/ExternalEnvironment';
 import { GroundAndRoads } from '../components/Environment/GroundAndRoads';
-import { MainGateAndWall } from '../components/Environment/MainGateAndWall';
 import { SkyAndLighting } from '../components/Environment/SkyAndLighting';
 import { Vegetation } from '../components/Environment/Vegetation';
 import { CampusCollectibles } from '../components/Interactions/CampusCollectibles';
@@ -88,13 +88,13 @@ export function CampusScene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.04,
         }}
-        camera={{ fov: 60, near: 0.08, far: 3000, position: [SPAWN_POSITION.x - 6, 3.2, SPAWN_POSITION.z] }}
+        camera={{ fov: 60, near: 0.08, far: 3200, position: [SPAWN_POSITION.x - 6, 3.2, SPAWN_POSITION.z] }}
       >
         <Suspense fallback={null}>
           <SkyAndLighting followPlayer />
           <Physics gravity={[0, -24, 0]} timeStep="vary" paused={paused}>
             <GroundAndRoads />
-            <MainGateAndWall />
+            <ExternalEnvironment />
             {/* Stage 0+: All 96 distance-streamed 1:1 OSM campus structures */}
             <SRMCampusBuildings />
             {/* Stage 1+: Instanced Palms (terracotta planters), Shade Trees & Red Gulmohars */}

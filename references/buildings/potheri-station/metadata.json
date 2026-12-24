@@ -1,43 +1,43 @@
 {
   "id": "potheri-station",
   "name": "Potheri Suburban Railway Station (POTI)",
-  "shortName": "Potheri Station",
+  "shortName": "Potheri Railway Station",
   "zone": "Transit & Frontage",
   "category": "Transport",
-  "lat": 12.821121,
-  "lon": 80.037498,
-  "x": -727.5,
-  "z": 230.0,
-  "width": 94.0,
-  "depth": 22.0,
-  "rotY": 0.9583,
+  "lat": 12.820741,
+  "lon": 80.036876,
+  "x": -795.0,
+  "z": 272.0,
+  "width": 148.0,
+  "depth": 26.0,
+  "rotY": 0.9669,
   "floors": 2,
-  "floorLabel": "Platforms 1 & 2 + Blue Steel FOB",
-  "height": 9.6,
+  "floorLabel": "3 Platforms \u2022 3 Electrified Tracks \u2022 Track Footbridge",
+  "height": 10.2,
   "archPreset": "Administrative building",
   "archType": "railway_station",
   "palette": "station",
   "footprintShape": "RECT",
   "footprint": [
     [
-      -47.0,
-      -11.0
+      -74.0,
+      -13.0
     ],
     [
-      47.0,
-      -11.0
+      74.0,
+      -13.0
     ],
     [
-      47.0,
-      11.0
+      74.0,
+      13.0
     ],
     [
-      -47.0,
-      11.0
+      -74.0,
+      13.0
     ]
   ],
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "OSM Zoom-17 verified SW on Chennai-Chengalpattu rail across NH32"
+  "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB"
 }

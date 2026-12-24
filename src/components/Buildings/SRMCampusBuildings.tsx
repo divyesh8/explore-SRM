@@ -199,7 +199,7 @@ export function SRMCampusBuildings({
   const genHosp = BUILDINGS.find((b) => b.id === 'srm-general-hospital');
   const campusPark = ORIENTED_GREEN_ZONES.find((g) => g.id === 'campus-park');
 
-  const potheriSign = getLocalWorld('potheri-station', -6, 0.95, 11.2, 0);
+  const potheriSign = getLocalWorld('potheri-station', -13, 0.96, 14.5, 0);
   const vendharSign = getLocalWorld('vendhar-square', 0, 0.25, -5.5, 0);
   const museumSign = getLocalWorld('vendhar-museum', 0, 0.48, 8.5, 0);
   const javaSign = getLocalWorld('java-food-court', 0, 0.28, -7.2, 0);
@@ -243,7 +243,7 @@ export function SRMCampusBuildings({
             width={18.8}
             height={1.45}
             bg="#a33355"
-            lines={['SRM INSTITUTE OF SCIENCE AND TECHNOLOGY', 'KATTANKULATHUR CAMPUS  •  LEARN • LEAP • LEAD']}
+            lines={['SRM INSTITUTE OF SCIENCE AND TECHNOLOGY', 'GATE NO. 4 / MAIN ARCH GATE  •  KATTANKULATHUR']}
           />
           <SignBanner
             position={[1.35, 8.9, 0]}
@@ -251,7 +251,7 @@ export function SRMCampusBuildings({
             width={18.8}
             height={1.45}
             bg="#a33355"
-            lines={['SRMIST KATTANKULATHUR', 'THANK YOU FOR VISITING']}
+            lines={['SRMIST KATTANKULATHUR', 'POTHERI OVERBRIDGE  •  GST ROAD (NH 32)']}
           />
         </group>
       )}

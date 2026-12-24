@@ -49,62 +49,62 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
   {
     "id": "potheri-station",
     "name": "Potheri Suburban Railway Station (POTI)",
-    "shortName": "Potheri Station",
+    "shortName": "Potheri Railway Station",
     "zone": "Transit & Frontage",
     "category": "Transport",
-    "lat": 12.821121,
-    "lon": 80.037498,
-    "x": -727.5,
-    "z": 230.0,
-    "width": 94.0,
-    "depth": 22.0,
-    "rotY": 0.9583,
+    "lat": 12.820741,
+    "lon": 80.036876,
+    "x": -795.0,
+    "z": 272.0,
+    "width": 148.0,
+    "depth": 26.0,
+    "rotY": 0.9669,
     "floors": 2,
-    "floorLabel": "Platforms 1 & 2 + Blue Steel FOB",
-    "height": 9.6,
+    "floorLabel": "3 Platforms \u2022 3 Electrified Tracks \u2022 Track Footbridge",
+    "height": 10.2,
     "archPreset": "Administrative building",
     "archType": "railway_station",
     "palette": "station",
     "footprintShape": "RECT",
     "footprint": [
       [
-        -47.0,
-        -11.0
+        -74.0,
+        -13.0
       ],
       [
-        47.0,
-        -11.0
+        74.0,
+        -13.0
       ],
       [
-        47.0,
-        11.0
+        74.0,
+        13.0
       ],
       [
-        -47.0,
-        11.0
+        -74.0,
+        13.0
       ]
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "OSM Zoom-17 verified SW on Chennai-Chengalpattu rail across NH32",
+    "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB",
     "glb": "/models/buildings/potheri-station.glb"
   },
   {
     "id": "main-arch-gate",
-    "name": "SRM Main Arch Gate (Pink & White Gateway)",
-    "shortName": "SRM Main Arch Gate",
+    "name": "SRM Gate No. 4 / Main Arch Gate (Potheri Entrance)",
+    "shortName": "SRM Gate No. 4 / Arch Gate",
     "zone": "Transit & Frontage",
     "category": "Landmarks",
-    "lat": 12.821223,
-    "lon": 80.038386,
-    "x": -631.1,
-    "z": 218.7,
+    "lat": 12.821073,
+    "lon": 80.038475,
+    "x": -621.4,
+    "z": 235.3,
     "width": 10.0,
     "depth": 28.0,
-    "rotY": -0.5743,
+    "rotY": -0.4019,
     "floors": 1,
-    "floorLabel": "Monumental Pink & White Archway",
+    "floorLabel": "Monumental Pink & White Gateway (Overbridge Landing)",
     "height": 11.5,
     "archPreset": "Administrative building",
     "archType": "pink_arch_gate",
@@ -131,13 +131,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "Primary spawn gateway off NH32 facing SW Main Campus & Potheri Station",
+    "notes": "Primary Gate No. 4 / Arch Gate campus entrance connected to Potheri Station via NHAI Pedestrian Overbridge across NH32",
     "glb": "/models/buildings/main-arch-gate.glb"
   },
   {
     "id": "gate-4-out-gate",
-    "name": "SRM Gate No. 4 / Out Gate Entrance",
-    "shortName": "Gate No. 4 / Out Gate",
+    "name": "SRM Out Gate (University Building Entrance)",
+    "shortName": "SRM Out Gate (UB)",
     "zone": "Transit & Frontage",
     "category": "Landmarks",
     "lat": 12.8232,
@@ -148,7 +148,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "depth": 24.0,
     "rotY": 0.0,
     "floors": 1,
-    "floorLabel": "West Central Campus Gateway (SRM Out Gate)",
+    "floorLabel": "West Central Campus Gateway (SRM Out Gate Bus Stop)",
     "height": 9.2,
     "archPreset": "Administrative building",
     "archType": "pink_arch_gate",
@@ -175,7 +175,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "OSM verified SRM Out Gate Bus Stop entrance on Main Central Avenue east of West Triangular Lake",
+    "notes": "OSM node/14191104724 verified SRM Out Gate on Main Central Avenue directly west of University Building",
     "glb": "/models/buildings/gate-4-out-gate.glb"
   },
   {
@@ -184,13 +184,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "Police Outpost",
     "zone": "Main Campus",
     "category": "Facilities",
-    "lat": 12.820927,
-    "lon": 80.038568,
-    "x": -611.3,
-    "z": 251.5,
+    "lat": 12.820842,
+    "lon": 80.038635,
+    "x": -604.0,
+    "z": 260.9,
     "width": 10.0,
     "depth": 8.5,
-    "rotY": 2.5673,
+    "rotY": 2.7397,
     "floors": 1,
     "floorLabel": "Ground (880 sq. ft.)",
     "height": 4.2,
@@ -224,17 +224,17 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
   },
   {
     "id": "main-entrance-food-joint",
-    "name": "SRM University Canteen (Gate 4 / Entrance Food Joint)",
+    "name": "SRM Gate 4 Entrance Food Joint & Tea Stalls",
     "shortName": "Entrance Food Joint",
     "zone": "Transit & Frontage",
     "category": "Food & Cafeterias",
-    "lat": 12.82161,
-    "lon": 80.038573,
-    "x": -610.8,
-    "z": 175.9,
+    "lat": 12.821508,
+    "lon": 80.038577,
+    "x": -610.3,
+    "z": 187.2,
     "width": 24.0,
-    "depth": 14.0,
-    "rotY": -2.191,
+    "depth": 13.0,
+    "rotY": -2.1663,
     "floors": 1,
     "floorLabel": "Roadside Tiffin, Parotta & Juice Stalls",
     "height": 5.4,
@@ -245,33 +245,33 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "footprint": [
       [
         -12.0,
-        -7.0
+        -6.5
       ],
       [
         12.0,
-        -7.0
+        -6.5
       ],
       [
         12.0,
-        -0.28
+        -0.26
       ],
       [
         -1.44,
-        -0.28
+        -0.26
       ],
       [
         -1.44,
-        7.0
+        6.5
       ],
       [
         -12.0,
-        7.0
+        6.5
       ]
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "Student eatery strip opposite Potheri Station / Gate 4 side",
+    "notes": "Student eatery strip on NH Service Road right outside SRM Gate No. 4 opposite Potheri Station",
     "glb": "/models/buildings/main-entrance-food-joint.glb"
   },
   {
@@ -280,13 +280,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "Durga Sami Market",
     "zone": "Transit & Frontage",
     "category": "Facilities",
-    "lat": 12.820176,
-    "lon": 80.037564,
-    "x": -720.3,
-    "z": 334.5,
+    "lat": 12.82053,
+    "lon": 80.037889,
+    "x": -685.0,
+    "z": 295.4,
     "width": 28.0,
     "depth": 14.0,
-    "rotY": -2.1833,
+    "rotY": -2.193,
     "floors": 2,
     "floorLabel": "G + 1 Stationery, Xerox & General Shops",
     "height": 7.6,

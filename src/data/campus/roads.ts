@@ -44,66 +44,82 @@ export interface OrientedZoneBox {
 }
 export const ROAD_CENTRELINES: RoadCentreline[] = [
   {
-    "id": "gst-highway",
-    "name": "Grand Southern Trunk Road (NH32)",
-    "width": 18.0,
-    "median": true,
-    "kind": "arterial",
+    "id": "nh-service-road",
+    "name": "NH32 Service Road (Potheri \u2013 SRM Frontage)",
+    "width": 8.0,
+    "median": false,
+    "kind": "primary",
     "points": [
       [
-        -790.0,
-        385.0
+        -965.0,
+        520.0
       ],
       [
-        -660.0,
-        200.0
+        -879.0,
+        444.0
       ],
       [
-        -560.0,
-        60.0
+        -726.0,
+        320.0
+      ],
+      [
+        -655.0,
+        221.0
+      ],
+      [
+        -531.0,
+        38.0
       ],
       [
         -360.0,
         -220.0
       ],
       [
-        -210.0,
-        -430.0
+        -185.0,
+        -472.0
       ]
     ],
     "geoPoints": [
       [
-        12.81972,
-        80.036922
+        12.8185,
+        80.03531
       ],
       [
-        12.821392,
-        80.038119
+        12.819187,
+        80.036102
       ],
       [
-        12.822658,
-        80.039041
+        12.820307,
+        80.037511
+      ],
+      [
+        12.821202,
+        80.038166
+      ],
+      [
+        12.822857,
+        80.039308
       ],
       [
         12.825189,
         80.040883
       ],
       [
-        12.827087,
-        80.042265
+        12.827466,
+        80.042496
       ]
     ]
   },
   {
     "id": "arch-gate-avenue",
-    "name": "SRM Main Arch Gate Road",
+    "name": "SRM Gate No. 4 / Main Arch Gate Road",
     "width": 13.0,
     "median": true,
     "kind": "primary",
     "points": [
       [
-        -660.0,
-        200.0
+        -655.0,
+        221.0
       ],
       [
         -575.0,
@@ -112,8 +128,8 @@ export const ROAD_CENTRELINES: RoadCentreline[] = [
     ],
     "geoPoints": [
       [
-        12.821392,
-        80.038119
+        12.821202,
+        80.038166
       ],
       [
         12.820895,
@@ -998,47 +1014,43 @@ export const ROUNDABOUTS: RoundaboutDef[] = [
 export const CAMPUS_WALL_SEGMENTS: [number, number][][] = [
   [
     [
-      -770,
-      395
+      -646,
+      260
     ],
     [
-      -668,
-      245
+      -634,
+      244
     ]
   ],
   [
     [
-      -624,
-      184
+      -616,
+      212
     ],
     [
-      -540,
-      68
-    ],
-    [
-      -392,
-      -142
+      -598,
+      186
     ]
   ],
   [
     [
-      -342,
-      -214
+      -374,
+      -198
     ],
     [
-      -192,
-      -422
+      -348,
+      -236
     ]
   ]
 ];
 export const RAILWAY_CORRIDOR: [number, number][] = [
   [
-    -825,
-    362
+    -1088,
+    654
   ],
   [
-    -245,
-    -455
+    -203,
+    -585
   ]
 ];
 export const WATER_POLYGONS: WaterPolygonDef[] = [

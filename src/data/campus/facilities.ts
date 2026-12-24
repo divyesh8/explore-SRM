@@ -4,45 +4,45 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
   {
     "id": "potheri-station",
     "name": "Potheri Suburban Railway Station (POTI)",
-    "shortName": "Potheri Station",
+    "shortName": "Potheri Railway Station",
     "zone": "Transit & Frontage",
     "category": "Transport",
-    "lat": 12.821121,
-    "lon": 80.037498,
-    "x": -727.5,
-    "z": 230.0,
-    "width": 94.0,
-    "depth": 22.0,
-    "rotY": 0.9583,
+    "lat": 12.820741,
+    "lon": 80.036876,
+    "x": -795.0,
+    "z": 272.0,
+    "width": 148.0,
+    "depth": 26.0,
+    "rotY": 0.9669,
     "floors": 2,
-    "floorLabel": "Platforms 1 & 2 + Blue Steel FOB",
-    "height": 9.6,
+    "floorLabel": "3 Platforms \u2022 3 Electrified Tracks \u2022 Track Footbridge",
+    "height": 10.2,
     "archPreset": "Administrative building",
     "archType": "railway_station",
     "palette": "station",
     "footprintShape": "RECT",
     "footprint": [
       [
-        -47.0,
-        -11.0
+        -74.0,
+        -13.0
       ],
       [
-        47.0,
-        -11.0
+        74.0,
+        -13.0
       ],
       [
-        47.0,
-        11.0
+        74.0,
+        13.0
       ],
       [
-        -47.0,
-        11.0
+        -74.0,
+        13.0
       ]
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "OSM Zoom-17 verified SW on Chennai-Chengalpattu rail across NH32",
+    "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB",
     "glb": "/models/buildings/potheri-station.glb"
   },
   {
@@ -51,13 +51,13 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
     "shortName": "Police Outpost",
     "zone": "Main Campus",
     "category": "Facilities",
-    "lat": 12.820927,
-    "lon": 80.038568,
-    "x": -611.3,
-    "z": 251.5,
+    "lat": 12.820842,
+    "lon": 80.038635,
+    "x": -604.0,
+    "z": 260.9,
     "width": 10.0,
     "depth": 8.5,
-    "rotY": 2.5673,
+    "rotY": 2.7397,
     "floors": 1,
     "floorLabel": "Ground (880 sq. ft.)",
     "height": 4.2,
@@ -95,13 +95,13 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
     "shortName": "Durga Sami Market",
     "zone": "Transit & Frontage",
     "category": "Facilities",
-    "lat": 12.820176,
-    "lon": 80.037564,
-    "x": -720.3,
-    "z": 334.5,
+    "lat": 12.82053,
+    "lon": 80.037889,
+    "x": -685.0,
+    "z": 295.4,
     "width": 28.0,
     "depth": 14.0,
-    "rotY": -2.1833,
+    "rotY": -2.193,
     "floors": 2,
     "floorLabel": "G + 1 Stationery, Xerox & General Shops",
     "height": 7.6,

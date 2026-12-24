@@ -4,15 +4,22 @@ import * as THREE from 'three';
 import { CAMPUS_GEO_ANCHOR, worldToGeo } from '../../data/campusCoordinates';
 import {
   BUILDINGS,
-  CAMPUS_WALL_SEGMENTS,
   localToWorldXZ,
-  RAILWAY_CORRIDOR,
   ROAD_CENTRELINES,
   ROUNDABOUTS,
   WATER_POLYGONS,
   WORLD_BOUNDS,
 } from '../../data/campusMap';
+import { EXTERNAL_ROADS } from '../../data/external/externalRoads';
+import { GST_CARRIAGEWAYS, GST_HIGHWAY_CENTERLINE, PEDESTRIAN_OVERBRIDGE } from '../../data/external/highways';
+import { RAILWAY_TRACKS } from '../../data/external/railways';
+import { POTHERI_STATION } from '../../data/external/station';
+import { STREETLIGHTS } from '../../data/external/streetlights';
+import { EXTERNAL_BUILDINGS, EXTERNAL_WATER_POLYGONS } from '../../data/external/surroundings';
+import { buildCuratedVegetation } from '../../data/external/vegetation';
+import { EXTERNAL_WALLS } from '../../data/external/walls';
 import { playerState } from '../../game/GameManager';
+import { useGameStore } from '../../store/gameStore';
 
 function makeBadgeTexture(line1: string, line2: string, border = '#facc15') {
   const c = document.createElement('canvas');
@@ -25,13 +32,13 @@ function makeBadgeTexture(line1: string, line2: string, border = '#facc15') {
   ctx.lineWidth = 5;
   ctx.strokeRect(4, 4, 504, 120);
   ctx.fillStyle = '#fef08a';
-  ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
+  ctx.font = 'bold 32px "Segoe UI", Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(line1.slice(0, 28), 256, 44);
+  ctx.fillText(line1.slice(0, 30), 256, 44);
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = '600 24px Consolas, monospace';
-  ctx.fillText(line2.slice(0, 36), 256, 88);
+  ctx.font = '600 23px Consolas, monospace';
+  ctx.fillText(line2.slice(0, 38), 256, 88);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -45,7 +52,7 @@ function makeTextPlane(text: string, bg: string, fg: string) {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 256, 96);
   ctx.fillStyle = fg;
-  ctx.font = 'bold 42px Consolas, monospace';
+  ctx.font = 'bold 38px Consolas, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 128, 48);
@@ -60,152 +67,170 @@ function createLineSegmentsGeo(pairs: number[]): THREE.BufferGeometry {
   return geo;
 }
 
+function pushPolySegments(out: number[], pts: [number, number][], y: number, closed = false) {
+  for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    out.push(a[0], y, a[1], b[0], y, b[1]);
+  }
+}
+
 /**
- * Phase 9 — Developer-Only Alignment Debug Mode Overlay.
- * Displays:
- *  - North Arrow (-Z = True North)
- *  - World Coordinate Grid (50m minor / 100m major) & Geographic (lat, lon) Anchor Markers
- *  - Campus Boundary Perimeter & NW Compound Wall
- *  - Road Centre Lines & Roundabout Rings
- *  - Building Polygon Footprints, 3D Bounding Boxes & Front-Entrance Rotation Indicators (+Z)
- *  - Building IDs, Names & WGS84 Coordinate Badges
- *  - Live Player Position Beacon
+ * Section 12 — Full External + Campus Developer Alignment Debug Overlay.
+ * Supports individual live toggles for all 11 layers:
+ *   geoGrid, campusBoundary, gstHighway, railwayTracks, railwayStation,
+ *   overbridge, externalRoads, walls, trees, streetlights, externalBuildings.
  */
 export function AlignmentDebugOverlay() {
+  const layers = useGameStore((s) => s.debugLayers);
+  const graphics = useGameStore((s) => s.settings.graphics);
   const playerMarkerRef = useRef<THREE.Group>(null);
 
   const geometries = useMemo(() => {
-    // 1. World Coordinate Grid across full 1:1 metric WORLD_BOUNDS (50m minor, 100m major)
     const minorGrid: number[] = [];
     const majorGrid: number[] = [];
-    const yG = 0.25;
-    for (let x = -850; x <= 900; x += 50) {
+    for (let x = -1250; x <= 950; x += 50) {
       const target = x % 100 === 0 ? majorGrid : minorGrid;
-      target.push(x, yG, WORLD_BOUNDS.z1, x, yG, WORLD_BOUNDS.z2);
+      target.push(x, 0.25, WORLD_BOUNDS.z1, x, 0.25, WORLD_BOUNDS.z2);
     }
-    for (let z = -450; z <= 650; z += 50) {
+    for (let z = -600; z <= 700; z += 50) {
       const target = z % 100 === 0 ? majorGrid : minorGrid;
-      target.push(WORLD_BOUNDS.x1, yG, z, WORLD_BOUNDS.x2, yG, z);
+      target.push(WORLD_BOUNDS.x1, 0.25, z, WORLD_BOUNDS.x2, 0.25, z);
     }
 
-    // 1b. Lake Polygon Outlines (3 OpenStreetMap Lakes)
+    // Campus boundary perimeter + 3 campus lakes + NW lake
+    const boundary: number[] = [
+      WORLD_BOUNDS.x1, 0.65, WORLD_BOUNDS.z1, WORLD_BOUNDS.x2, 0.65, WORLD_BOUNDS.z1,
+      WORLD_BOUNDS.x2, 0.65, WORLD_BOUNDS.z1, WORLD_BOUNDS.x2, 0.65, WORLD_BOUNDS.z2,
+      WORLD_BOUNDS.x2, 0.65, WORLD_BOUNDS.z2, WORLD_BOUNDS.x1, 0.65, WORLD_BOUNDS.z2,
+      WORLD_BOUNDS.x1, 0.65, WORLD_BOUNDS.z2, WORLD_BOUNDS.x1, 0.65, WORLD_BOUNDS.z1,
+    ];
     const waterOutlines: number[] = [];
-    for (const wp of WATER_POLYGONS) {
-      for (let i = 0; i < wp.points.length; i++) {
-        const a = wp.points[i];
-        const b = wp.points[(i + 1) % wp.points.length];
-        waterOutlines.push(a[0], 0.85, a[1], b[0], 0.85, b[1]);
-      }
+    for (const wp of [...WATER_POLYGONS, ...EXTERNAL_WATER_POLYGONS]) {
+      pushPolySegments(waterOutlines, wp.points, 0.85, true);
     }
 
-    // 2. Campus Boundary + NW GST Boundary Wall
-    const boundary: number[] = [];
-    const yB = 0.65;
-    boundary.push(
-      WORLD_BOUNDS.x1, yB, WORLD_BOUNDS.z1, WORLD_BOUNDS.x2, yB, WORLD_BOUNDS.z1,
-      WORLD_BOUNDS.x2, yB, WORLD_BOUNDS.z1, WORLD_BOUNDS.x2, yB, WORLD_BOUNDS.z2,
-      WORLD_BOUNDS.x2, yB, WORLD_BOUNDS.z2, WORLD_BOUNDS.x1, yB, WORLD_BOUNDS.z2,
-      WORLD_BOUNDS.x1, yB, WORLD_BOUNDS.z2, WORLD_BOUNDS.x1, yB, WORLD_BOUNDS.z1,
-    );
-    for (const seg of CAMPUS_WALL_SEGMENTS) {
-      for (let i = 0; i < seg.length - 1; i++) {
-        boundary.push(seg[i][0], 3.2, seg[i][1], seg[i + 1][0], 3.2, seg[i + 1][1]);
-      }
-    }
-    boundary.push(RAILWAY_CORRIDOR[0][0], 1.2, RAILWAY_CORRIDOR[0][1], RAILWAY_CORRIDOR[1][0], 1.2, RAILWAY_CORRIDOR[1][1]);
-
-    // 3. Road Centre Lines + Roundabout Circles
-    const roads: number[] = [];
-    const yR = 0.55;
-    for (const rc of ROAD_CENTRELINES) {
-      for (let i = 0; i < rc.points.length - 1; i++) {
-        roads.push(rc.points[i][0], yR, rc.points[i][1], rc.points[i + 1][0], yR, rc.points[i + 1][1]);
-      }
-    }
+    // Internal Campus Roads & Roundabouts
+    const campusRoads: number[] = [];
+    for (const rc of ROAD_CENTRELINES) pushPolySegments(campusRoads, rc.points, 0.55);
     for (const rb of ROUNDABOUTS) {
-      const segs = 32;
-      for (let i = 0; i < segs; i++) {
-        const a0 = (i / segs) * Math.PI * 2;
-        const a1 = ((i + 1) / segs) * Math.PI * 2;
-        roads.push(
-          rb.x + Math.cos(a0) * rb.outerR, yR, rb.z + Math.sin(a0) * rb.outerR,
-          rb.x + Math.cos(a1) * rb.outerR, yR, rb.z + Math.sin(a1) * rb.outerR,
+      for (let i = 0; i < 32; i++) {
+        const a0 = (i / 32) * Math.PI * 2;
+        const a1 = ((i + 1) / 32) * Math.PI * 2;
+        campusRoads.push(
+          rb.x + Math.cos(a0) * rb.outerR, 0.55, rb.z + Math.sin(a0) * rb.outerR,
+          rb.x + Math.cos(a1) * rb.outerR, 0.55, rb.z + Math.sin(a1) * rb.outerR,
         );
       }
     }
 
-    // 4. Building Polygon Footprints, 3D Oriented Bounding Boxes & Front Rotation Indicators
+    // External Local Roads
+    const extRoads: number[] = [];
+    for (const er of EXTERNAL_ROADS) pushPolySegments(extRoads, er.points, 0.65);
+
+    // 6-Lane GST Highway (NH32) dual carriageways + centerline
+    const gstHw: number[] = [];
+    pushPolySegments(gstHw, GST_HIGHWAY_CENTERLINE, 0.9);
+    for (const cw of GST_CARRIAGEWAYS) pushPolySegments(gstHw, cw.points, 0.9);
+
+    // 3 Electrified Railway Tracks
+    const railLines: number[] = [];
+    for (const tr of RAILWAY_TRACKS) pushPolySegments(railLines, tr.points, 1.0);
+
+    // Potheri Railway Station Footprint
+    const stFoot: number[] = [];
+    const stB = BUILDINGS.find((b) => b.id === 'potheri-station');
+    if (stB) pushPolySegments(stFoot, stB.worldFootprint, 1.35, true);
+
+    // NHAI Pedestrian Overbridge Footprint & Station->Gate4 Crossing Corridor
+    const fobLines: number[] = [];
+    const fob = PEDESTRIAN_OVERBRIDGE;
+    const fCorners: [number, number][] = [
+      localToWorldXZ(fob.centerX, fob.centerZ, fob.rotY, -fob.deckWidth * 0.5, fob.spanStartZ),
+      localToWorldXZ(fob.centerX, fob.centerZ, fob.rotY, fob.deckWidth * 0.5, fob.spanStartZ),
+      localToWorldXZ(fob.centerX, fob.centerZ, fob.rotY, fob.deckWidth * 0.5, fob.spanEndZ),
+      localToWorldXZ(fob.centerX, fob.centerZ, fob.rotY, -fob.deckWidth * 0.5, fob.spanEndZ),
+    ];
+    pushPolySegments(fobLines, fCorners, fob.deckHeight + 3.2, true);
+    pushPolySegments(fobLines, fob.stationAccessPath, 1.4);
+    pushPolySegments(fobLines, fob.gate4AccessPath, 1.4);
+
+    // Classified Walls
+    const wallLines: number[] = [];
+    for (const w of EXTERNAL_WALLS) pushPolySegments(wallLines, w.points, w.height + 0.8);
+
+    // Campus Building Footprints & Rotation Arrows
     const footprints: number[] = [];
-    const bboxes: number[] = [];
     const rotArrows: number[] = [];
-    const yF = 0.72;
-
     for (const b of BUILDINGS) {
-      const poly = b.worldFootprint;
-      for (let i = 0; i < poly.length; i++) {
-        const [x1, z1] = poly[i];
-        const [x2, z2] = poly[(i + 1) % poly.length];
-        footprints.push(x1, yF, z1, x2, yF, z2);
-      }
-
-      // Oriented 3D Bounding Box (12 edges)
-      const hw = b.width * 0.5;
-      const hd = b.depth * 0.5;
-      const h = b.height;
-      const corners = [
-        localToWorldXZ(b.position[0], b.position[2], b.rotY, -hw, -hd),
-        localToWorldXZ(b.position[0], b.position[2], b.rotY, hw, -hd),
-        localToWorldXZ(b.position[0], b.position[2], b.rotY, hw, hd),
-        localToWorldXZ(b.position[0], b.position[2], b.rotY, -hw, hd),
-      ];
-      for (let i = 0; i < 4; i++) {
-        const [ax, az] = corners[i];
-        const [bx, bz] = corners[(i + 1) % 4];
-        bboxes.push(ax, h, az, bx, h, bz); // top ring
-        bboxes.push(ax, 0.4, az, ax, h, az); // vertical edges
-      }
-
-      // Rotation / Front-Entrance Indicator Arrow (+Z local -> fronting road!)
-      const tipDist = hd + 9.0;
+      if (b.id === 'potheri-station') continue;
+      pushPolySegments(footprints, b.worldFootprint, 0.72, true);
+      const tipDist = b.depth * 0.5 + 9.0;
       const [sx, sz] = [b.position[0], b.position[2]];
       const [tx, tz] = localToWorldXZ(sx, sz, b.rotY, 0, tipDist);
-      const [l1x, l1z] = localToWorldXZ(sx, sz, b.rotY, -2.2, tipDist - 3.0);
-      const [r1x, r1z] = localToWorldXZ(sx, sz, b.rotY, 2.2, tipDist - 3.0);
       const yA = Math.min(b.height + 1.2, 6.0);
       rotArrows.push(sx, yA, sz, tx, yA, tz);
-      rotArrows.push(tx, yA, tz, l1x, yA, l1z);
-      rotArrows.push(tx, yA, tz, r1x, yA, r1z);
+    }
+
+    // External Buildings Footprints
+    const extBldgs: number[] = [];
+    for (const eb of EXTERNAL_BUILDINGS) {
+      const hw = eb.width * 0.5;
+      const hd = eb.depth * 0.5;
+      const poly: [number, number][] = [
+        localToWorldXZ(eb.x, eb.z, eb.rotY, -hw, -hd),
+        localToWorldXZ(eb.x, eb.z, eb.rotY, hw, -hd),
+        localToWorldXZ(eb.x, eb.z, eb.rotY, hw, hd),
+        localToWorldXZ(eb.x, eb.z, eb.rotY, -hw, hd),
+      ];
+      pushPolySegments(extBldgs, poly, eb.height + 0.8, true);
+    }
+
+    // Curated Trees & Streetlights crosshairs
+    const veg = buildCuratedVegetation(graphics);
+    const treeCross: number[] = [];
+    for (const t of [...veg.palms, ...veg.shadeTrees, ...veg.gulmoharTrees]) {
+      treeCross.push(t.x - 2.2, 1.5, t.z, t.x + 2.2, 1.5, t.z, t.x, 1.5, t.z - 2.2, t.x, 1.5, t.z + 2.2);
+    }
+    const lightCross: number[] = [];
+    for (const l of STREETLIGHTS) {
+      lightCross.push(l.x - 1.8, 11.2, l.z, l.x + 1.8, 11.2, l.z, l.x, 11.2, l.z - 1.8, l.x, 11.2, l.z + 1.8);
     }
 
     return {
       minorGrid: createLineSegmentsGeo(minorGrid),
       majorGrid: createLineSegmentsGeo(majorGrid),
-      waterOutlines: createLineSegmentsGeo(waterOutlines),
       boundary: createLineSegmentsGeo(boundary),
-      roads: createLineSegmentsGeo(roads),
+      waterOutlines: createLineSegmentsGeo(waterOutlines),
+      campusRoads: createLineSegmentsGeo(campusRoads),
+      extRoads: createLineSegmentsGeo(extRoads),
+      gstHw: createLineSegmentsGeo(gstHw),
+      railLines: createLineSegmentsGeo(railLines),
+      stFoot: createLineSegmentsGeo(stFoot),
+      fobLines: createLineSegmentsGeo(fobLines),
+      wallLines: createLineSegmentsGeo(wallLines),
       footprints: createLineSegmentsGeo(footprints),
-      bboxes: createLineSegmentsGeo(bboxes),
       rotArrows: createLineSegmentsGeo(rotArrows),
+      extBldgs: createLineSegmentsGeo(extBldgs),
+      treeCross: createLineSegmentsGeo(treeCross),
+      lightCross: createLineSegmentsGeo(lightCross),
     };
-  }, []);
+  }, [graphics]);
 
-  // Geographic (lat, lon) grid markers across true 1:1 extent + Building ID/Name/Dimensions/Rotation badges
   const geoMarkers = useMemo(() => {
-    const pts: { x: number; z: number; label: string; tex: THREE.CanvasTexture }[] = [];
+    const pts: { x: number; z: number; tex: THREE.CanvasTexture }[] = [];
     for (const [gx, gz] of [
       [0, 0],
-      [-600, 200],
+      [-800, 270],
+      [-600, 0],
       [-300, 0],
       [300, 0],
       [600, 0],
       [0, -300],
       [0, 300],
-      [400, -300],
-      [400, 300],
     ] as const) {
       const { lat, lon } = worldToGeo(gx, gz);
-      const label = `${lat.toFixed(4)}N, ${lon.toFixed(4)}E`;
-      pts.push({ x: gx, z: gz, label, tex: makeTextPlane(label, 'rgba(14,116,144,0.88)', '#e0f2fe') });
+      pts.push({ x: gx, z: gz, tex: makeTextPlane(`${lat.toFixed(4)}N, ${lon.toFixed(4)}E`, 'rgba(14,116,144,0.88)', '#e0f2fe') });
     }
     return pts;
   }, []);
@@ -214,7 +239,7 @@ export function AlignmentDebugOverlay() {
     return BUILDINGS.map((b) => {
       const rotDeg = Math.round((b.rotY * 180) / Math.PI);
       const tex = makeBadgeTexture(
-        `${b.shortName}`,
+        b.shortName,
         `${b.id} | ${Math.round(b.width)}x${Math.round(b.depth)}x${Math.round(b.height)}m ${rotDeg}°`,
         b.color,
       );
@@ -222,6 +247,24 @@ export function AlignmentDebugOverlay() {
     });
   }, []);
 
+  const fobTex = useMemo(
+    () =>
+      makeBadgeTexture(
+        'NHAI PEDESTRIAN OVERBRIDGE (FOB)',
+        `${PEDESTRIAN_OVERBRIDGE.lat.toFixed(5)}N ${PEDESTRIAN_OVERBRIDGE.lon.toFixed(5)}E • 6.2m CLR`,
+        '#22d3ee',
+      ),
+    [],
+  );
+  const stationBadgeTex = useMemo(
+    () =>
+      makeBadgeTexture(
+        'POTHERI RAILWAY STATION (POTI)',
+        `${POTHERI_STATION.lat.toFixed(5)}N ${POTHERI_STATION.lon.toFixed(5)}E • 3 TRACKS`,
+        '#38bdf8',
+      ),
+    [],
+  );
   const northTex = useMemo(() => makeTextPlane('NORTH (-Z)', '#991b1b', '#fef08a'), []);
   const anchorTex = useMemo(
     () => makeTextPlane(`${CAMPUS_GEO_ANCHOR.lat}N ${CAMPUS_GEO_ANCHOR.lon}E`, '#854d0e', '#fef9c3'),
@@ -233,10 +276,12 @@ export function AlignmentDebugOverlay() {
       Object.values(geometries).forEach((g) => g.dispose());
       geoMarkers.forEach((m) => m.tex.dispose());
       buildingBadges.forEach((m) => m.tex.dispose());
+      fobTex.dispose();
+      stationBadgeTex.dispose();
       northTex.dispose();
       anchorTex.dispose();
     };
-  }, [geometries, geoMarkers, buildingBadges, northTex, anchorTex]);
+  }, [geometries, geoMarkers, buildingBadges, fobTex, stationBadgeTex, northTex, anchorTex]);
 
   useFrame(() => {
     if (playerMarkerRef.current) {
@@ -246,87 +291,144 @@ export function AlignmentDebugOverlay() {
 
   return (
     <group>
-      {/* Coordinate Grid */}
-      <lineSegments geometry={geometries.minorGrid}>
-        <lineBasicMaterial color="#475569" transparent opacity={0.35} />
-      </lineSegments>
-      <lineSegments geometry={geometries.majorGrid}>
-        <lineBasicMaterial color="#94a3b8" transparent opacity={0.65} />
-      </lineSegments>
+      {layers.geoGrid && (
+        <>
+          <lineSegments geometry={geometries.minorGrid}>
+            <lineBasicMaterial color="#475569" transparent opacity={0.32} />
+          </lineSegments>
+          <lineSegments geometry={geometries.majorGrid}>
+            <lineBasicMaterial color="#94a3b8" transparent opacity={0.62} />
+          </lineSegments>
+          {geoMarkers.map((m, idx) => (
+            <mesh key={idx} position={[m.x, 12, m.z]} rotation={[-Math.PI / 2, 0, 0]}>
+              <planeGeometry args={[52, 16]} />
+              <meshBasicMaterial map={m.tex} transparent side={THREE.DoubleSide} />
+            </mesh>
+          ))}
+        </>
+      )}
 
-      {/* Campus Boundary & NW Wall */}
-      <lineSegments geometry={geometries.boundary}>
-        <lineBasicMaterial color="#f472b6" />
-      </lineSegments>
+      {layers.campusBoundary && (
+        <>
+          <lineSegments geometry={geometries.boundary}>
+            <lineBasicMaterial color="#f472b6" />
+          </lineSegments>
+          <lineSegments geometry={geometries.waterOutlines}>
+            <lineBasicMaterial color="#38bdf8" />
+          </lineSegments>
+          <lineSegments geometry={geometries.campusRoads}>
+            <lineBasicMaterial color="#22d3ee" />
+          </lineSegments>
+          <lineSegments geometry={geometries.footprints}>
+            <lineBasicMaterial color="#facc15" />
+          </lineSegments>
+          <lineSegments geometry={geometries.rotArrows}>
+            <lineBasicMaterial color="#4ade80" />
+          </lineSegments>
+          {buildingBadges
+            .filter(({ b }) => b.id !== 'potheri-station')
+            .map(({ b, tex }) => (
+              <mesh key={b.id} position={[b.position[0], b.height + 2.8, b.position[2]]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[Math.min(44, Math.max(22, b.width * 0.72)), 9.6]} />
+                <meshBasicMaterial map={tex} transparent depthTest={false} side={THREE.DoubleSide} />
+              </mesh>
+            ))}
+        </>
+      )}
 
-      {/* Lake Polygon Boundaries */}
-      <lineSegments geometry={geometries.waterOutlines}>
-        <lineBasicMaterial color="#38bdf8" />
-      </lineSegments>
+      {layers.gstHighway && (
+        <lineSegments geometry={geometries.gstHw}>
+          <lineBasicMaterial color="#fb923c" />
+        </lineSegments>
+      )}
 
-      {/* Road Centre Lines & Roundabouts */}
-      <lineSegments geometry={geometries.roads}>
-        <lineBasicMaterial color="#22d3ee" />
-      </lineSegments>
+      {layers.railwayTracks && (
+        <lineSegments geometry={geometries.railLines}>
+          <lineBasicMaterial color="#e2e8f0" />
+        </lineSegments>
+      )}
 
-      {/* Building Footprints (Yellow), Bounding Boxes (Amber), Rotation Arrows (Bright Green) */}
-      <lineSegments geometry={geometries.footprints}>
-        <lineBasicMaterial color="#facc15" />
-      </lineSegments>
-      <lineSegments geometry={geometries.bboxes}>
-        <lineBasicMaterial color="#fb923c" transparent opacity={0.55} />
-      </lineSegments>
-      <lineSegments geometry={geometries.rotArrows}>
-        <lineBasicMaterial color="#4ade80" />
-      </lineSegments>
+      {layers.railwayStation && (
+        <>
+          <lineSegments geometry={geometries.stFoot}>
+            <lineBasicMaterial color="#38bdf8" />
+          </lineSegments>
+          <mesh position={[POTHERI_STATION.x, 16, POTHERI_STATION.z]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[68, 16]} />
+            <meshBasicMaterial map={stationBadgeTex} transparent depthTest={false} side={THREE.DoubleSide} />
+          </mesh>
+        </>
+      )}
 
-      {/* Monumental True North Arrow at Top-Center-Right of Campus (-Z = North, clear of HUD & buildings) */}
-      <group position={[120, 28, -420]}>
-        <mesh position={[0, 0, 22]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[8, 44]} />
+      {layers.overbridge && (
+        <>
+          <lineSegments geometry={geometries.fobLines}>
+            <lineBasicMaterial color="#22d3ee" />
+          </lineSegments>
+          <mesh position={[PEDESTRIAN_OVERBRIDGE.centerX, 18, PEDESTRIAN_OVERBRIDGE.centerZ]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[62, 14]} />
+            <meshBasicMaterial map={fobTex} transparent depthTest={false} side={THREE.DoubleSide} />
+          </mesh>
+        </>
+      )}
+
+      {layers.externalRoads && (
+        <lineSegments geometry={geometries.extRoads}>
+          <lineBasicMaterial color="#a78bfa" />
+        </lineSegments>
+      )}
+
+      {layers.walls && (
+        <lineSegments geometry={geometries.wallLines}>
+          <lineBasicMaterial color="#f43f5e" />
+        </lineSegments>
+      )}
+
+      {layers.externalBuildings && (
+        <lineSegments geometry={geometries.extBldgs}>
+          <lineBasicMaterial color="#cbd5e1" transparent opacity={0.75} />
+        </lineSegments>
+      )}
+
+      {layers.trees && (
+        <lineSegments geometry={geometries.treeCross}>
+          <lineBasicMaterial color="#4ade80" />
+        </lineSegments>
+      )}
+
+      {layers.streetlights && (
+        <lineSegments geometry={geometries.lightCross}>
+          <lineBasicMaterial color="#fde047" />
+        </lineSegments>
+      )}
+
+      {/* Monumental True North Arrow (-Z = North) */}
+      <group position={[120, 28, -480]}>
+        <mesh position={[0, 0, 24]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[10, 48]} />
           <meshBasicMaterial color="#ef4444" side={THREE.DoubleSide} />
         </mesh>
-        <mesh position={[0, 0.2, -12]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[20, 3]} />
+        <mesh position={[0, 0.2, -14]} rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[22, 3]} />
           <meshBasicMaterial color="#facc15" side={THREE.DoubleSide} />
         </mesh>
-        <mesh position={[0, 1.0, -34]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[58, 22]} />
+        <mesh position={[0, 1.0, -38]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[64, 24]} />
           <meshBasicMaterial map={northTex} transparent side={THREE.DoubleSide} />
         </mesh>
       </group>
 
-      {/* WGS84 Origin Anchor Pin (12.8236°N, 80.0441°E -> (0,0)) */}
+      {/* WGS84 Origin Anchor Pin */}
       <group position={[0, 1.5, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[5.5, 7.2, 24]} />
           <meshBasicMaterial color="#facc15" side={THREE.DoubleSide} />
         </mesh>
         <mesh position={[0, 14, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[48, 16]} />
+          <planeGeometry args={[52, 16]} />
           <meshBasicMaterial map={anchorTex} transparent side={THREE.DoubleSide} />
         </mesh>
       </group>
-
-      {/* Geographic Coordinate Grid Markers */}
-      {geoMarkers.map((m, idx) => (
-        <mesh key={idx} position={[m.x, 12, m.z]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[44, 15]} />
-          <meshBasicMaterial map={m.tex} transparent side={THREE.DoubleSide} />
-        </mesh>
-      ))}
-
-      {/* Building ID, Name & WGS84 Coordinate Badges (Flat-Readable in Top-Down Mode) */}
-      {buildingBadges.map(({ b, tex }) => (
-        <mesh
-          key={b.id}
-          position={[b.position[0], b.height + 2.8, b.position[2]]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <planeGeometry args={[Math.min(40, Math.max(22, b.width * 0.72)), 9.2]} />
-          <meshBasicMaterial map={tex} transparent depthTest={false} side={THREE.DoubleSide} />
-        </mesh>
-      ))}
 
       {/* Live Player Position Marker */}
       <group ref={playerMarkerRef}>

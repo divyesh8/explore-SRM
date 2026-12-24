@@ -124,39 +124,84 @@ def build_pink_arch_gate(s):
 
 
 def build_potheri_station(s):
-    """Potheri Suburban Railway Station (86m along local X parallel to rail/GST Road, +Z faces GST Road!)."""
+    """
+    Potheri Suburban Railway Station (POTI — OSM node/5311775878, 148m along 34.6° NE × 26m across):
+      - 3 Parallel Broad-Gauge (1676mm) Electrified Tracks (z = -7.4, 0.0, +4.4)
+      - 3 Platforms: NW Platform 1 (-10.6), Central Island Platform 2 (-3.5), SE Main Platform 3 (+9.4)
+      - Southern Railway pitched blue platform canopies, yellow tactile safety strips & station nameboards
+      - Potheri Station Booking & Ticket Counter Building facing +Z (Station Forecourt -> NH32 Overbridge -> SRM Gate 4!)
+      - OSM way/35460492 Walkable Track Footbridge spanning all 3 tracks at x = +31m with stairs down to all 3 platforms!
+    """
     b = MeshBuilder()
-    W, D = s["width"], s["depth"]  # 86 x 22
-    HX = W * 0.5
-    # Dual railway tracks running along local X (-HX .. +HX)
-    b.minmax(-HX, 0.0, -4.6, HX, 0.22, 4.6, "ballast")
-    for tz in (-2.2, 2.2):
-        for rail_off in (-0.68, 0.68):
-            b.box(0.0, 0.30, tz + rail_off, W, 0.12, 0.12, "steel")
+    W, D = s["width"], s["depth"]  # 148 x 26
+    HX = W * 0.5  # 74m
+
+    # Ballast bed across all 3 tracks (local Z = -9.0 .. +6.5)
+    b.minmax(-HX, 0.0, -9.0, HX, 0.22, 6.6, "ballast")
+    for tz in (-7.4, 0.0, 4.4):
+        for rail_off in (-0.84, 0.84):  # Indian Broad Gauge 1676mm!
+            b.box(0.0, 0.31, tz + rail_off, W, 0.14, 0.12, "steel")
         for sx in range(int(-HX) + 2, int(HX), 2):
-            b.box(sx, 0.23, tz, 0.32, 0.08, 1.9, "concrete")
+            b.box(sx, 0.23, tz, 0.28, 0.09, 2.25, "concrete")
 
-    # Platform 1 (+Z facing GST Road / SRM Arch Gate) & Platform 2 (-Z)
-    for pz in (-7.4, 7.4):
-        b.minmax(-HX + 2.0, 0.0, pz - 2.4, HX - 2.0, 0.95, pz + 2.4, "concrete", collide=True)
-        b.minmax(-HX + 2.2, 0.95, pz - 2.35, HX - 2.2, 1.0, pz + 2.35, "gold")
-        for col_x in range(-32, 36, 11):
-            b.cyl(col_x, 2.7, pz, 0.12, 0.14, 3.5, "darkSteel", collide=True)
-        b.box(0.0, 4.5, pz, W - 14.0, 0.16, 5.2, "srmBlue", rot=(0.10 if pz > 0 else -0.10, 0, 0))
+    # 3 Platforms (Platform 1 NW, Platform 2 Central Island, Platform 3 SE Campus/Highway Side)
+    plat_defs = [
+        (-10.6, 3.4, False),  # Plat 1 (NW)
+        (-3.5, 4.4, True),    # Plat 2 (Island)
+        (9.4, 5.4, True),     # Plat 3 (SE Main)
+    ]
+    for pz, pw, has_long_roof in plat_defs:
+        p1, p2 = pz - pw * 0.5, pz + pw * 0.5
+        b.minmax(-HX + 2.0, 0.0, p1, HX - 2.0, 0.96, p2, "concrete", collide=True)
+        # Yellow safety edge strips facing active tracks
+        b.minmax(-HX + 2.2, 0.96, p1 + 0.05, HX - 2.2, 1.01, p1 + 0.35, "gold")
+        b.minmax(-HX + 2.2, 0.96, p2 - 0.35, HX - 2.2, 1.01, p2 - 0.05, "gold")
+        # Platform shelter columns & Southern Railway blue corrugated pitched roofs
+        roof_span = 88.0 if has_long_roof else 56.0
+        col_step = 11
+        for col_x in range(int(-roof_span * 0.5) + 4, int(roof_span * 0.5), col_step):
+            b.cyl(col_x, 2.8, pz, 0.12, 0.14, 3.65, "darkSteel", collide=True)
+        b.box(0.0, 4.68, pz - pw * 0.22, roof_span, 0.14, pw * 0.55, "srmBlue", rot=(-0.12, 0, 0))
+        b.box(0.0, 4.68, pz + pw * 0.22, roof_span, 0.14, pw * 0.55, "srmBlue", rot=(0.12, 0, 0))
+        # Iconic yellow Southern Railway "POTHERI" platform nameboard totems at both ends
+        for bx in (-58.0, 58.0):
+            b.cyl(bx - 1.5, 1.7, pz, 0.07, 0.07, 1.6, "darkSteel")
+            b.cyl(bx + 1.5, 1.7, pz, 0.07, 0.07, 1.6, "darkSteel")
+            b.box(bx, 2.35, pz, 3.6, 0.95, 0.14, "tpYellow")
 
-    # Front Station Ticket Office & Climbable Stairs on +Z facing GST Road & SRM Main Arch Gate!
-    b.stairs(0.0, 11.4, 0.0, 0.95, 1.6, 5, 7.0, "-z", mat="concrete")
-    b.minmax(-18.0, 0.95, 5.4, -7.5, 3.85, 9.6, "cream", collide=True)
-    b.box(-12.75, 2.25, 9.65, 4.6, 1.2, 0.08, "glassDark")
+    # Station Ticket Office & Suburban Entry Concourse on SE Platform 3 (+Z facing Forecourt & GST Road!)
+    b.minmax(-24.0, 0.96, 8.2, -2.0, 4.4, 12.6, "cream", collide=True)
+    b.minmax(-24.3, 4.4, 8.0, -1.7, 5.0, 12.9, "srmBlue")
+    b.box(-13.0, 2.45, 12.66, 9.5, 1.35, 0.08, "glassDark")  # Ticket counter windows
+    b.box(-13.0, 3.85, 12.68, 12.0, 0.65, 0.12, "tpYellow")  # Station fascia strip
 
-    # Pedestrian Foot-Overbridge (FOB) spanning across Z over the tracks
-    for fx in (6.0, 10.0):
-        b.cyl(fx, 3.8, -7.4, 0.22, 0.24, 5.8, "steel", collide=True)
-        b.cyl(fx, 3.8, 7.4, 0.22, 0.24, 5.8, "steel", collide=True)
-    b.minmax(5.4, 6.4, -8.8, 10.6, 6.75, 8.8, "concrete")
-    b.minmax(5.4, 6.75, -8.8, 5.6, 8.85, 8.8, "steel")
-    b.minmax(10.4, 6.75, -8.8, 10.6, 8.85, 8.8, "steel")
-    b.minmax(5.2, 8.85, -9.0, 10.8, 9.12, 9.0, "srmBlue")
+    # Wide Climbable Entrance Stairs & Accessibility Ramp down from Platform 3 (+Z) to Forecourt!
+    b.stairs(8.0, 14.3, 0.0, 0.96, 2.2, 5, 9.0, "-z", mat="concrete")
+    b.stairs(40.0, 14.3, 0.0, 0.96, 2.2, 5, 8.0, "-z", mat="concrete")
+    _add_access_ramp(b, 16.5, 12.1, 0.96, length=5.2, width=1.8)
+    # West Potheri access steps down from Platform 1 (-Z)
+    b.stairs(8.0, -14.3, 0.0, 0.96, 2.0, 5, 6.5, "+z", mat="concrete")
+
+    # OSM way/35460492 Track Footbridge at x = +31.0m spanning across ALL 3 Tracks & Platforms!
+    fb_x = 31.0
+    for pz in (-10.8, -3.5, 9.6):
+        b.cyl(fb_x - 1.6, 3.5, pz, 0.22, 0.25, 5.2, "steel", collide=True)
+        b.cyl(fb_x + 1.6, 3.5, pz, 0.22, 0.25, 5.2, "steel", collide=True)
+    # Walkable Elevated Footbridge Deck (y = 6.0m) + Steel Truss Side Railings + Roof
+    b.minmax(fb_x - 1.9, 5.95, -11.4, fb_x + 1.9, 6.25, 10.8, "concrete", collide=True)
+    b.minmax(fb_x - 1.95, 6.25, -11.4, fb_x - 1.75, 7.65, 10.8, "srmBlue", collide=True)
+    b.minmax(fb_x + 1.75, 6.25, -11.4, fb_x + 1.95, 7.65, 10.8, "srmBlue", collide=True)
+    b.minmax(fb_x - 2.2, 8.65, -11.6, fb_x + 2.2, 8.95, 11.0, "srmBlue")
+    # Walkable Footbridge Stairs descending to Platform 1, Island Platform 2 & Platform 3!
+    b.stairs(fb_x + 1.8, -10.6, 0.96, 6.05, 11.5, 18, 2.2, "-x", mat="concrete")
+    b.stairs(fb_x + 1.8, -3.5, 0.96, 6.05, 11.5, 18, 2.2, "-x", mat="concrete")
+    b.stairs(fb_x + 1.8, 9.4, 0.96, 6.05, 11.5, 18, 2.4, "-x", mat="concrete")
+
+    # 25 kV AC OHE Electrification Portal Trusses at Station Approaches (x = ±68m)
+    for ox in (-68.0, 68.0):
+        b.cyl(ox, 4.1, -9.2, 0.16, 0.18, 8.2, "steel")
+        b.cyl(ox, 4.1, 6.6, 0.16, 0.18, 8.2, "steel")
+        b.box(ox, 7.6, -1.3, 0.28, 0.35, 16.2, "steel")
     return b
 
 

@@ -2,8 +2,8 @@ import { Suspense, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { SRMCampusBuildings } from '../components/Buildings/SRMCampusBuildings';
+import { ExternalEnvironment } from '../components/Environment/ExternalEnvironment';
 import { GroundAndRoads } from '../components/Environment/GroundAndRoads';
-import { MainGateAndWall } from '../components/Environment/MainGateAndWall';
 import { SkyAndLighting } from '../components/Environment/SkyAndLighting';
 import { Vegetation } from '../components/Environment/Vegetation';
 import { SettingsPanel } from '../components/UI/SettingsPanel';
@@ -41,7 +41,8 @@ function spawnFacing(id: string, distOutside = 8): { pos: [number, number, numbe
 }
 
 const QUICK_SPAWNS: { id: string; name: string; sub: string; pos: [number, number, number]; yaw: number }[] = [
-  { id: 'gate', name: 'Pink Main Arch Gate & Potheri Station', sub: 'Primary Campus Entrance off Diagonal GST Road', pos: [SPAWN_POSITION.x, SPAWN_POSITION.y, SPAWN_POSITION.z], yaw: SPAWN_YAW },
+  { id: 'station', name: 'Potheri Railway Station (Arrival Journey)', sub: '3 Electrified Tracks → 6-Lane GST Highway → Overbridge → Gate 4', pos: [SPAWN_POSITION.x, SPAWN_POSITION.y, SPAWN_POSITION.z], yaw: SPAWN_YAW },
+  { id: 'gate', name: 'SRM Gate No. 4 / Main Arch Gate', sub: 'Pink-and-White Gateway right across the NHAI Overbridge', ...spawnFacing('main-arch-gate', 12) },
   { id: 'ub', name: 'University Building (G+15) & Central Library', sub: 'Annexure II (R2FR) Atrium, UB Canteens & Standalone Library', ...spawnFacing('university-building', 11) },
   { id: 'clock-java', name: 'Clock Tower, Java & Vendhar Museum (2024)', sub: 'Central Roundabout, Java Food Court & Enterable Vendhar Museum', ...spawnFacing('vendhar-museum', 10) },
   { id: 'techpark', name: 'SRM Tech Park I & Orange Tech Park II', sub: 'SRM Auditorium Rd (G+15 Yellow/Blue/Pink + 650-Seat Canteen & Orange Tower)', ...spawnFacing('tech-park', 10) },
@@ -82,7 +83,7 @@ export function MainMenu() {
           <Suspense fallback={null}>
             <SkyAndLighting followPlayer={false} />
             <GroundAndRoads includePhysics={false} />
-            <MainGateAndWall includePhysics={false} />
+            <ExternalEnvironment includePhysics={false} />
             <SRMCampusBuildings includePhysics={false} zoneFilter={['Transit & Frontage', 'Main Campus', 'Annexure II']} />
             <Vegetation includePhysics={false} />
             <AnimatedMenuCamera />

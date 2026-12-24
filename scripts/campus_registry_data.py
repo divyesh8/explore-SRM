@@ -46,12 +46,13 @@ def xz_to_geo(x: float, z: float) -> tuple[float, float]:
 #   SRM Auditorium Road (z = -155): West Lake Rd (-375, -155) -> Tech Park 1/2 & Auditorium -> PF Hostel Rd (+340, -155)
 #   PF HOSTEL ROAD (x = +340): South Perimeter (+340, +335) -> Hospital Bus Stop (+340, 0) -> Auditorium Rd (+340, -155) -> Estancia (+550, -390)
 ROAD_DEFS_XZ = [
-    # 1. Grand Southern Trunk Road (NH32) — 4-lane diagonal highway along NW boundary
-    {"id": "gst-highway", "name": "Grand Southern Trunk Road (NH32)", "width": 18.0, "median": True, "kind": "arterial",
-     "points": [[-790, 385], [-660, 200], [-560, 60], [-360, -220], [-210, -430]]},
-    # 2. SRM Main Arch Gate Entrance Road off NH32 into SW Main Campus
-    {"id": "arch-gate-avenue", "name": "SRM Main Arch Gate Road", "width": 13.0, "median": True, "kind": "primary",
-     "points": [[-660, 200], [-575, 255]]},
+    # 1. Parallel NH Service Road (OSM way/35460609, SE flank of 6-lane divided GST Road / NH32!)
+    #    The 6-lane divided NH32 main highway itself is defined in `src/data/external/highways.ts` 23m NW of this road!
+    {"id": "nh-service-road", "name": "NH32 Service Road (Potheri – SRM Frontage)", "width": 8.0, "median": False, "kind": "primary",
+     "points": [[-965, 520], [-879, 444], [-726, 320], [-655, 221], [-531, 38], [-360, -220], [-185, -472]]},
+    # 2. SRM Gate No. 4 / Main Arch Gate Entrance Road off NH Service Road into SW Main Campus
+    {"id": "arch-gate-avenue", "name": "SRM Gate No. 4 / Main Arch Gate Road", "width": 13.0, "median": True, "kind": "primary",
+     "points": [[-655, 221], [-575, 255]]},
     # 3. SW Main Campus Engineering & Hangar Road Network (south of West Triangular Lake, angled ~31° parallel to GST/Lake!)
     {"id": "sw-main-north-rd", "name": "Hi-Tech & Mechanical Road", "width": 10.5, "median": False, "kind": "primary",
      "points": [[-575, 255], [-460, 175], [-365, 240]]},
@@ -138,15 +139,16 @@ for rb in ROUNDABOUT_DEFS_XZ:
     la, lo = xz_to_geo(rb["x"], rb["z"])
     ROUNDABOUTS.append({**rb, "lat": la, "lon": lo})
 
-# Diagonal NW Campus Boundary Wall along SE verge of NH32 (with Main Arch Gate & North Gate openings!)
+# Verified Short SRM Entrance Frontage Compound Walls ONLY (Section 6 — unnecessary continuous walls removed!)
+# Full classified wall inventory (including railway safety barriers & highway median barriers) lives in `src/data/external/walls.ts`.
 CAMPUS_WALL_SEGMENTS = [
-    [[-770, 395], [-668, 245]],        # SW of Arch Gate
-    [[-624, 184], [-540, 68], [-392, -142]],  # Arch Gate to West Lake / North Gate
-    [[-342, -214], [-192, -422]],      # North of SRM University North Gate
+    [[-646, 260], [-634, 244]],  # Short SW entrance wing flanking Gate No. 4 / Arch Gate
+    [[-616, 212], [-598, 186]],  # Short NE entrance wing flanking Gate No. 4 / Arch Gate
+    [[-374, -198], [-348, -236]], # Short entrance frontage wall at SRM North Gate
 ]
 
-# Chennai–Chengalpattu Suburban Railway Track Corridor (~36m NW of NH32!)
-RAILWAY_CORRIDOR = [[-825, 362], [-245, -455]]
+# Chennai–Chengalpattu 3-Track Electrified Suburban Railway Track Centerline (OSM 34.6° NE through Potheri Station (-795, +272)!)
+RAILWAY_CORRIDOR = [[-1088, 654], [-203, -585]]
 
 # THREE ICONIC OPENSTREETMAP WATER BODIES (True Custom Polygons!)
 WATER_POLYGONS = [
@@ -333,54 +335,57 @@ def B_road(
     )
 
 
-# Arch Gate straddling arch-gate-avenue seg 0 (local +X points SE into SW Main Campus!)
+# Arch Gate / Gate No. 4 straddling arch-gate-avenue seg 0 (local +X points SE into SW Main Campus!)
 _ag0, _ag1 = ROAD_MAP["arch-gate-avenue"]["points"]
 ROT_ARCH_STRADDLE = round(math.atan2(-(_ag1[1] - _ag0[1]), _ag1[0] - _ag0[0]), 4)
-_ag_x = _ag0[0] + 0.34 * (_ag1[0] - _ag0[0])
-_ag_z = _ag0[1] + 0.34 * (_ag1[1] - _ag0[1])
+_ag_x = _ag0[0] + 0.42 * (_ag1[0] - _ag0[0])
+_ag_z = _ag0[1] + 0.42 * (_ag1[1] - _ag0[1])
 
-# SRM Out Gate / Gate 4 straddling Main Central Avenue at x = -362, z = 0 (local +X points East into UB Avenue!)
+# Potheri Railway Station (OSM node/5311775878: 12.820757°N, 80.036875°E -> (-795.0, +272.0)),
+# aligned strictly parallel to the 34.6° NE railway tracks (local +X points NE along track, local +Z faces SE toward NH32 & Gate 4!).
+ROT_RAIL_NE = round(math.atan2(math.cos(math.radians(34.6)), math.sin(math.radians(34.6))), 4)  # +0.9669 rad (+55.4° from +X -> 34.6° NE!)
+
 # ==============================================================================
-# ALL 95 RECONSTRUCTED 2026 SRM KTR STRUCTURES (1:1 OSM CALIBRATED!)
+# ALL 96 RECONSTRUCTED 2026 SRM KTR STRUCTURES (1:1 OSM CALIBRATED!)
 # ==============================================================================
 STRUCTURES = [
-    # --- 1. TRANSIT, GATES, WESTERN LAKE FRONTAGE & SRM HOTEL (OSM Quadrant A) ---
-    B_road("potheri-station", "Potheri Suburban Railway Station (POTI)", "Potheri Station",
-           "Transit & Frontage", "Transport", "gst-highway", 0, 0.72, -1, 18.0,
-           94, 22, 2, "Platforms 1 & 2 + Blue Steel FOB", 9.6,
-           "Administrative building", "railway_station", "station", shape="RECT",
-           enterable=True, status="VERIFIED",
-           notes="OSM Zoom-17 verified SW on Chennai-Chengalpattu rail across NH32"),
+    # --- 1. TRANSIT, POTHERI STATION, GATES, WESTERN LAKE FRONTAGE & SRM HOTEL (OSM Quadrant A) ---
+    B_xz("potheri-station", "Potheri Suburban Railway Station (POTI)", "Potheri Railway Station",
+         "Transit & Frontage", "Transport", -795.0, 272.0, 148, 26, ROT_RAIL_NE,
+         2, "3 Platforms • 3 Electrified Tracks • Track Footbridge", 10.2,
+         "Administrative building", "railway_station", "station", shape="RECT",
+         enterable=True, status="VERIFIED",
+         notes="OSM node/5311775878 (12.820757°N, 80.036875°E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB"),
 
-    B_xz("main-arch-gate", "SRM Main Arch Gate (Pink & White Gateway)", "SRM Main Arch Gate",
+    B_xz("main-arch-gate", "SRM Gate No. 4 / Main Arch Gate (Potheri Entrance)", "SRM Gate No. 4 / Arch Gate",
          "Transit & Frontage", "Landmarks", _ag_x, _ag_z, 10, 28, ROT_ARCH_STRADDLE,
-         1, "Monumental Pink & White Archway", 11.5,
+         1, "Monumental Pink & White Gateway (Overbridge Landing)", 11.5,
          "Administrative building", "pink_arch_gate", "pinkWhite", shape="RECT",
          enterable=True, status="VERIFIED",
-         notes="Primary spawn gateway off NH32 facing SW Main Campus & Potheri Station"),
+         notes="Primary Gate No. 4 / Arch Gate campus entrance connected to Potheri Station via NHAI Pedestrian Overbridge across NH32"),
 
-    B_xz("gate-4-out-gate", "SRM Gate No. 4 / Out Gate Entrance", "Gate No. 4 / Out Gate",
+    B_xz("gate-4-out-gate", "SRM Out Gate (University Building Entrance)", "SRM Out Gate (UB)",
          "Transit & Frontage", "Landmarks", -358.0, 0.0, 9, 24, 0.0,
-         1, "West Central Campus Gateway (SRM Out Gate)", 9.2,
+         1, "West Central Campus Gateway (SRM Out Gate Bus Stop)", 9.2,
          "Administrative building", "pink_arch_gate", "pinkWhite", shape="RECT",
          enterable=True, status="VERIFIED",
-         notes="OSM verified SRM Out Gate Bus Stop entrance on Main Central Avenue east of West Triangular Lake"),
+         notes="OSM node/14191104724 verified SRM Out Gate on Main Central Avenue directly west of University Building"),
 
     B_road("police-outpost", "Campus Security & Police Outpost", "Police Outpost",
-           "Main Campus", "Facilities", "arch-gate-avenue", 0, 0.68, +1, 6.0,
+           "Main Campus", "Facilities", "arch-gate-avenue", 0, 0.72, +1, 6.0,
            10, 8.5, 1, "Ground (880 sq. ft.)", 4.2,
            "Administrative building", "pavilion_small", "creamBlue", shape="RECT",
            status="VERIFIED", sqft=880),
 
-    B_road("main-entrance-food-joint", "SRM University Canteen (Gate 4 / Entrance Food Joint)", "Entrance Food Joint",
-           "Transit & Frontage", "Food & Cafeterias", "gst-highway", 1, 0.28, +1, 10.0,
-           24, 14, 1, "Roadside Tiffin, Parotta & Juice Stalls", 5.4,
+    B_road("main-entrance-food-joint", "SRM Gate 4 Entrance Food Joint & Tea Stalls", "Entrance Food Joint",
+           "Transit & Frontage", "Food & Cafeterias", "nh-service-road", 3, 0.24, +1, 7.5,
+           24, 13, 1, "Roadside Tiffin, Parotta & Juice Stalls", 5.4,
            "Cafeteria", "java_food_court", "terracottaCream", shape="L",
            enterable=True, status="VERIFIED",
-           notes="Student eatery strip opposite Potheri Station / Gate 4 side"),
+           notes="Student eatery strip on NH Service Road right outside SRM Gate No. 4 opposite Potheri Station"),
 
     B_road("durga-sami-market", "Durga Sami & Potheri Student Market", "Durga Sami Market",
-           "Transit & Frontage", "Facilities", "gst-highway", 0, 0.36, +1, 12.0,
+           "Transit & Frontage", "Facilities", "nh-service-road", 2, 0.36, +1, 8.0,
            28, 14, 2, "G + 1 Stationery, Xerox & General Shops", 7.6,
            "Small commercial shop", "market_arcade", "ochre", shape="L",
            status="APPROXIMATE"),

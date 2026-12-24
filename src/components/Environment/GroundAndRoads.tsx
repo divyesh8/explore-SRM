@@ -6,7 +6,6 @@ import {
   COVERED_WALKWAYS,
   ORIENTED_GREEN_ZONES,
   ORIENTED_PARKING_ZONES,
-  RAILWAY_CORRIDOR,
   ROAD_JUNCTIONS,
   ROAD_SEGMENTS,
   ROUNDABOUTS,
@@ -34,8 +33,6 @@ export function GroundAndRoads({ includePhysics = true }: { includePhysics?: boo
   const drainGrateMat = useMemo(() => stdMat('#2f333a', 0.55, 0.5), []);
   const parkingMat = useMemo(() => texMat('asphalt', [7, 5], '#55585e', 0.9), []);
   const accessibleBlueMat = useMemo(() => stdMat('#1f67c4', 0.72), []);
-  const ballastMat = useMemo(() => texMat('granite', [8, 40], '#76716b', 0.95), []);
-  const railSteelMat = useMemo(() => stdMat('#4a5058', 0.4, 0.75), []);
   const walkwayRoofMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#c8dce8', roughness: 0.35, metalness: 0.2 }), []);
   const walkwayPostMat = useMemo(() => stdMat('#303845', 0.45, 0.65), []);
   const waterMat = useMemo(
@@ -135,23 +132,9 @@ export function GroundAndRoads({ includePhysics = true }: { includePhysics?: boo
     });
   }, []);
 
-  const railway = useMemo(() => {
-    const [x1, z1] = RAILWAY_CORRIDOR[0];
-    const [x2, z2] = RAILWAY_CORRIDOR[1];
-    const dx = x2 - x1;
-    const dz = z2 - z1;
-    return {
-      cx: (x1 + x2) * 0.5,
-      cz: (z1 + z2) * 0.5,
-      length: Math.hypot(dx, dz),
-      yaw: Math.atan2(dx, dz),
-    };
-  }, []);
-
   const sportsField = ORIENTED_GREEN_ZONES.find((g) => g.id === 'sports-ground-field');
   const northStadium = ORIENTED_GREEN_ZONES.find((g) => g.id === 'north-stadium-field');
   const campusPark = ORIENTED_GREEN_ZONES.find((g) => g.id === 'campus-park');
-  const archRoad = ROAD_SEGMENTS.find((s) => s.roadId === 'arch-gate-avenue');
 
   const bw = WORLD_BOUNDS.x2 - WORLD_BOUNDS.x1;
   const bd = WORLD_BOUNDS.z2 - WORLD_BOUNDS.z1;
@@ -161,11 +144,11 @@ export function GroundAndRoads({ includePhysics = true }: { includePhysics?: boo
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[bcx, -0.05, bcz]} material={outerSoilMat}>
-        <planeGeometry args={[4200, 4200]} />
+        <planeGeometry args={[5200, 5200]} />
       </mesh>
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[bcx, 0, bcz]} material={groundMat} receiveShadow={shadowsOn}>
-        <planeGeometry args={[bw + 240, bd + 240]} />
+        <planeGeometry args={[bw + 320, bd + 320]} />
       </mesh>
 
       {includePhysics && (
@@ -205,21 +188,9 @@ export function GroundAndRoads({ includePhysics = true }: { includePhysics?: boo
         </RigidBody>
       )}
 
-      {/* Chennai–Chengalpattu Diagonal Suburban Railway Track Corridor (~35.2 deg NE) */}
-      <group position={[railway.cx, 0.02, railway.cz]} rotation={[0, railway.yaw, 0]}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} material={ballastMat} receiveShadow={shadowsOn}>
-          <planeGeometry args={[9.2, railway.length]} />
-        </mesh>
-        {[-2.2, -0.8, 0.8, 2.2].map((rx) => (
-          <mesh key={rx} position={[rx, 0.06, 0]} material={railSteelMat}>
-            <boxGeometry args={[0.12, 0.1, railway.length]} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* Arbitrary-Angle WGS84 Road Network + Black-and-White Indian Kerbs + Brick Sidewalks + Tactile Paving + Drainage */}
+      {/* Arbitrary-Angle WGS84 Campus Road Network + Black-and-White Indian Kerbs + Brick Sidewalks + Tactile Paving + Drainage */}
       {roadMeshes.map((r) => {
-        const showSidewalk = r.width >= 10.5 && r.roadId !== 'gst-highway' && r.length > 26;
+        const showSidewalk = r.width >= 10.5 && r.roadId !== 'nh-service-road' && r.length > 26;
         const walkLen = Math.max(4, r.length - 12);
         const showDrains = r.width >= 12 && r.roadId !== 'gst-highway' && r.length > 50;
         const drainCount = showDrains ? Math.min(6, Math.floor(walkLen / 34)) : 0;
@@ -347,17 +318,6 @@ export function GroundAndRoads({ includePhysics = true }: { includePhysics?: boo
           )}
         </group>
       ))}
-
-      {/* GST Road Zebra Pedestrian Crossing directly between Potheri Station & SRM Main Arch Gate */}
-      {archRoad && (
-        <group position={[archRoad.x1, 0.105, archRoad.z1]} rotation={[0, archRoad.yaw, 0]}>
-          {[-5.4, -3.6, -1.8, 0, 1.8, 3.6, 5.4].map((x) => (
-            <mesh key={x} position={[x, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} material={stripeWhite}>
-              <planeGeometry args={[0.95, 4.2]} />
-            </mesh>
-          ))}
-        </group>
-      )}
 
       {/* Building Front-Entrance Pedestrian Access Paths (connecting local +Z entrance to fronting road) */}
       {BUILDINGS.map(

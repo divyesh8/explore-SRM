@@ -1,18 +1,18 @@
 {
   "id": "main-arch-gate",
-  "name": "SRM Main Arch Gate (Pink & White Gateway)",
-  "shortName": "SRM Main Arch Gate",
+  "name": "SRM Gate No. 4 / Main Arch Gate (Potheri Entrance)",
+  "shortName": "SRM Gate No. 4 / Arch Gate",
   "zone": "Transit & Frontage",
   "category": "Landmarks",
-  "lat": 12.821223,
-  "lon": 80.038386,
-  "x": -631.1,
-  "z": 218.7,
+  "lat": 12.821073,
+  "lon": 80.038475,
+  "x": -621.4,
+  "z": 235.3,
   "width": 10.0,
   "depth": 28.0,
-  "rotY": -0.5743,
+  "rotY": -0.4019,
   "floors": 1,
-  "floorLabel": "Monumental Pink & White Archway",
+  "floorLabel": "Monumental Pink & White Gateway (Overbridge Landing)",
   "height": 11.5,
   "archPreset": "Administrative building",
   "archType": "pink_arch_gate",
@@ -39,5 +39,5 @@
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "Primary spawn gateway off NH32 facing SW Main Campus & Potheri Station"
+  "notes": "Primary Gate No. 4 / Arch Gate campus entrance connected to Potheri Station via NHAI Pedestrian Overbridge across NH32"
 }

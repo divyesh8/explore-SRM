@@ -1,7 +1,7 @@
 {
   "id": "gate-4-out-gate",
-  "name": "SRM Gate No. 4 / Out Gate Entrance",
-  "shortName": "Gate No. 4 / Out Gate",
+  "name": "SRM Out Gate (University Building Entrance)",
+  "shortName": "SRM Out Gate (UB)",
   "zone": "Transit & Frontage",
   "category": "Landmarks",
   "lat": 12.8232,
@@ -12,7 +12,7 @@
   "depth": 24.0,
   "rotY": 0.0,
   "floors": 1,
-  "floorLabel": "West Central Campus Gateway (SRM Out Gate)",
+  "floorLabel": "West Central Campus Gateway (SRM Out Gate Bus Stop)",
   "height": 9.2,
   "archPreset": "Administrative building",
   "archType": "pink_arch_gate",
@@ -39,5 +39,5 @@
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "OSM verified SRM Out Gate Bus Stop entrance on Main Central Avenue east of West Triangular Lake"
+  "notes": "OSM node/14191104724 verified SRM Out Gate on Main Central Avenue directly west of University Building"
 }
