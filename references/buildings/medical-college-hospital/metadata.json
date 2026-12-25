@@ -92,6 +92,11 @@
       -6.61
     ]
   ],
+  "frontingRoadId": "pf-hostel-road",
+  "entranceLocal": [
+    0.0,
+    28.0
+  ],
   "enterable": false,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

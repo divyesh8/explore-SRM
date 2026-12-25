@@ -44,6 +44,11 @@
       9.5
     ]
   ],
+  "frontingRoadId": "south-hostel-avenue",
+  "entranceLocal": [
+    0.0,
+    9.5
+  ],
   "enterable": false,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

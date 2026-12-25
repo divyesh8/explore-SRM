@@ -44,6 +44,11 @@
       11.0
     ]
   ],
+  "frontingRoadId": "ne-hostel-road",
+  "entranceLocal": [
+    0.0,
+    11.0
+  ],
   "enterable": false,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

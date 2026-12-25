@@ -52,6 +52,11 @@
       14.0
     ]
   ],
+  "frontingRoadId": "vendhar-promenade-ns",
+  "entranceLocal": [
+    0.0,
+    14.0
+  ],
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

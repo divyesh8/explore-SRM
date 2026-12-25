@@ -15,7 +15,7 @@
   "floorLabel": "G + 3 (41,127 sq. ft.)",
   "height": 15.4,
   "archPreset": "Academic block",
-  "archType": "courtyard_academic",
+  "archType": "main_academic_block",
   "palette": "sandTerracotta",
   "footprintShape": "U",
   "footprint": [
@@ -51,6 +51,11 @@
       -22.0,
       11.0
     ]
+  ],
+  "frontingRoadId": "sw-main-spine-rd",
+  "entranceLocal": [
+    0.0,
+    11.0
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

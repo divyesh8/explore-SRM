@@ -36,6 +36,11 @@
       8.0
     ]
   ],
+  "frontingRoadId": "ub-hostels-ns-avenue",
+  "entranceLocal": [
+    0.0,
+    8.0
+  ],
   "enterable": false,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

@@ -80,6 +80,11 @@
       -15.31
     ]
   ],
+  "frontingRoadId": "general-hospital-drive",
+  "entranceLocal": [
+    -43.5,
+    0.0
+  ],
   "enterable": false,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

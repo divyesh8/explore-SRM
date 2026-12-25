@@ -4,13 +4,13 @@
   "shortName": "Entrance Food Joint",
   "zone": "Transit & Frontage",
   "category": "Food & Cafeterias",
-  "lat": 12.821508,
-  "lon": 80.038577,
-  "x": -610.3,
-  "z": 187.2,
+  "lat": 12.820059,
+  "lon": 80.037458,
+  "x": -731.8,
+  "z": 347.5,
   "width": 24.0,
   "depth": 13.0,
-  "rotY": -2.1663,
+  "rotY": -2.1745,
   "floors": 1,
   "floorLabel": "Roadside Tiffin, Parotta & Juice Stalls",
   "height": 5.4,
@@ -43,6 +43,11 @@
       -12.0,
       6.5
     ]
+  ],
+  "frontingRoadId": "nh-service-road",
+  "entranceLocal": [
+    -6.7,
+    6.5
   ],
   "enterable": true,
   "verificationStatus": "VERIFIED",

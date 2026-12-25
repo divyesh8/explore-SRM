@@ -46,13 +46,12 @@ def xz_to_geo(x: float, z: float) -> tuple[float, float]:
 #   SRM Auditorium Road (z = -155): West Lake Rd (-375, -155) -> Tech Park 1/2 & Auditorium -> PF Hostel Rd (+340, -155)
 #   PF HOSTEL ROAD (x = +340): South Perimeter (+340, +335) -> Hospital Bus Stop (+340, 0) -> Auditorium Rd (+340, -155) -> Estancia (+550, -390)
 ROAD_DEFS_XZ = [
-    # 1. Parallel NH Service Road (OSM way/35460609, SE flank of 6-lane divided GST Road / NH32!)
-    #    The 6-lane divided NH32 main highway itself is defined in `src/data/external/highways.ts` 23m NW of this road!
+    # 1. Parallel NH Service Road (OSM way/35460609, 21.5m SE of 6-lane divided GST Road / NH32 centerline!)
     {"id": "nh-service-road", "name": "NH32 Service Road (Potheri – SRM Frontage)", "width": 8.0, "median": False, "kind": "primary",
-     "points": [[-965, 520], [-879, 444], [-726, 320], [-655, 221], [-531, 38], [-360, -220], [-185, -472]]},
-    # 2. SRM Gate No. 4 / Main Arch Gate Entrance Road off NH Service Road into SW Main Campus
-    {"id": "arch-gate-avenue", "name": "SRM Gate No. 4 / Main Arch Gate Road", "width": 13.0, "median": True, "kind": "primary",
-     "points": [[-655, 221], [-575, 255]]},
+     "points": [[-995, 578], [-845, 480], [-725, 306], [-691, 256], [-540, 38], [-360, -220], [-185, -472]]},
+    # 2. SRM Gate No. 4 / Main Arch Gate Entrance Avenue off NH Service Road straight into SW Main Campus
+    {"id": "arch-gate-avenue", "name": "SRM Gate No. 4 / Main Arch Gate Avenue", "width": 13.0, "median": True, "kind": "primary",
+     "points": [[-691, 256], [-575, 255]]},
     # 3. SW Main Campus Engineering & Hangar Road Network (south of West Triangular Lake, angled ~31° parallel to GST/Lake!)
     {"id": "sw-main-north-rd", "name": "Hi-Tech & Mechanical Road", "width": 10.5, "median": False, "kind": "primary",
      "points": [[-575, 255], [-460, 175], [-365, 240]]},
@@ -110,6 +109,12 @@ ROAD_DEFS_XZ = [
     # 17. Vendhar Square Internal Promenade (N-S path dividing Vendhar Square & North Sports Ground!)
     {"id": "vendhar-promenade-ns", "name": "Vendhar Square Promenade", "width": 9.5, "median": False, "kind": "secondary",
      "points": [[165, -155], [165, 0]]},
+    # 18. BEL & MBA Academic Lane (OSM E-W internal lane giving MBA Block, BEL Lab & Central Parking direct road frontage!)
+    {"id": "bel-mba-academic-lane", "name": "BEL & School of Management Lane", "width": 9.5, "median": False, "kind": "secondary",
+     "points": [[-170, -76], [68, -76]]},
+    # 19. SRM General Hospital Clinical Loop Drive (connects Central Avenue directly past 5-spoke General Hospital West Portico!)
+    {"id": "general-hospital-drive", "name": "SRM General Hospital Ambulance & Clinical Drive", "width": 10.0, "median": False, "kind": "secondary",
+     "points": [[420, 0], [426, 24], [426, 145]]},
 ]
 
 ROADS = []
@@ -142,8 +147,8 @@ for rb in ROUNDABOUT_DEFS_XZ:
 # Verified Short SRM Entrance Frontage Compound Walls ONLY (Section 6 — unnecessary continuous walls removed!)
 # Full classified wall inventory (including railway safety barriers & highway median barriers) lives in `src/data/external/walls.ts`.
 CAMPUS_WALL_SEGMENTS = [
-    [[-646, 260], [-634, 244]],  # Short SW entrance wing flanking Gate No. 4 / Arch Gate
-    [[-616, 212], [-598, 186]],  # Short NE entrance wing flanking Gate No. 4 / Arch Gate
+    [[-654, 276], [-646, 271]],  # Short SW entrance wing flanking Gate No. 4 / Arch Gate
+    [[-646, 240], [-634, 224]],  # Short NE entrance wing flanking Gate No. 4 / Arch Gate
     [[-374, -198], [-348, -236]], # Short entrance frontage wall at SRM North Gate
 ]
 
@@ -291,8 +296,10 @@ def B_xz(
     bid, name, short_name, zone, category, x, z, w, d, rot_y,
     floors, floor_label, height, arch_preset, arch_type, palette,
     shape="RECT", enterable=False, status="VERIFIED", sqft=None, notes="",
+    fronting_road_id="main-central-avenue", entrance_local=None,
 ):
     lat, lon = xz_to_geo(x, z)
+    ent = entrance_local if entrance_local is not None else [0.0, round(float(d) * 0.5, 2)]
     return {
         "id": bid,
         "name": name,
@@ -314,6 +321,8 @@ def B_xz(
         "palette": palette,
         "footprintShape": shape,
         "footprint": make_footprint(shape, float(w), float(d)),
+        "frontingRoadId": fronting_road_id,
+        "entranceLocal": [round(float(ent[0]), 2), round(float(ent[1]), 2)],
         "enterable": bool(enterable),
         "verificationStatus": status,  # 'VERIFIED' | 'APPROXIMATE' | 'UNKNOWN'
         "officialSqFt": sqft,
@@ -326,12 +335,14 @@ def B_road(
     road_id, seg_idx, t, side, verge_m,
     w, d, floors, floor_label, height, arch_preset, arch_type, palette,
     shape="RECT", enterable=False, status="VERIFIED", sqft=None, notes="",
+    entrance_local=None,
 ):
     bx, bz, rot_y = road_site(road_id, seg_idx, t, side, verge_m, d)
     return B_xz(
         bid, name, short_name, zone, category, bx, bz, w, d, rot_y,
         floors, floor_label, height, arch_preset, arch_type, palette,
         shape=shape, enterable=enterable, status=status, sqft=sqft, notes=notes,
+        fronting_road_id=road_id, entrance_local=entrance_local,
     )
 
 
@@ -355,13 +366,15 @@ STRUCTURES = [
          2, "3 Platforms • 3 Electrified Tracks • Track Footbridge", 10.2,
          "Administrative building", "railway_station", "station", shape="RECT",
          enterable=True, status="VERIFIED",
-         notes="OSM node/5311775878 (12.820757°N, 80.036875°E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB"),
+         fronting_road_id="nh-service-road", entrance_local=[8.0, 13.0],
+         notes="OSM node/5311775878 (12.820757°N, 80.036875°E) verified ~55m NW of 6-lane GST Road (NH32) & ~618m SW of UB"),
 
     B_xz("main-arch-gate", "SRM Gate No. 4 / Main Arch Gate (Potheri Entrance)", "SRM Gate No. 4 / Arch Gate",
          "Transit & Frontage", "Landmarks", _ag_x, _ag_z, 10, 28, ROT_ARCH_STRADDLE,
          1, "Monumental Pink & White Gateway (Overbridge Landing)", 11.5,
          "Administrative building", "pink_arch_gate", "pinkWhite", shape="RECT",
          enterable=True, status="VERIFIED",
+         fronting_road_id="arch-gate-avenue", entrance_local=[-5.0, 0.0],
          notes="Primary Gate No. 4 / Arch Gate campus entrance connected to Potheri Station via NHAI Pedestrian Overbridge across NH32"),
 
     B_xz("gate-4-out-gate", "SRM Out Gate (University Building Entrance)", "SRM Out Gate (UB)",
@@ -369,26 +382,27 @@ STRUCTURES = [
          1, "West Central Campus Gateway (SRM Out Gate Bus Stop)", 9.2,
          "Administrative building", "pink_arch_gate", "pinkWhite", shape="RECT",
          enterable=True, status="VERIFIED",
+         fronting_road_id="main-central-avenue", entrance_local=[-4.5, 0.0],
          notes="OSM node/14191104724 verified SRM Out Gate on Main Central Avenue directly west of University Building"),
 
     B_road("police-outpost", "Campus Security & Police Outpost", "Police Outpost",
-           "Main Campus", "Facilities", "arch-gate-avenue", 0, 0.72, +1, 6.0,
+           "Main Campus", "Facilities", "arch-gate-avenue", 0, 0.68, -1, 6.0,
            10, 8.5, 1, "Ground (880 sq. ft.)", 4.2,
            "Administrative building", "pavilion_small", "creamBlue", shape="RECT",
            status="VERIFIED", sqft=880),
 
     B_road("main-entrance-food-joint", "SRM Gate 4 Entrance Food Joint & Tea Stalls", "Entrance Food Joint",
-           "Transit & Frontage", "Food & Cafeterias", "nh-service-road", 3, 0.24, +1, 7.5,
+           "Transit & Frontage", "Food & Cafeterias", "nh-service-road", 1, 0.82, +1, 7.5,
            24, 13, 1, "Roadside Tiffin, Parotta & Juice Stalls", 5.4,
            "Cafeteria", "java_food_court", "terracottaCream", shape="L",
-           enterable=True, status="VERIFIED",
+           enterable=True, status="VERIFIED", entrance_local=[-6.7, 6.5],
            notes="Student eatery strip on NH Service Road right outside SRM Gate No. 4 opposite Potheri Station"),
 
     B_road("durga-sami-market", "Durga Sami & Potheri Student Market", "Durga Sami Market",
-           "Transit & Frontage", "Facilities", "nh-service-road", 2, 0.36, +1, 8.0,
+           "Transit & Frontage", "Facilities", "nh-service-road", 1, 0.45, +1, 8.0,
            28, 14, 2, "G + 1 Stationery, Xerox & General Shops", 7.6,
            "Small commercial shop", "market_arcade", "ochre", shape="L",
-           status="APPROXIMATE"),
+           status="APPROXIMATE", entrance_local=[-7.8, 7.0]),
 
     B_road("srm-hotel", "SRM Hotel (Kattankulathur)", "SRM Hotel",
            "Transit & Frontage", "Facilities", "west-lake-road", 1, 0.46, -1, 10.0,
@@ -461,32 +475,32 @@ STRUCTURES = [
     B_road("hitech-block", "Hi-Tech Engineering Block", "Hi-Tech Block (G+6)",
            "Main Campus", "Academic Buildings", "sw-main-north-rd", 0, 0.36, -1, 8.0,
            48, 26, 7, "G + 6 (103,345 sq. ft.)", 26.2,
-           "Academic block", "stepped_fins", "blueSilver", shape="H",
+           "Academic block", "hitech_block", "blueSilver", shape="H",
            status="VERIFIED", sqft=103345,
            notes="OSM Quadrant A verified NW corner of SW Main Campus south of West Lake (R2CQ+CH7)"),
 
     B_road("mech-a-block", "Mechanical 'A' Block", "Mechanical A (G+3)",
            "Main Campus", "Academic Buildings", "sw-main-north-rd", 0, 0.72, -1, 7.0,
            27, 16, 4, "G + 3 (18,212 sq. ft.)", 15.0,
-           "Academic block", "academic_verandah", "sandBlue", shape="RECT",
+           "Academic block", "mech_block_a", "sandBlue", shape="RECT",
            status="VERIFIED", sqft=18212),
 
     B_road("mech-b-block", "Mechanical 'B' Block", "Mechanical B (G+3)",
            "Main Campus", "Academic Buildings", "sw-main-north-rd", 1, 0.34, +1, 7.0,
            33, 19, 4, "G + 3 (29,201 sq. ft.)", 15.2,
-           "Academic block", "courtyard_academic", "sandTerracotta", shape="L",
-           status="VERIFIED", sqft=29201),
+           "Academic block", "mech_block_b", "sandTerracotta", shape="L",
+           status="VERIFIED", sqft=29201, entrance_local=[-9.2, 9.5]),
 
     B_road("mech-c-block", "Mechanical 'C' Block", "Mechanical C (G+3)",
            "Main Campus", "Academic Buildings", "sw-main-north-rd", 0, 0.44, +1, 7.0,
            27, 16, 4, "G + 3 (18,998 sq. ft.)", 15.0,
-           "Academic block", "academic_verandah", "ochre", shape="RECT",
+           "Academic block", "mech_block_c", "ochre", shape="RECT",
            status="APPROXIMATE", sqft=18998),
 
     B_road("mech-d-block", "Mechanical 'D' Block", "Mechanical D (G+2)",
            "Main Campus", "Academic Buildings", "sw-main-north-rd", 0, 0.76, +1, 7.0,
            24, 14, 3, "G + 2 (9,948 sq. ft.)", 11.4,
-           "Academic block", "industrial_academic", "sandBlue", shape="RECT",
+           "Academic block", "mech_block_d", "sandBlue", shape="RECT",
            status="APPROXIMATE", sqft=9948),
 
     B_road("mech-e-block", "Mechanical 'E' Workshop Block", "Mechanical E (Ground)",
@@ -498,7 +512,7 @@ STRUCTURES = [
     B_road("main-block", "Main Academic Block (Main Campus)", "Main Block (G+3)",
            "Main Campus", "Academic Buildings", "sw-main-spine-rd", 0, 0.36, +1, 8.0,
            44, 22, 4, "G + 3 (41,127 sq. ft.)", 15.4,
-           "Academic block", "courtyard_academic", "sandTerracotta", shape="U",
+           "Academic block", "main_academic_block", "sandTerracotta", shape="U",
            status="VERIFIED", sqft=41127,
            notes="OSM Quadrant A verified SW Main Campus foundational academic block"),
 
@@ -526,15 +540,15 @@ STRUCTURES = [
     B_road("es-block", "Electrical Sciences Block (ES Block)", "Electrical Sciences (G+3)",
            "Main Campus", "Academic Buildings", "sw-main-south-rd", 0, 0.56, +1, 8.0,
            46, 25, 4, "G + 3 (55,483 sq. ft.)", 15.6,
-           "Academic block", "courtyard_academic", "creamBlue", shape="U",
+           "Academic block", "es_block", "creamBlue", shape="U",
            status="VERIFIED", sqft=55483,
            notes="OSM Quadrant A/C verified south of Main Block in SW Main Campus"),
 
     B_road("automobile-block", "Automobile Engineering Block", "Automobile Block (G+2)",
            "Main Campus", "Academic Buildings", "sw-main-south-rd", 1, 0.34, +1, 7.5,
            38, 22, 3, "G + 2 (33,963 sq. ft.)", 11.8,
-           "Workshop / Hangar", "industrial_academic", "ochre", shape="L",
-           status="APPROXIMATE", sqft=33963),
+           "Workshop / Hangar", "automobile_block", "ochre", shape="L",
+           status="APPROXIMATE", sqft=33963, entrance_local=[-10.6, 11.0]),
 
     B_road("structural-lab", "Structural Engineering Laboratory", "Structural Lab (G+1)",
            "Main Campus", "Academic Buildings", "sw-main-south-rd", 1, 0.72, +1, 7.5,
@@ -595,7 +609,7 @@ STRUCTURES = [
          "Annexure II", "Landmarks", 68.0, 0.0, 14, 14, 0.0,
          1, "18.5m Four-Face Monumental Spire", 18.5,
          "Administrative building", "clock_tower", "clockCream", shape="OCT",
-         status="VERIFIED",
+         status="VERIFIED", fronting_road_id="main-central-avenue", entrance_local=[0.0, 7.0],
          notes="Central 4-way roundabout monument east of Java & south of Vendhar Square (R2FV+5WG)"),
 
     B_road("java-food-court", "Java Green / Java Food Court", "Java Food Court",
@@ -613,64 +627,64 @@ STRUCTURES = [
            notes="OSM Quadrant B verified Vendhar Square immediately NE of Clock Tower Roundabout (R2FW+83)"),
 
     B_road("vendhar-museum", "Vendhar Museum — Makers of the Modern World (Oct 2024)", "Vendhar Museum (2024)",
-           "Annexure I", "Landmarks", "clock-tower-ns-spine", 1, 0.54, +1, 8.5,
+           "Annexure I", "Landmarks", "clock-tower-ns-spine", 1, 0.30, +1, 8.5,
            42, 31, 2, "14,000 sq. ft. • 30 Zones • 500+ Exhibits", 11.5,
            "Research building", "vendhar_museum", "creamGold", shape="U",
            enterable=True, status="VERIFIED", sqft=14000,
            notes="Inaugurated Oct 17, 2024; R2FV+QX7 on Swami Vivekananda Rd — enterable sculpture & AI exhibition hall!"),
 
     B_road("basic-engineering-lab", "Basic Engineering Lab (BEL Lab)", "BEL Lab (G+5)",
-           "Annexure I", "Academic Buildings", "ub-hostels-ns-avenue", 1, 0.62, -1, 14.0,
+           "Annexure I", "Academic Buildings", "bel-mba-academic-lane", 0, 0.22, +1, 8.0,
            38, 28, 6, "G + 5 (80,842 sq. ft.)", 22.4,
-           "Research building", "courtyard_academic", "sandBlue", shape="U",
+           "Research building", "bel_lab", "sandBlue", shape="U",
            status="VERIFIED", sqft=80842,
-           notes="OSM Quadrant A/B verified east of UB & west of MBA Block"),
+           notes="OSM Quadrant A/B verified east of UB & west of MBA Block along BEL & Management Lane"),
 
     B_road("mba-block", "School of Management (MBA Block)", "MBA Block (G+4)",
-           "Annexure I", "Academic Buildings", "main-central-avenue", 1, 0.56, -1, 46.0,
+           "Annexure I", "Academic Buildings", "bel-mba-academic-lane", 0, 0.56, +1, 8.0,
            38, 28, 5, "G + 4 (66,933 sq. ft.)", 18.8,
-           "Academic block", "glass_office", "creamGold", shape="L",
-           status="VERIFIED", sqft=66933,
+           "Academic block", "mba_management", "creamGold", shape="L",
+           status="VERIFIED", sqft=66933, entrance_local=[-10.6, 14.0],
            notes="OSM Quadrant B verified immediately east of BEL Lab & south of Architecture Block"),
 
     B_road("architecture-block", "School of Architecture (Main Studio)", "Architecture Block (G+5)",
-           "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.56, +1, 8.0,
+           "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.50, +1, 8.0,
            30, 20, 6, "G + 5 (23,788 sq. ft.)", 22.0,
            "Academic block", "arch_studio", "brickConcrete", shape="L",
-           status="VERIFIED", sqft=23788,
+           status="VERIFIED", sqft=23788, entrance_local=[-8.4, 10.0],
            notes="OSM Quadrant B verified directly north of MBA Block along SRM Auditorium Road"),
 
     B_road("barch-a-block", "B.Arch 'A' Design Studio Block", "B.Arch A Block (G+5)",
-           "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.34, +1, 8.0,
+           "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.28, +1, 8.0,
            24, 16, 6, "G + 5 (20,726 sq. ft.)", 21.8,
            "Academic block", "arch_studio", "terracottaCream", shape="RECT",
            status="VERIFIED", sqft=20726),
 
     B_road("barch-b-block", "B.Arch 'B' Studio Block", "B.Arch B Block (G+4)",
-           "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.78, +1, 8.0,
+           "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.70, +1, 8.0,
            26, 18, 5, "G + 4 (24,364 sq. ft.)", 18.4,
            "Academic block", "arch_studio", "brickConcrete", shape="L",
-           status="VERIFIED", sqft=24364),
+           status="VERIFIED", sqft=24364, entrance_local=[-7.3, 9.0]),
 
     # --- 5. ANNEXURE I NORTH: BIOTECH, C V RAMAN, LAW (2025), TECH PARK I & II, TP GANESAN AUDITORIUM ---
     B_road("bioengineering-block", "Biotechnology / Bioengineering Block", "Biotech Block (G+6)",
            "Annexure I", "Academic Buildings", "srm-auditorium-road", 1, 0.62, -1, 10.0,
            46, 30, 7, "G + 6 (120,554 sq. ft.)", 26.2,
-           "Research building", "stepped_fins", "tealWhite", shape="H",
+           "Research building", "bioengineering_block", "tealWhite", shape="H",
            status="VERIFIED", sqft=120554,
            notes="OSM Quadrant B verified directly north of Architecture Block across SRM Auditorium Road"),
 
     B_road("raman-research-park", "Sir C. V. Raman Block & Research Park (SCIF)", "C. V. Raman Research Park (G+9)",
            "Annexure I", "Academic Buildings", "north-research-road", 1, 0.56, +1, 9.0,
            74, 34, 10, "G + 9 (81,727 sq. ft. + SCIF)", 36.5,
-           "Research building", "research_tower", "blueSilver", shape="L",
-           status="VERIFIED", sqft=81727,
+           "Research building", "raman_research_park", "blueSilver", shape="L",
+           status="VERIFIED", sqft=81727, entrance_local=[-20.7, 17.0],
            notes="OSM Quadrant B verified L-shaped C V Raman Block north of Biotech Block"),
 
     B_road("srm-school-of-law", "SRM School of Law Building (2025)", "School of Law (2025)",
            "Annexure I", "Academic Buildings", "north-research-road", 0, 0.50, +1, 9.0,
            40, 24, 5, "G + 4 Modern Law & Moot Court Block (2025)", 19.2,
-           "Academic block", "courtyard_academic", "creamGold", shape="U",
+           "Academic block", "law_moot_court", "creamGold", shape="U",
            status="APPROXIMATE",
            notes="Inaugurated 2025 — modern dedicated SRM School of Law building with moot court"),
 
@@ -703,7 +717,7 @@ STRUCTURES = [
            "Annexure I", "Academic Buildings", "srm-auditorium-road", 2, 0.49, -1, 10.0,
            42, 34, 16, "G + 15 Separate Orange High-Rise Tower", 58.0,
            "Technology tower", "tech_park_2", "orangeTower", shape="L",
-           status="VERIFIED",
+           status="VERIFIED", entrance_local=[-8.0, 17.0],
            notes="OSM Quadrant B verified immediately east of SRM Tech Park I along SRM Auditorium Road"),
 
     B_road("tp-ganesan-auditorium", "Dr. T. P. Ganesan Auditorium", "TP Ganesan Auditorium",
@@ -758,7 +772,7 @@ STRUCTURES = [
          "Medical & Facilities", "Facilities", 482.0, 24.0, 92, 86, 0.0,
          7, "G + 6 Radial Multi-Wing Hospital + F-Block Food Court", 26.5,
          "Hospital", "radial_hospital", "hospitalWhite", shape="STAR",
-         status="VERIFIED",
+         status="VERIFIED", fronting_road_id="general-hospital-drive", entrance_local=[-43.5, 0.0],
          notes="OSM Quadrant D iconic radiating 5-spoke star hospital footprint east of SRM Global Hospitals!"),
 
     B_road("medical-college-hospital", "SRM Medical College Hospital & Research Centre", "Medical College Hospital",
@@ -1248,6 +1262,8 @@ export function worldToGeo(x: number, z: number): {{ lat: number; lon: number }}
         "  palette: string;",
         "  footprintShape: string;",
         "  footprint: [number, number][];",
+        "  frontingRoadId: string;",
+        "  entranceLocal: [number, number];",
         "  enterable: boolean;",
         "  verificationStatus: VerificationStatus;",
         "  officialSqFt: number | null;",

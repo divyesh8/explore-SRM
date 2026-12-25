@@ -94,17 +94,54 @@ export function ThirdPersonCamera() {
     if (st.inspectMode === 'building') {
       const b = BUILDINGS.find((s) => s.id === st.inspectBuildingId) ?? BUILDINGS[0];
       const orb = orbitRef.current;
+      if (cameraState.buildingInspectPreset) {
+        const span = Math.max(b.width, b.depth, b.height * 1.15);
+        const baseR = Math.max(24, Math.min(185, span * 1.45));
+        switch (cameraState.buildingInspectPreset) {
+          case 'front':
+            orb.yaw = b.rotY;
+            orb.pitch = 0.22;
+            orb.radius = baseR;
+            break;
+          case 'right':
+            orb.yaw = b.rotY + Math.PI * 0.5;
+            orb.pitch = 0.24;
+            orb.radius = baseR;
+            break;
+          case 'rear':
+            orb.yaw = b.rotY + Math.PI;
+            orb.pitch = 0.24;
+            orb.radius = baseR;
+            break;
+          case 'left':
+            orb.yaw = b.rotY - Math.PI * 0.5;
+            orb.pitch = 0.24;
+            orb.radius = baseR;
+            break;
+          case 'elevated':
+            orb.yaw = b.rotY + 0.58;
+            orb.pitch = 0.62;
+            orb.radius = baseR * 1.15;
+            break;
+          case 'top':
+            orb.yaw = b.rotY;
+            orb.pitch = 1.46;
+            orb.radius = Math.max(46, span * 1.85);
+            break;
+        }
+        cameraState.buildingInspectPreset = null;
+      }
       if (!st.paused) {
         orb.yaw -= input.lookDX * 0.0045;
-        orb.pitch = Math.max(0.08, Math.min(1.38, orb.pitch + input.lookDY * 0.004));
+        orb.pitch = Math.max(0.06, Math.min(1.5, orb.pitch + input.lookDY * 0.004));
         input.lookDX = 0;
         input.lookDY = 0;
         if (input.left) orb.yaw -= 1.3 * dt;
         if (input.right) orb.yaw += 1.3 * dt;
-        if (input.forward) orb.pitch = Math.min(1.38, orb.pitch + 0.9 * dt);
-        if (input.backward) orb.pitch = Math.max(0.08, orb.pitch - 0.9 * dt);
+        if (input.forward) orb.pitch = Math.min(1.5, orb.pitch + 0.9 * dt);
+        if (input.backward) orb.pitch = Math.max(0.06, orb.pitch - 0.9 * dt);
         if (input.zoomDelta !== 0) {
-          orb.radius = Math.max(14, Math.min(260, orb.radius + input.zoomDelta * 0.08));
+          orb.radius = Math.max(14, Math.min(280, orb.radius + input.zoomDelta * 0.08));
           input.zoomDelta = 0;
         }
       }

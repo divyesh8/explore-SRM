@@ -52,6 +52,11 @@
       15.0
     ]
   ],
+  "frontingRoadId": "main-central-avenue",
+  "entranceLocal": [
+    0.0,
+    15.0
+  ],
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

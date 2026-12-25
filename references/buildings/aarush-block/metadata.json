@@ -36,6 +36,11 @@
       3.25
     ]
   ],
+  "frontingRoadId": "sw-hangar-connector",
+  "entranceLocal": [
+    0.0,
+    3.25
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": 780,

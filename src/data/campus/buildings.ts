@@ -38,6 +38,8 @@ export interface CampusStructure {
   palette: string;
   footprintShape: string;
   footprint: [number, number][];
+  frontingRoadId: string;
+  entranceLocal: [number, number];
   enterable: boolean;
   verificationStatus: VerificationStatus;
   officialSqFt: number | null;
@@ -84,10 +86,15 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "nh-service-road",
+    "entranceLocal": [
+      8.0,
+      13.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB",
+    "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~55m NW of 6-lane GST Road (NH32) & ~618m SW of UB",
     "glb": "/models/buildings/potheri-station.glb"
   },
   {
@@ -96,13 +103,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "SRM Gate No. 4 / Arch Gate",
     "zone": "Transit & Frontage",
     "category": "Landmarks",
-    "lat": 12.821073,
-    "lon": 80.038475,
-    "x": -621.4,
-    "z": 235.3,
+    "lat": 12.82089,
+    "lon": 80.038283,
+    "x": -642.3,
+    "z": 255.6,
     "width": 10.0,
     "depth": 28.0,
-    "rotY": -0.4019,
+    "rotY": 0.0086,
     "floors": 1,
     "floorLabel": "Monumental Pink & White Gateway (Overbridge Landing)",
     "height": 11.5,
@@ -127,6 +134,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -5.0,
         14.0
       ]
+    ],
+    "frontingRoadId": "arch-gate-avenue",
+    "entranceLocal": [
+      -5.0,
+      0.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -172,6 +184,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         12.0
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      -4.5,
+      0.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -184,13 +201,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "Police Outpost",
     "zone": "Main Campus",
     "category": "Facilities",
-    "lat": 12.820842,
-    "lon": 80.038635,
-    "x": -604.0,
-    "z": 260.9,
+    "lat": 12.821043,
+    "lon": 80.038559,
+    "x": -612.3,
+    "z": 238.6,
     "width": 10.0,
     "depth": 8.5,
-    "rotY": 2.7397,
+    "rotY": 0.0086,
     "floors": 1,
     "floorLabel": "Ground (880 sq. ft.)",
     "height": 4.2,
@@ -216,6 +233,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         4.25
       ]
     ],
+    "frontingRoadId": "arch-gate-avenue",
+    "entranceLocal": [
+      0.0,
+      4.25
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 880,
@@ -228,13 +250,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "Entrance Food Joint",
     "zone": "Transit & Frontage",
     "category": "Food & Cafeterias",
-    "lat": 12.821508,
-    "lon": 80.038577,
-    "x": -610.3,
-    "z": 187.2,
+    "lat": 12.820059,
+    "lon": 80.037458,
+    "x": -731.8,
+    "z": 347.5,
     "width": 24.0,
     "depth": 13.0,
-    "rotY": -2.1663,
+    "rotY": -2.1745,
     "floors": 1,
     "floorLabel": "Roadside Tiffin, Parotta & Juice Stalls",
     "height": 5.4,
@@ -268,6 +290,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         6.5
       ]
     ],
+    "frontingRoadId": "nh-service-road",
+    "entranceLocal": [
+      -6.7,
+      6.5
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -280,13 +307,13 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "Durga Sami Market",
     "zone": "Transit & Frontage",
     "category": "Facilities",
-    "lat": 12.82053,
-    "lon": 80.037889,
-    "x": -685.0,
-    "z": 295.4,
+    "lat": 12.819471,
+    "lon": 80.037056,
+    "x": -775.4,
+    "z": 412.5,
     "width": 28.0,
     "depth": 14.0,
-    "rotY": -2.193,
+    "rotY": -2.1745,
     "floors": 2,
     "floorLabel": "G + 1 Stationery, Xerox & General Shops",
     "height": 7.6,
@@ -319,6 +346,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -14.0,
         7.0
       ]
+    ],
+    "frontingRoadId": "nh-service-road",
+    "entranceLocal": [
+      -7.8,
+      7.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -380,6 +412,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         16.0
       ]
     ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      16.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -440,6 +477,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -0.6
       ]
     ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      7.5
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -483,6 +525,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -14.0,
         6.0
       ]
+    ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      6.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -560,6 +607,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         23.0
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      23.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 466419,
@@ -620,6 +672,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -1.12
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      14.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -671,6 +728,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -15.0,
         9.5
       ]
+    ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      9.5
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -732,6 +794,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -0.56
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      7.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -775,6 +842,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -8.0,
         5.0
       ]
+    ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      5.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -820,6 +892,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         4.25
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      4.25
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -864,6 +941,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         5.0
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      5.0
+    ],
     "enterable": true,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -887,7 +969,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 6 (103,345 sq. ft.)",
     "height": 26.2,
     "archPreset": "Academic block",
-    "archType": "stepped_fins",
+    "archType": "hitech_block",
     "palette": "blueSilver",
     "footprintShape": "H",
     "footprint": [
@@ -940,6 +1022,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "sw-main-north-rd",
+    "entranceLocal": [
+      0.0,
+      13.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 103345,
@@ -963,7 +1050,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 3 (18,212 sq. ft.)",
     "height": 15.0,
     "archPreset": "Academic block",
-    "archType": "academic_verandah",
+    "archType": "mech_block_a",
     "palette": "sandBlue",
     "footprintShape": "RECT",
     "footprint": [
@@ -983,6 +1070,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -13.5,
         8.0
       ]
+    ],
+    "frontingRoadId": "sw-main-north-rd",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -1007,7 +1099,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 3 (29,201 sq. ft.)",
     "height": 15.2,
     "archPreset": "Academic block",
-    "archType": "courtyard_academic",
+    "archType": "mech_block_b",
     "palette": "sandTerracotta",
     "footprintShape": "L",
     "footprint": [
@@ -1036,6 +1128,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.5
       ]
     ],
+    "frontingRoadId": "sw-main-north-rd",
+    "entranceLocal": [
+      -9.2,
+      9.5
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 29201,
@@ -1059,7 +1156,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 3 (18,998 sq. ft.)",
     "height": 15.0,
     "archPreset": "Academic block",
-    "archType": "academic_verandah",
+    "archType": "mech_block_c",
     "palette": "ochre",
     "footprintShape": "RECT",
     "footprint": [
@@ -1079,6 +1176,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -13.5,
         8.0
       ]
+    ],
+    "frontingRoadId": "sw-main-north-rd",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1103,7 +1205,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 2 (9,948 sq. ft.)",
     "height": 11.4,
     "archPreset": "Academic block",
-    "archType": "industrial_academic",
+    "archType": "mech_block_d",
     "palette": "sandBlue",
     "footprintShape": "RECT",
     "footprint": [
@@ -1123,6 +1225,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -12.0,
         7.0
       ]
+    ],
+    "frontingRoadId": "sw-main-north-rd",
+    "entranceLocal": [
+      0.0,
+      7.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1168,6 +1275,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.0
       ]
     ],
+    "frontingRoadId": "sw-main-north-rd",
+    "entranceLocal": [
+      0.0,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 7866,
@@ -1191,7 +1303,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 3 (41,127 sq. ft.)",
     "height": 15.4,
     "archPreset": "Academic block",
-    "archType": "courtyard_academic",
+    "archType": "main_academic_block",
     "palette": "sandTerracotta",
     "footprintShape": "U",
     "footprint": [
@@ -1227,6 +1339,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -22.0,
         11.0
       ]
+    ],
+    "frontingRoadId": "sw-main-spine-rd",
+    "entranceLocal": [
+      0.0,
+      11.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -1288,6 +1405,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -0.68
       ]
     ],
+    "frontingRoadId": "sw-main-spine-rd",
+    "entranceLocal": [
+      0.0,
+      8.5
+    ],
     "enterable": true,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 40018,
@@ -1331,6 +1453,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -23.0,
         12.5
       ]
+    ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      12.5
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -1376,6 +1503,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         12.5
       ]
     ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      12.5
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 28238,
@@ -1399,7 +1531,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 3 (55,483 sq. ft.)",
     "height": 15.6,
     "archPreset": "Academic block",
-    "archType": "courtyard_academic",
+    "archType": "es_block",
     "palette": "creamBlue",
     "footprintShape": "U",
     "footprint": [
@@ -1436,6 +1568,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         12.5
       ]
     ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      0.0,
+      12.5
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 55483,
@@ -1459,7 +1596,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 2 (33,963 sq. ft.)",
     "height": 11.8,
     "archPreset": "Workshop / Hangar",
-    "archType": "industrial_academic",
+    "archType": "automobile_block",
     "palette": "ochre",
     "footprintShape": "L",
     "footprint": [
@@ -1487,6 +1624,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -19.0,
         11.0
       ]
+    ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      -10.6,
+      11.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1532,6 +1674,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.5
       ]
     ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      0.0,
+      9.5
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 10664,
@@ -1575,6 +1722,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -14.0,
         9.5
       ]
+    ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      0.0,
+      9.5
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1628,6 +1780,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "sw-main-cross-rd",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 17736,
@@ -1671,6 +1828,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -8.0,
         5.5
       ]
+    ],
+    "frontingRoadId": "sw-main-cross-rd",
+    "entranceLocal": [
+      0.0,
+      5.5
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1716,6 +1878,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         6.0
       ]
     ],
+    "frontingRoadId": "sw-main-spine-rd",
+    "entranceLocal": [
+      0.0,
+      6.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 8374,
@@ -1759,6 +1926,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -9.0,
         5.75
       ]
+    ],
+    "frontingRoadId": "sw-main-spine-rd",
+    "entranceLocal": [
+      0.0,
+      5.75
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1804,6 +1976,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         6.0
       ]
     ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      0.0,
+      6.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 4470,
@@ -1848,6 +2025,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         3.75
       ]
     ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      0.0,
+      3.75
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 1628,
@@ -1891,6 +2073,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -4.5,
         3.25
       ]
+    ],
+    "frontingRoadId": "sw-hangar-connector",
+    "entranceLocal": [
+      0.0,
+      3.25
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1952,6 +2139,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -2.68
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      7.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -2011,6 +2203,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -22.0,
         15.0
       ]
+    ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      15.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -2072,6 +2269,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         14.0
       ]
     ],
+    "frontingRoadId": "vendhar-promenade-ns",
+    "entranceLocal": [
+      0.0,
+      14.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -2084,10 +2286,10 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "Vendhar Museum (2024)",
     "zone": "Annexure I",
     "category": "Landmarks",
-    "lat": 12.823844,
+    "lat": 12.824181,
     "lon": 80.04455,
     "x": 38.0,
-    "z": -71.3,
+    "z": -108.5,
     "width": 42.0,
     "depth": 31.0,
     "rotY": 1.5708,
@@ -2132,6 +2334,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         15.5
       ]
     ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      15.5
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 14000,
@@ -2144,18 +2351,18 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "BEL Lab (G+5)",
     "zone": "Annexure I",
     "category": "Academic Buildings",
-    "lat": 12.823732,
-    "lon": 80.042942,
-    "x": -136.5,
-    "z": -58.9,
+    "lat": 12.823645,
+    "lon": 80.043117,
+    "x": -117.6,
+    "z": -49.2,
     "width": 38.0,
     "depth": 28.0,
-    "rotY": -1.5708,
+    "rotY": 3.1416,
     "floors": 6,
     "floorLabel": "G + 5 (80,842 sq. ft.)",
     "height": 22.4,
     "archPreset": "Research building",
-    "archType": "courtyard_academic",
+    "archType": "bel_lab",
     "palette": "sandBlue",
     "footprintShape": "U",
     "footprint": [
@@ -2192,10 +2399,15 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         14.0
       ]
     ],
+    "frontingRoadId": "bel-mba-academic-lane",
+    "entranceLocal": [
+      0.0,
+      14.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 80842,
-    "notes": "OSM Quadrant A/B verified east of UB & west of MBA Block",
+    "notes": "OSM Quadrant A/B verified east of UB & west of MBA Block along BEL & Management Lane",
     "glb": "/models/buildings/basic-engineering-lab.glb"
   },
   {
@@ -2204,18 +2416,18 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "shortName": "MBA Block (G+4)",
     "zone": "Annexure I",
     "category": "Academic Buildings",
-    "lat": 12.823806,
+    "lat": 12.823645,
     "lon": 80.043862,
     "x": -36.7,
-    "z": -67.0,
+    "z": -49.2,
     "width": 38.0,
     "depth": 28.0,
-    "rotY": -0.0,
+    "rotY": 3.1416,
     "floors": 5,
     "floorLabel": "G + 4 (66,933 sq. ft.)",
     "height": 18.8,
     "archPreset": "Academic block",
-    "archType": "glass_office",
+    "archType": "mba_management",
     "palette": "creamGold",
     "footprintShape": "L",
     "footprint": [
@@ -2244,6 +2456,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         14.0
       ]
     ],
+    "frontingRoadId": "bel-mba-academic-lane",
+    "entranceLocal": [
+      -10.6,
+      14.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 66933,
@@ -2257,8 +2474,8 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "zone": "Annexure I",
     "category": "Academic Buildings",
     "lat": 12.824384,
-    "lon": 80.043862,
-    "x": -36.7,
+    "lon": 80.04373,
+    "x": -51.0,
     "z": -131.0,
     "width": 30.0,
     "depth": 20.0,
@@ -2296,6 +2513,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      -8.4,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 23788,
@@ -2309,8 +2531,8 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "zone": "Annexure I",
     "category": "Academic Buildings",
     "lat": 12.824402,
-    "lon": 80.043379,
-    "x": -89.1,
+    "lon": 80.043247,
+    "x": -103.4,
     "z": -133.0,
     "width": 24.0,
     "depth": 16.0,
@@ -2340,6 +2562,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 20726,
@@ -2353,8 +2580,8 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "zone": "Annexure I",
     "category": "Academic Buildings",
     "lat": 12.824393,
-    "lon": 80.044344,
-    "x": 15.6,
+    "lon": 80.044169,
+    "x": -3.4,
     "z": -132.0,
     "width": 26.0,
     "depth": 18.0,
@@ -2392,6 +2619,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      -7.3,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 24364,
@@ -2415,7 +2647,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 6 (120,554 sq. ft.)",
     "height": 26.2,
     "archPreset": "Research building",
-    "archType": "stepped_fins",
+    "archType": "bioengineering_block",
     "palette": "tealWhite",
     "footprintShape": "H",
     "footprint": [
@@ -2468,6 +2700,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         15.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      15.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 120554,
@@ -2491,7 +2728,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 9 (81,727 sq. ft. + SCIF)",
     "height": 36.5,
     "archPreset": "Research building",
-    "archType": "research_tower",
+    "archType": "raman_research_park",
     "palette": "blueSilver",
     "footprintShape": "L",
     "footprint": [
@@ -2520,6 +2757,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         17.0
       ]
     ],
+    "frontingRoadId": "north-research-road",
+    "entranceLocal": [
+      -20.7,
+      17.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 81727,
@@ -2543,7 +2785,7 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
     "floorLabel": "G + 4 Modern Law & Moot Court Block (2025)",
     "height": 19.2,
     "archPreset": "Academic block",
-    "archType": "courtyard_academic",
+    "archType": "law_moot_court",
     "palette": "creamGold",
     "footprintShape": "U",
     "footprint": [
@@ -2579,6 +2821,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -20.0,
         12.0
       ]
+    ],
+    "frontingRoadId": "north-research-road",
+    "entranceLocal": [
+      0.0,
+      12.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -2632,6 +2879,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -2676,6 +2928,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         7.5
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      7.5
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -2719,6 +2976,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -13.0,
         8.5
       ]
+    ],
+    "frontingRoadId": "north-research-road",
+    "entranceLocal": [
+      0.0,
+      8.5
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -2796,6 +3058,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         19.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      19.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 271076,
@@ -2848,6 +3115,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         17.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      -8.0,
+      17.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -2891,6 +3163,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -26.24,
         22.0
       ]
+    ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      22.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -2936,6 +3213,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         19.0
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      19.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -2979,6 +3261,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -19.0,
         6.0
       ]
+    ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      6.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -3024,6 +3311,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -3068,6 +3360,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         7.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      7.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -3111,6 +3408,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -9.0,
         6.0
       ]
+    ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      6.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -3187,6 +3489,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -23.0,
         16.0
       ]
+    ],
+    "frontingRoadId": "pf-hostel-road",
+    "entranceLocal": [
+      0.0,
+      16.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3275,6 +3582,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -11.12,
         -15.31
       ]
+    ],
+    "frontingRoadId": "general-hospital-drive",
+    "entranceLocal": [
+      -43.5,
+      0.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3376,6 +3688,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -6.61
       ]
     ],
+    "frontingRoadId": "pf-hostel-road",
+    "entranceLocal": [
+      0.0,
+      28.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -3428,6 +3745,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "global-hospital-side-road",
+    "entranceLocal": [
+      0.0,
+      13.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -3472,6 +3794,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "hospital-south-road",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -3515,6 +3842,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -21.0,
         13.0
       ]
+    ],
+    "frontingRoadId": "hospital-south-road",
+    "entranceLocal": [
+      0.0,
+      13.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3576,6 +3908,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         12.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      12.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -3619,6 +3956,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -10.0,
         8.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3680,6 +4022,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -0.72
       ]
     ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -3723,6 +4070,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -17.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3776,6 +4128,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -3819,6 +4176,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -17.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3880,6 +4242,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         11.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      11.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -3923,6 +4290,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -16.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -3976,6 +4348,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -4019,6 +4396,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -15.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4072,6 +4454,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -4115,6 +4502,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -14.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4160,6 +4552,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.0
       ]
     ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -4203,6 +4600,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -15.0,
         11.0
       ]
+    ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      11.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -4264,6 +4666,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -0.52
       ]
     ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      6.5
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -4307,6 +4714,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -14.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4384,6 +4796,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      13.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -4460,6 +4877,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         24.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      24.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -4503,6 +4925,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -14.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -4556,6 +4983,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         9.5
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      9.5
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -4608,6 +5040,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -4651,6 +5088,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -12.5,
         8.0
       ]
+    ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4696,6 +5138,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -4739,6 +5186,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -13.0,
         8.0
       ]
+    ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4784,6 +5236,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -4827,6 +5284,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -13.0,
         8.0
       ]
+    ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4872,6 +5334,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -4915,6 +5382,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -10.0,
         7.0
       ]
+    ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      7.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -4968,6 +5440,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         11.0
       ]
     ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      11.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -5011,6 +5488,11 @@ export const CAMPUS_STRUCTURES: CampusStructure[] = [
         -17.0,
         11.0
       ]
+    ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      11.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",

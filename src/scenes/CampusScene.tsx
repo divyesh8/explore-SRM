@@ -117,7 +117,7 @@ export function CampusScene() {
             <Player />
             <ThirdPersonCamera />
           </Physics>
-          {alignmentDebug && <AlignmentDebugOverlay />}
+          {(alignmentDebug || inspectMode === 'building') && <AlignmentDebugOverlay />}
           <WorldSimulationTick onProgress={setLoadStage} />
         </Suspense>
       </Canvas>

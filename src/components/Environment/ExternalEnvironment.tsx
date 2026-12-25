@@ -216,13 +216,29 @@ export function ExternalEnvironment({ includePhysics = true }: { includePhysics?
         <mesh position={[0, 0.17, 0]} material={medianLawnMat}>
           <boxGeometry args={[corridorLen - 40, 0.04, HIGHWAY_MEDIAN_WIDTH - 0.8]} />
         </mesh>
-        {/* Roadside Stormwater Drainage Channels on Both Outer Highway Edges */}
-        {[-14.2, 14.2].map((dz) => (
-          <mesh key={dz} position={[0, -0.02, dz]} material={drainConcreteMat}>
-            <boxGeometry args={[corridorLen, 0.08, 1.1]} />
-          </mesh>
-        ))}
+        {/* Roadside Stormwater Drainage Channels on Both Outer Highway Edges (interrupted cleanly at Gate 4 Slip Lanes!) */}
+        <mesh position={[0, -0.02, -14.2]} material={drainConcreteMat}>
+          <boxGeometry args={[corridorLen, 0.08, 1.1]} />
+        </mesh>
+        <mesh position={[-420, -0.02, 14.2]} material={drainConcreteMat}>
+          <boxGeometry args={[720, 0.08, 1.1]} />
+        </mesh>
+        <mesh position={[455, -0.02, 14.2]} material={drainConcreteMat}>
+          <boxGeometry args={[720, 0.08, 1.1]} />
+        </mesh>
       </group>
+
+      {/* Vehicular Highway Deceleration & Merge Slip Lanes connecting 6-Lane NH32 SE Carriageway <-> NH Service Road <-> SRM Gate No. 4! */}
+      {(() => {
+        const [sx, sz] = highwayPoint(82, 17.5);
+        return (
+          <group position={[sx, 0.052, sz]} rotation={[0, RAILWAY_ROT_Y, 0]}>
+            <mesh rotation={[-Math.PI / 2, 0, -0.18]} material={localAsphaltMat} receiveShadow={shadowsOn}>
+              <planeGeometry args={[52, 9.5]} />
+            </mesh>
+          </group>
+        );
+      })()}
 
       {/* Overhead NHAI Highway Sign Gantries spanning across all 6 lanes */}
       {GST_GANTRY_SIGNS.map((g, gi) => (

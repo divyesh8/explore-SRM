@@ -15,7 +15,7 @@
   "floorLabel": "G + 4 Modern Law & Moot Court Block (2025)",
   "height": 19.2,
   "archPreset": "Academic block",
-  "archType": "courtyard_academic",
+  "archType": "law_moot_court",
   "palette": "creamGold",
   "footprintShape": "U",
   "footprint": [
@@ -51,6 +51,11 @@
       -20.0,
       12.0
     ]
+  ],
+  "frontingRoadId": "north-research-road",
+  "entranceLocal": [
+    0.0,
+    12.0
   ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",

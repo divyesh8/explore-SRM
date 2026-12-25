@@ -52,6 +52,11 @@
       -0.6
     ]
   ],
+  "frontingRoadId": "west-lake-road",
+  "entranceLocal": [
+    0.0,
+    7.5
+  ],
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

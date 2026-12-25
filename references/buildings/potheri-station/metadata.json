@@ -36,8 +36,13 @@
       13.0
     ]
   ],
+  "frontingRoadId": "nh-service-road",
+  "entranceLocal": [
+    8.0,
+    13.0
+  ],
   "enterable": true,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,
-  "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB"
+  "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~55m NW of 6-lane GST Road (NH32) & ~618m SW of UB"
 }

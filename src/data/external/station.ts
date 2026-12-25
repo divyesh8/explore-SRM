@@ -6,7 +6,7 @@ const originGeo = worldToGeo(RAILWAY_ORIGIN[0], RAILWAY_ORIGIN[1]);
 // Arrival spawn: Potheri Railway Station SE Forecourt right outside Platform 3 ticket building,
 // facing ENE toward the Station + 3 Electrified Tracks + 6-Lane GST Highway + Elevated Overbridge + Gate No. 4!
 const [spawnX, spawnZ] = railPoint(18, 20.5);
-const [lookX, lookZ] = railPoint(48, 56.0); // Looking straight toward the NHAI Overbridge & SRM Gate No. 4 across NH32!
+const [lookX, lookZ] = railPoint(34, 42.0); // Looking straight down the forecourt footpath toward the Overbridge stairs & SRM Gate No. 4!
 
 export const POTHERI_STATION = {
   id: 'potheri-station',
@@ -40,6 +40,6 @@ export const POTHERI_STATION = {
     z: spawnZ,
     yaw: Math.atan2(-(lookX - spawnX), -(lookZ - spawnZ)),
   },
-  // SE forecourt exit connecting Platform 3 directly to the NW landing of the NHAI Highway Overbridge
-  forecourtExit: railPoint(42, 16.5),
+  // SE forecourt exit connecting Platform 3 directly to the NW stair base of the NHAI Highway Overbridge
+  forecourtExit: railPoint(27.8, 24.0),
 } as const;

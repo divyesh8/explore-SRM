@@ -15,7 +15,7 @@
   "floorLabel": "G + 6 (120,554 sq. ft.)",
   "height": 26.2,
   "archPreset": "Research building",
-  "archType": "stepped_fins",
+  "archType": "bioengineering_block",
   "palette": "tealWhite",
   "footprintShape": "H",
   "footprint": [
@@ -67,6 +67,11 @@
       -23.0,
       15.0
     ]
+  ],
+  "frontingRoadId": "srm-auditorium-road",
+  "entranceLocal": [
+    0.0,
+    15.0
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

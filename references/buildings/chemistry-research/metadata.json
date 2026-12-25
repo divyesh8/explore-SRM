@@ -36,6 +36,11 @@
       8.5
     ]
   ],
+  "frontingRoadId": "north-research-road",
+  "entranceLocal": [
+    0.0,
+    8.5
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": 4556,

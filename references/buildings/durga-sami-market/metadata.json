@@ -4,13 +4,13 @@
   "shortName": "Durga Sami Market",
   "zone": "Transit & Frontage",
   "category": "Facilities",
-  "lat": 12.82053,
-  "lon": 80.037889,
-  "x": -685.0,
-  "z": 295.4,
+  "lat": 12.819471,
+  "lon": 80.037056,
+  "x": -775.4,
+  "z": 412.5,
   "width": 28.0,
   "depth": 14.0,
-  "rotY": -2.193,
+  "rotY": -2.1745,
   "floors": 2,
   "floorLabel": "G + 1 Stationery, Xerox & General Shops",
   "height": 7.6,
@@ -43,6 +43,11 @@
       -14.0,
       7.0
     ]
+  ],
+  "frontingRoadId": "nh-service-road",
+  "entranceLocal": [
+    -7.8,
+    7.0
   ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",

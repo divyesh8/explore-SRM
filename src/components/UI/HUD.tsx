@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import * as THREE from 'three';
 import { worldToGeo } from '../../data/campusCoordinates';
 import { LANDMARKS } from '../../data/campusLandmarks';
 import { BUILDINGS } from '../../data/campusMap';
@@ -284,20 +285,61 @@ export function HUD() {
                     </button>
                   </div>
                   <div className="text-[9.5px] leading-relaxed text-slate-300">
+                    <div className="font-bold text-amber-200">{inspectedBuilding.name}</div>
                     <div>
                       <span className="text-slate-400">ID:</span> {inspectedBuilding.id} ({inspectedBuilding.verificationStatus})
                     </div>
                     <div>
-                      <span className="text-slate-400">Size:</span> {inspectedBuilding.width}m × {inspectedBuilding.depth}m × {inspectedBuilding.height}m ({inspectedBuilding.floors}F)
+                      <span className="text-slate-400">Floors & Height:</span> {inspectedBuilding.floorLabel} • {inspectedBuilding.height}m
                     </div>
                     <div>
-                      <span className="text-slate-400">Pose:</span> ({inspectedBuilding.position[0]}m, {inspectedBuilding.position[2]}m) • Rot {Math.round((inspectedBuilding.rotY * 180) / Math.PI)}°
+                      <span className="text-slate-400">Footprint:</span> {inspectedBuilding.width}m × {inspectedBuilding.depth}m ({inspectedBuilding.footprintShape})
                     </div>
                     <div>
-                      <span className="text-slate-400">WGS84:</span> {inspectedBuilding.lat.toFixed(5)}°N, {inspectedBuilding.lon.toFixed(5)}°E
+                      <span className="text-slate-400">Entrance & Road:</span> ({inspectedBuilding.entranceWorld[0]}m, {inspectedBuilding.entranceWorld[1]}m) → {inspectedBuilding.frontingRoadId}
+                    </div>
+                    <div>
+                      <span className="text-slate-400">WGS84:</span> {inspectedBuilding.lat.toFixed(5)}°N, {inspectedBuilding.lon.toFixed(5)}°E • Rot {Math.round((inspectedBuilding.rotY * 180) / Math.PI)}°
                     </div>
                   </div>
-                  <div className="text-[9px] text-amber-200">Drag / A-D-W-S orbit • Scroll zoom • B exit</div>
+                  {/* One-click 4-Side + Elevated + Top Camera Angle Presets (Section 8) */}
+                  <div className="grid grid-cols-6 gap-1 pt-0.5">
+                    {([
+                      ['front', 'Front'],
+                      ['right', 'Right'],
+                      ['rear', 'Rear'],
+                      ['left', 'Left'],
+                      ['elevated', 'Elev'],
+                      ['top', 'Top'],
+                    ] as const).map(([preset, lbl]) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => {
+                          cameraState.buildingInspectPreset = preset;
+                        }}
+                        className="rounded border border-cyan-400/40 bg-cyan-500/15 px-1 py-0.5 text-[9px] font-bold text-cyan-100 hover:bg-cyan-400/30"
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const dx = inspectedBuilding.position[0] - inspectedBuilding.navPoint[0];
+                      const dz = inspectedBuilding.position[2] - inspectedBuilding.navPoint[1];
+                      playerState.teleport = {
+                        position: new THREE.Vector3(inspectedBuilding.navPoint[0], 0.35, inspectedBuilding.navPoint[1]),
+                        facing: Math.atan2(-dx, -dz),
+                      };
+                      setInspectMode('play');
+                    }}
+                    className="w-full rounded border border-emerald-400/50 bg-emerald-500/15 px-2 py-0.5 text-[9.5px] font-bold text-emerald-200 hover:bg-emerald-500/30"
+                  >
+                    Walk Here (Teleport to Entrance)
+                  </button>
+                  <div className="text-[9px] text-amber-200">Drag / A-D-W-S orbit • Scroll zoom • Emerald = Entrance • B exit</div>
                 </div>
               )}
               {inspectMode === 'ortho' && (
@@ -331,14 +373,16 @@ export function HUD() {
               )}
               {alignmentDebug && (
                 <div className="mt-2 border-t border-white/10 pt-1.5">
-                  <div className="mb-1 text-[9px] font-bold text-cyan-300 uppercase">Debug Layers (11 Toggles)</div>
+                  <div className="mb-1 text-[9px] font-bold text-cyan-300 uppercase">Debug Layers (13 Toggles)</div>
                   <div className="flex flex-wrap gap-1">
                     {([
+                      ['campusBoundary', 'Footprints+Rds'],
+                      ['pedestrianPaths', 'Walkways'],
+                      ['colliders', 'Colliders'],
                       ['gstHighway', 'NH32'],
                       ['railwayTracks', 'Tracks'],
                       ['railwayStation', 'Station'],
                       ['overbridge', 'FOB'],
-                      ['campusBoundary', 'Campus'],
                       ['externalRoads', 'ExtRds'],
                       ['externalBuildings', 'Potheri'],
                       ['walls', 'Walls'],

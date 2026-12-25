@@ -15,7 +15,7 @@
   "floorLabel": "G + 6 (103,345 sq. ft.)",
   "height": 26.2,
   "archPreset": "Academic block",
-  "archType": "stepped_fins",
+  "archType": "hitech_block",
   "palette": "blueSilver",
   "footprintShape": "H",
   "footprint": [
@@ -67,6 +67,11 @@
       -24.0,
       13.0
     ]
+  ],
+  "frontingRoadId": "sw-main-north-rd",
+  "entranceLocal": [
+    0.0,
+    13.0
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

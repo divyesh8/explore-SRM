@@ -4,13 +4,13 @@
   "shortName": "SRM Gate No. 4 / Arch Gate",
   "zone": "Transit & Frontage",
   "category": "Landmarks",
-  "lat": 12.821073,
-  "lon": 80.038475,
-  "x": -621.4,
-  "z": 235.3,
+  "lat": 12.82089,
+  "lon": 80.038283,
+  "x": -642.3,
+  "z": 255.6,
   "width": 10.0,
   "depth": 28.0,
-  "rotY": -0.4019,
+  "rotY": 0.0086,
   "floors": 1,
   "floorLabel": "Monumental Pink & White Gateway (Overbridge Landing)",
   "height": 11.5,
@@ -35,6 +35,11 @@
       -5.0,
       14.0
     ]
+  ],
+  "frontingRoadId": "arch-gate-avenue",
+  "entranceLocal": [
+    -5.0,
+    0.0
   ],
   "enterable": true,
   "verificationStatus": "VERIFIED",

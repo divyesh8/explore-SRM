@@ -4,10 +4,10 @@
   "shortName": "Vendhar Museum (2024)",
   "zone": "Annexure I",
   "category": "Landmarks",
-  "lat": 12.823844,
+  "lat": 12.824181,
   "lon": 80.04455,
   "x": 38.0,
-  "z": -71.3,
+  "z": -108.5,
   "width": 42.0,
   "depth": 31.0,
   "rotY": 1.5708,
@@ -51,6 +51,11 @@
       -21.0,
       15.5
     ]
+  ],
+  "frontingRoadId": "clock-tower-ns-spine",
+  "entranceLocal": [
+    0.0,
+    15.5
   ],
   "enterable": true,
   "verificationStatus": "VERIFIED",

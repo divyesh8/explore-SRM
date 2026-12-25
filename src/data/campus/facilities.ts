@@ -39,10 +39,15 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "nh-service-road",
+    "entranceLocal": [
+      8.0,
+      13.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
-    "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~53m NW of 6-lane GST Road (NH32) & ~618m SW of UB",
+    "notes": "OSM node/5311775878 (12.820757\u00b0N, 80.036875\u00b0E) verified ~55m NW of 6-lane GST Road (NH32) & ~618m SW of UB",
     "glb": "/models/buildings/potheri-station.glb"
   },
   {
@@ -51,13 +56,13 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
     "shortName": "Police Outpost",
     "zone": "Main Campus",
     "category": "Facilities",
-    "lat": 12.820842,
-    "lon": 80.038635,
-    "x": -604.0,
-    "z": 260.9,
+    "lat": 12.821043,
+    "lon": 80.038559,
+    "x": -612.3,
+    "z": 238.6,
     "width": 10.0,
     "depth": 8.5,
-    "rotY": 2.7397,
+    "rotY": 0.0086,
     "floors": 1,
     "floorLabel": "Ground (880 sq. ft.)",
     "height": 4.2,
@@ -83,6 +88,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         4.25
       ]
     ],
+    "frontingRoadId": "arch-gate-avenue",
+    "entranceLocal": [
+      0.0,
+      4.25
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": 880,
@@ -95,13 +105,13 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
     "shortName": "Durga Sami Market",
     "zone": "Transit & Frontage",
     "category": "Facilities",
-    "lat": 12.82053,
-    "lon": 80.037889,
-    "x": -685.0,
-    "z": 295.4,
+    "lat": 12.819471,
+    "lon": 80.037056,
+    "x": -775.4,
+    "z": 412.5,
     "width": 28.0,
     "depth": 14.0,
-    "rotY": -2.193,
+    "rotY": -2.1745,
     "floors": 2,
     "floorLabel": "G + 1 Stationery, Xerox & General Shops",
     "height": 7.6,
@@ -134,6 +144,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -14.0,
         7.0
       ]
+    ],
+    "frontingRoadId": "nh-service-road",
+    "entranceLocal": [
+      -7.8,
+      7.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -195,6 +210,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         16.0
       ]
     ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      16.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -255,6 +275,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -0.6
       ]
     ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      7.5
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -298,6 +323,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -14.0,
         6.0
       ]
+    ],
+    "frontingRoadId": "west-lake-road",
+    "entranceLocal": [
+      0.0,
+      6.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -359,6 +389,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -0.56
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      7.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -402,6 +437,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -8.0,
         5.0
       ]
+    ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      5.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -447,6 +487,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         4.25
       ]
     ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      4.25
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -490,6 +535,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -8.0,
         5.0
       ]
+    ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      5.0
     ],
     "enterable": true,
     "verificationStatus": "APPROXIMATE",
@@ -535,6 +585,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         3.75
       ]
     ],
+    "frontingRoadId": "sw-main-south-rd",
+    "entranceLocal": [
+      0.0,
+      3.75
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": 1628,
@@ -578,6 +633,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -27.0,
         19.0
       ]
+    ],
+    "frontingRoadId": "main-central-avenue",
+    "entranceLocal": [
+      0.0,
+      19.0
     ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
@@ -623,6 +683,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         6.0
       ]
     ],
+    "frontingRoadId": "srm-auditorium-road",
+    "entranceLocal": [
+      0.0,
+      6.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -666,6 +731,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -15.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -711,6 +781,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         7.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      7.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -754,6 +829,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -9.0,
         6.0
       ]
+    ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      6.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -830,6 +910,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -23.0,
         16.0
       ]
+    ],
+    "frontingRoadId": "pf-hostel-road",
+    "entranceLocal": [
+      0.0,
+      16.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -918,6 +1003,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -11.12,
         -15.31
       ]
+    ],
+    "frontingRoadId": "general-hospital-drive",
+    "entranceLocal": [
+      -43.5,
+      0.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -1019,6 +1109,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -6.61
       ]
     ],
+    "frontingRoadId": "pf-hostel-road",
+    "entranceLocal": [
+      0.0,
+      28.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -1063,6 +1158,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "hospital-south-road",
+    "entranceLocal": [
+      0.0,
+      13.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -1106,6 +1206,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -10.0,
         8.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -1167,6 +1272,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -0.72
       ]
     ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -1227,6 +1337,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -0.52
       ]
     ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      6.5
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -1270,6 +1385,11 @@ export const CAMPUS_FACILITIES: CampusStructure[] = [
         -10.0,
         7.0
       ]
+    ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      7.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",

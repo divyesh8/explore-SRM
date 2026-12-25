@@ -55,6 +55,8 @@ export const cameraState = {
   /** Top-Down Alignment Inspection Camera pan/altitude state (Phase 9) */
   topDownCenter: new THREE.Vector2(-40, 20),
   topDownHeight: 760,
+  /** Optional one-click angle preset for 360° Building Inspection Mode (Front / Right / Rear / Left / Elevated / Top) */
+  buildingInspectPreset: null as null | 'front' | 'right' | 'rear' | 'left' | 'elevated' | 'top',
 };
 
 export function triggerWaveEmote() {

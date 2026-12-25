@@ -51,23 +51,23 @@ export const ROAD_CENTRELINES: RoadCentreline[] = [
     "kind": "primary",
     "points": [
       [
-        -965.0,
-        520.0
+        -995.0,
+        578.0
       ],
       [
-        -879.0,
-        444.0
+        -845.0,
+        480.0
       ],
       [
-        -726.0,
-        320.0
+        -725.0,
+        306.0
       ],
       [
-        -655.0,
-        221.0
+        -691.0,
+        256.0
       ],
       [
-        -531.0,
+        -540.0,
         38.0
       ],
       [
@@ -81,24 +81,24 @@ export const ROAD_CENTRELINES: RoadCentreline[] = [
     ],
     "geoPoints": [
       [
-        12.8185,
-        80.03531
+        12.817975,
+        80.035033
       ],
       [
-        12.819187,
-        80.036102
+        12.818861,
+        80.036415
       ],
       [
-        12.820307,
-        80.037511
+        12.820434,
+        80.037521
       ],
       [
-        12.821202,
-        80.038166
+        12.820886,
+        80.037834
       ],
       [
         12.822857,
-        80.039308
+        80.039225
       ],
       [
         12.825189,
@@ -112,14 +112,14 @@ export const ROAD_CENTRELINES: RoadCentreline[] = [
   },
   {
     "id": "arch-gate-avenue",
-    "name": "SRM Gate No. 4 / Main Arch Gate Road",
+    "name": "SRM Gate No. 4 / Main Arch Gate Avenue",
     "width": 13.0,
     "median": true,
     "kind": "primary",
     "points": [
       [
-        -655.0,
-        221.0
+        -691.0,
+        256.0
       ],
       [
         -575.0,
@@ -128,8 +128,8 @@ export const ROAD_CENTRELINES: RoadCentreline[] = [
     ],
     "geoPoints": [
       [
-        12.821202,
-        80.038166
+        12.820886,
+        80.037834
       ],
       [
         12.820895,
@@ -967,6 +967,68 @@ export const ROAD_CENTRELINES: RoadCentreline[] = [
         80.04572
       ]
     ]
+  },
+  {
+    "id": "bel-mba-academic-lane",
+    "name": "BEL & School of Management Lane",
+    "width": 9.5,
+    "median": false,
+    "kind": "secondary",
+    "points": [
+      [
+        -170.0,
+        -76.0
+      ],
+      [
+        68.0,
+        -76.0
+      ]
+    ],
+    "geoPoints": [
+      [
+        12.823887,
+        80.042634
+      ],
+      [
+        12.823887,
+        80.044826
+      ]
+    ]
+  },
+  {
+    "id": "general-hospital-drive",
+    "name": "SRM General Hospital Ambulance & Clinical Drive",
+    "width": 10.0,
+    "median": false,
+    "kind": "secondary",
+    "points": [
+      [
+        420.0,
+        0.0
+      ],
+      [
+        426.0,
+        24.0
+      ],
+      [
+        426.0,
+        145.0
+      ]
+    ],
+    "geoPoints": [
+      [
+        12.8232,
+        80.048069
+      ],
+      [
+        12.822983,
+        80.048125
+      ],
+      [
+        12.821889,
+        80.048125
+      ]
+    ]
   }
 ];
 export const ROUNDABOUTS: RoundaboutDef[] = [
@@ -1014,22 +1076,22 @@ export const ROUNDABOUTS: RoundaboutDef[] = [
 export const CAMPUS_WALL_SEGMENTS: [number, number][][] = [
   [
     [
-      -646,
-      260
+      -654,
+      276
     ],
     [
-      -634,
-      244
+      -646,
+      271
     ]
   ],
   [
     [
-      -616,
-      212
+      -646,
+      240
     ],
     [
-      -598,
-      186
+      -634,
+      224
     ]
   ],
   [

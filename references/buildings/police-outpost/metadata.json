@@ -4,13 +4,13 @@
   "shortName": "Police Outpost",
   "zone": "Main Campus",
   "category": "Facilities",
-  "lat": 12.820842,
-  "lon": 80.038635,
-  "x": -604.0,
-  "z": 260.9,
+  "lat": 12.821043,
+  "lon": 80.038559,
+  "x": -612.3,
+  "z": 238.6,
   "width": 10.0,
   "depth": 8.5,
-  "rotY": 2.7397,
+  "rotY": 0.0086,
   "floors": 1,
   "floorLabel": "Ground (880 sq. ft.)",
   "height": 4.2,
@@ -35,6 +35,11 @@
       -5.0,
       4.25
     ]
+  ],
+  "frontingRoadId": "arch-gate-avenue",
+  "entranceLocal": [
+    0.0,
+    4.25
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

@@ -238,7 +238,7 @@ export function SRMCampusBuildings({
       {gate && (
         <group position={gate.position} rotation={[0, gate.rotY, 0]}>
           <SignBanner
-            position={[-1.35, 8.9, 0]}
+            position={[-1.78, 8.9, 0]}
             rotationY={-Math.PI / 2}
             width={18.8}
             height={1.45}
@@ -246,7 +246,7 @@ export function SRMCampusBuildings({
             lines={['SRM INSTITUTE OF SCIENCE AND TECHNOLOGY', 'GATE NO. 4 / MAIN ARCH GATE  •  KATTANKULATHUR']}
           />
           <SignBanner
-            position={[1.35, 8.9, 0]}
+            position={[1.78, 8.9, 0]}
             rotationY={Math.PI / 2}
             width={18.8}
             height={1.45}
@@ -336,20 +336,20 @@ export function SRMCampusBuildings({
       {gate4 && (
         <group position={gate4.position} rotation={[0, gate4.rotY, 0]}>
           <SignBanner
-            position={[-1.35, 7.0, 0]}
+            position={[-1.62, 7.0, 0]}
             rotationY={-Math.PI / 2}
             width={15.6}
             height={1.15}
             bg="#a33355"
-            lines={['SRM GATE NO. 4  •  OUT GATE', 'CENTRAL AVENUE  •  UB • LIBRARY • CLOCK TOWER']}
+            lines={['SRM OUT GATE  •  CENTRAL AVENUE', 'UNIVERSITY BUILDING • CENTRAL LIBRARY • CLOCK TOWER']}
           />
           <SignBanner
-            position={[1.35, 7.0, 0]}
+            position={[1.62, 7.0, 0]}
             rotationY={Math.PI / 2}
             width={15.6}
             height={1.15}
             bg="#a33355"
-            lines={['SRM OUT GATE  •  BUS STOP', 'WESTERN LAKEFRONT ROAD']}
+            lines={['SRM OUT GATE  •  BUS TERMINUS', 'WESTERN LAKEFRONT ROAD']}
           />
         </group>
       )}

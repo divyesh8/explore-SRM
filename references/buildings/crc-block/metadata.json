@@ -52,6 +52,11 @@
       -0.68
     ]
   ],
+  "frontingRoadId": "sw-main-spine-rd",
+  "entranceLocal": [
+    0.0,
+    8.5
+  ],
   "enterable": true,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": 40018,

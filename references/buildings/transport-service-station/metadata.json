@@ -36,6 +36,11 @@
       13.0
     ]
   ],
+  "frontingRoadId": "hospital-south-road",
+  "entranceLocal": [
+    0.0,
+    13.0
+  ],
   "enterable": false,
   "verificationStatus": "VERIFIED",
   "officialSqFt": null,

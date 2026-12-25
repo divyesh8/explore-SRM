@@ -1,4 +1,6 @@
 import { CAMPUS_STRUCTURES, type ArchitecturalPreset, type CampusStructure, type MapCategory } from './buildings';
+import { EXTERNAL_ROADS } from './external/externalRoads';
+import { PEDESTRIAN_OVERBRIDGE } from './external/highways';
 import {
   CAMPUS_WALL_SEGMENTS,
   COVERED_WALKWAYS,
@@ -138,6 +140,10 @@ export interface CampusBuildingPlacement extends Rect {
   officialSqFt: number | null;
   notes: string;
   color: string;
+  frontingRoadId: string;
+  entranceLocal: [number, number];
+  entranceWorld: [number, number];
+  sidewalkPoint: [number, number];
   navPoint: [number, number];
   accessWalkway: { cx: number; cz: number; width: number; length: number; yaw: number } | null;
 }
@@ -163,49 +169,122 @@ function distPointToSeg(px: number, pz: number, x1: number, z1: number, x2: numb
   return { d: Math.hypot(px - qx, pz - qz), qx, qz };
 }
 
+function segmentCrossesAnyBuilding(
+  x1: number,
+  z1: number,
+  x2: number,
+  z2: number,
+  ignoreId?: string,
+  pad = 0.15,
+): boolean {
+  const len = Math.hypot(x2 - x1, z2 - z1);
+  const steps = Math.max(2, Math.ceil(len / 2.0));
+  for (let i = 1; i < steps; i++) {
+    const t = i / steps;
+    const px = x1 + (x2 - x1) * t;
+    const pz = z1 + (z2 - z1) * t;
+    for (const st of CAMPUS_STRUCTURES) {
+      if (st.id === ignoreId || st.id === 'main-arch-gate' || st.id === 'gate-4-out-gate') continue;
+      const [lx, lz] = worldToLocalXZ(st.x, st.z, st.rotY, px, pz);
+      if (Math.abs(lx) <= st.width * 0.5 + pad && Math.abs(lz) <= st.depth * 0.5 + pad) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 export const BUILDINGS: CampusBuildingPlacement[] = CAMPUS_STRUCTURES.map((s) => {
   const worldPoly = s.footprint.map(([lx, lz]) => localToWorldXZ(s.x, s.z, s.rotY, lx, lz));
   const xs = worldPoly.map((p) => p[0]);
   const zs = worldPoly.map((p) => p[1]);
 
-  // Front entrance sits on local +Z face (+s.depth / 2), facing directly onto the fronting road!
-  const frontDoor = localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5);
-  const navPt: [number, number] =
-    s.id === 'main-arch-gate' || s.id === 'gate-4-out-gate'
-      ? localToWorldXZ(s.x, s.z, s.rotY, 10, 0)
-      : s.id === 'clock-tower'
-        ? [s.x, s.z + 22]
-        : localToWorldXZ(s.x, s.z, s.rotY, 0, s.depth * 0.5 + 4.2);
+  // Verified building entrance position in local & world space (from registry `entranceLocal`)
+  const entLocal: [number, number] = s.entranceLocal ?? [0, Number((s.depth * 0.5).toFixed(2))];
+  const frontDoor = localToWorldXZ(s.x, s.z, s.rotY, entLocal[0], entLocal[1]);
 
-  // Short pedestrian access path connecting front entrance (+Z) to the nearest road kerb
-  let accessWalkway: CampusBuildingPlacement['accessWalkway'] = null;
-  if (s.id !== 'main-arch-gate' && s.id !== 'gate-4-out-gate' && s.id !== 'clock-tower') {
-    let bestD = Infinity;
-    let bestQ: [number, number] | null = null;
-    let roadHalf = 5;
+  // Fronting-road segment selection: prioritize the building's registered `frontingRoadId` (never blind nearest-road!)
+  const frontingSegs = ROAD_SEGMENTS.filter((seg) => seg.roadId === s.frontingRoadId);
+  const candidateSegs = frontingSegs.length > 0 ? frontingSegs : ROAD_SEGMENTS;
+
+  let bestSeg: RoadSegmentDef | null = null;
+  let bestD = Infinity;
+  let bestQ: [number, number] = [frontDoor[0], frontDoor[1]];
+  for (const seg of candidateSegs) {
+    const hit = distPointToSeg(frontDoor[0], frontDoor[1], seg.x1, seg.z1, seg.x2, seg.z2);
+    if (hit.d < bestD) {
+      bestD = hit.d;
+      bestQ = [hit.qx, hit.qz];
+      bestSeg = seg;
+    }
+  }
+
+  // Fallback to all internal segments only if registered fronting road is unexpectedly far (> 48m)
+  if (bestD > 48 && frontingSegs.length > 0) {
     for (const seg of ROAD_SEGMENTS) {
       const hit = distPointToSeg(frontDoor[0], frontDoor[1], seg.x1, seg.z1, seg.x2, seg.z2);
       if (hit.d < bestD) {
         bestD = hit.d;
         bestQ = [hit.qx, hit.qz];
-        roadHalf = seg.width * 0.5;
+        bestSeg = seg;
       }
     }
-    if (bestQ && bestD > roadHalf + 1.0 && bestD < roadHalf + 26.0) {
-      const vx = bestQ[0] - frontDoor[0];
-      const vz = bestQ[1] - frontDoor[1];
-      const len = Math.max(1.5, bestD - roadHalf + 0.4);
-      const ux = vx / bestD;
-      const uz = vz / bestD;
+  }
+
+  const roadHalf = bestSeg ? bestSeg.width * 0.5 : 5.0;
+  const hasRaisedBrickSidewalk =
+    bestSeg !== null && bestSeg.width >= 10.5 && bestSeg.roadId !== 'nh-service-road' && bestSeg.length > 26;
+  // Terminate strictly at the outer sidewalk / kerb edge — NEVER inside a road carriageway or median!
+  const kerbOffsetFromCenter = hasRaisedBrickSidewalk ? roadHalf + 1.45 : roadHalf + 0.15;
+
+  let sidewalkPt: [number, number] = frontDoor;
+  let accessWalkway: CampusBuildingPlacement['accessWalkway'] = null;
+
+  if (
+    s.id !== 'main-arch-gate' &&
+    s.id !== 'gate-4-out-gate' &&
+    s.id !== 'clock-tower' &&
+    s.id !== 'potheri-station' &&
+    bestSeg &&
+    bestD > roadHalf + 0.8 &&
+    bestD < roadHalf + 36.0
+  ) {
+    const vx = bestQ[0] - frontDoor[0];
+    const vz = bestQ[1] - frontDoor[1];
+    const ux = vx / bestD;
+    const uz = vz / bestD;
+    const walkLen = Math.max(1.2, bestD - kerbOffsetFromCenter);
+    const candSidewalk: [number, number] = [
+      Number((frontDoor[0] + ux * walkLen).toFixed(2)),
+      Number((frontDoor[1] + uz * walkLen).toFixed(2)),
+    ];
+    if (!segmentCrossesAnyBuilding(frontDoor[0], frontDoor[1], candSidewalk[0], candSidewalk[1], s.id)) {
+      sidewalkPt = candSidewalk;
       accessWalkway = {
-        cx: frontDoor[0] + ux * (len * 0.5),
-        cz: frontDoor[1] + uz * (len * 0.5),
-        width: s.enterable ? 5.2 : 3.4,
-        length: len,
+        cx: frontDoor[0] + ux * (walkLen * 0.5),
+        cz: frontDoor[1] + uz * (walkLen * 0.5),
+        width: s.enterable ? 5.0 : 3.4,
+        length: walkLen,
         yaw: Math.atan2(ux, uz),
       };
     }
+  } else if (s.id === 'potheri-station') {
+    sidewalkPt = localToWorldXZ(s.x, s.z, s.rotY, 8.0, 20.5);
   }
+
+  const navPt: [number, number] =
+    s.id === 'main-arch-gate' || s.id === 'gate-4-out-gate'
+      ? localToWorldXZ(s.x, s.z, s.rotY, 8.5, 0)
+      : s.id === 'clock-tower'
+        ? [s.x, s.z + 22]
+        : s.id === 'potheri-station'
+          ? sidewalkPt
+          : accessWalkway
+            ? [
+                Number(((frontDoor[0] + sidewalkPt[0]) * 0.5).toFixed(2)),
+                Number(((frontDoor[1] + sidewalkPt[1]) * 0.5).toFixed(2)),
+              ]
+            : frontDoor;
 
   return {
     id: s.id,
@@ -236,6 +315,10 @@ export const BUILDINGS: CampusBuildingPlacement[] = CAMPUS_STRUCTURES.map((s) =>
     officialSqFt: s.officialSqFt,
     notes: s.notes,
     color: CAT_COLORS[s.category],
+    frontingRoadId: s.frontingRoadId,
+    entranceLocal: entLocal,
+    entranceWorld: frontDoor,
+    sidewalkPoint: sidewalkPt,
     navPoint: navPt,
     accessWalkway,
   };
@@ -316,48 +399,135 @@ export function isOccupied(x: number, z: number, pad = 2.2): boolean {
 interface RoadGraphNode {
   id: string;
   x: number;
+  y: number;
   z: number;
+  domain: 'west_station' | 'overbridge' | 'campus';
+  roadId?: string;
 }
 
-const ROAD_GRAPH = (() => {
+export const ROAD_GRAPH = (() => {
   const pts: RoadGraphNode[] = [];
   const edges: [number, number][] = [];
 
-  const addPt = (x: number, z: number) => {
+  const addPt = (x: number, z: number, domain: RoadGraphNode['domain'] = 'campus', y = 0.32, roadId?: string) => {
     const rx = Math.round(x * 2) / 2;
     const rz = Math.round(z * 2) / 2;
-    const hit = pts.findIndex((p) => Math.hypot(p.x - rx, p.z - rz) < 3.5);
+    const hit = pts.findIndex(
+      (p) => p.domain === domain && Math.abs(p.y - y) < 1.2 && Math.hypot(p.x - rx, p.z - rz) < 3.2,
+    );
     if (hit >= 0) return hit;
-    pts.push({ id: `n${pts.length}`, x: rx, z: rz });
+    pts.push({ id: `n${pts.length}`, x: rx, y, z: rz, domain, roadId });
     return pts.length - 1;
   };
 
-  for (const rc of ROAD_CENTRELINES) {
-    for (let i = 0; i < rc.points.length - 1; i++) {
-      const [x1, z1] = rc.points[i];
-      const [x2, z2] = rc.points[i + 1];
+  const addChain = (poly: [number, number][], domain: RoadGraphNode['domain'], stepM = 18, y = 0.32, roadId?: string) => {
+    const chainIds: number[] = [];
+    for (let i = 0; i < poly.length - 1; i++) {
+      const [x1, z1] = poly[i];
+      const [x2, z2] = poly[i + 1];
       const len = Math.hypot(x2 - x1, z2 - z1);
-      const steps = Math.max(1, Math.ceil(len / 20));
-      let prev = addPt(x1, z1);
+      const steps = Math.max(1, Math.ceil(len / stepM));
+      let prev = addPt(x1, z1, domain, y, roadId);
+      if (chainIds.length === 0) chainIds.push(prev);
       for (let s = 1; s <= steps; s++) {
         const t = s / steps;
-        const cur = addPt(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t);
+        const cur = addPt(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t, domain, y, roadId);
         if (cur !== prev) edges.push([prev, cur]);
+        chainIds.push(cur);
         prev = cur;
       }
     }
+    return chainIds;
+  };
+
+  // 1. All 25 Internal SRM Campus Roads + NH Service Road
+  for (const rc of ROAD_CENTRELINES) {
+    addChain(rc.points, 'campus', 18, 0.32, rc.id);
   }
 
+  // 2. Potheri Station Forecourt Lane ( strictly on West / Station side of 6-lane NH32 so routes NEVER jaywalk NH32!)
+  const stationForecourt = EXTERNAL_ROADS.find((r) => r.id === 'potheri-station-forecourt-rd');
+  if (stationForecourt) {
+    addChain(stationForecourt.points, 'west_station', 16, 0.32, stationForecourt.id);
+  }
+
+  // 3. Stitch same-domain campus road intersections & roundabouts (strictly verified not to cross buildings!)
   for (let i = 0; i < pts.length; i++) {
     for (let j = i + 1; j < pts.length; j++) {
+      if (pts[i].domain !== pts[j].domain) continue;
       const d = Math.hypot(pts[i].x - pts[j].x, pts[i].z - pts[j].z);
-      if (d < 36) {
+      if (d < 34) {
         const onRb = ROUNDABOUTS.some(
           (rb) =>
             Math.hypot(pts[i].x - rb.x, pts[i].z - rb.z) < rb.outerR + 8 &&
             Math.hypot(pts[j].x - rb.x, pts[j].z - rb.z) < rb.outerR + 8,
         );
-        if (d < 16 || onRb) edges.push([i, j]);
+        if ((d < 15 || onRb) && !segmentCrossesAnyBuilding(pts[i].x, pts[i].z, pts[j].x, pts[j].z)) {
+          edges.push([i, j]);
+        }
+      }
+    }
+  }
+
+  // 4. Walkable NHAI Pedestrian Foot Overbridge Graph Chain:
+  //    Potheri Station Forecourt -> NW Stair Foot -> Elevated 6.2m Skywalk Deck -> SE Stair Foot -> Gate 4 Wicket -> Arch Gate Avenue!
+  const fob = PEDESTRIAN_OVERBRIDGE;
+  const stChain = addChain(fob.stationAccessPath, 'west_station', 10, 0.32, 'fob-station-path');
+  const nwFootIdx = stChain[stChain.length - 1];
+  const nwTopIdx = addPt(fob.nwDeckWorld[0], fob.nwDeckWorld[1], 'overbridge', fob.deckHeight + 0.3, 'fob-deck');
+  const midDeckIdx = addPt(fob.centerX, fob.centerZ, 'overbridge', fob.deckHeight + 0.3, 'fob-deck');
+  const seTopIdx = addPt(fob.seDeckWorld[0], fob.seDeckWorld[1], 'overbridge', fob.deckHeight + 0.3, 'fob-deck');
+  const g4Chain = addChain(fob.gate4AccessPath, 'campus', 12, 0.32, 'arch-gate-avenue');
+  const seFootIdx = g4Chain[0];
+  const g4EndIdx = g4Chain[g4Chain.length - 1];
+
+  edges.push([nwFootIdx, nwTopIdx], [nwTopIdx, midDeckIdx], [midDeckIdx, seTopIdx], [seTopIdx, seFootIdx]);
+
+  // Connect Potheri Station Forecourt lane to stationAccessPath, and gate4AccessPath end into arch-gate-avenue!
+  pts.forEach((p, idx) => {
+    if (p.domain === 'west_station' && p.roadId === 'potheri-station-forecourt-rd') {
+      if (Math.hypot(p.x - pts[stChain[0]].x, p.z - pts[stChain[0]].z) < 24) edges.push([idx, stChain[0]]);
+      if (Math.hypot(p.x - pts[nwFootIdx].x, p.z - pts[nwFootIdx].z) < 22) edges.push([idx, nwFootIdx]);
+    }
+    if (p.domain === 'campus' && p.roadId === 'arch-gate-avenue') {
+      if (Math.hypot(p.x - pts[g4EndIdx].x, p.z - pts[g4EndIdx].z) < 20) edges.push([idx, g4EndIdx]);
+    }
+  });
+
+  // 5. Explicit Building Entrance-to-Fronting-Road Connectors (so destination snapping hits the building's true entrance!)
+  const baseNodeCount = pts.length;
+  for (const b of BUILDINGS) {
+    const dom: RoadGraphNode['domain'] = b.id === 'potheri-station' ? 'west_station' : 'campus';
+    let bestIdx = -1;
+    let bestD = Infinity;
+    for (let i = 0; i < baseNodeCount; i++) {
+      const n = pts[i];
+      if (n.domain !== dom) continue;
+      if (b.id !== 'potheri-station' && n.roadId && n.roadId !== b.frontingRoadId) continue;
+      const d = Math.hypot(n.x - b.sidewalkPoint[0], n.z - b.sidewalkPoint[1]);
+      if (d < bestD) {
+        bestD = d;
+        bestIdx = i;
+      }
+    }
+    if (bestIdx < 0) {
+      for (let i = 0; i < baseNodeCount; i++) {
+        const n = pts[i];
+        if (n.domain !== dom) continue;
+        const d = Math.hypot(n.x - b.sidewalkPoint[0], n.z - b.sidewalkPoint[1]);
+        if (d < bestD) {
+          bestD = d;
+          bestIdx = i;
+        }
+      }
+    }
+    if (bestIdx >= 0) {
+      const entNode = addPt(b.navPoint[0], b.navPoint[1], dom, 0.32, b.frontingRoadId);
+      if (
+        entNode !== bestIdx &&
+        !segmentCrossesAnyBuilding(pts[entNode].x, pts[entNode].z, pts[bestIdx].x, pts[bestIdx].z, b.id)
+      ) {
+        edges.push([entNode, bestIdx]);
       }
     }
   }
@@ -365,14 +535,15 @@ const ROAD_GRAPH = (() => {
   return { pts, edges };
 })();
 
-export function computeCampusRoute(sx: number, sz: number, tx: number, tz: number): [number, number][] {
+export function computeCampusRoute3D(sx: number, sz: number, tx: number, tz: number): [number, number, number][] {
   const { pts, edges } = ROAD_GRAPH;
-  if (pts.length === 0) return [[sx, sz], [tx, tz]];
+  if (pts.length === 0) return [[sx, 0.32, sz], [tx, 0.32, tz]];
 
   const nearest = (x: number, z: number) => {
     let bi = 0;
     let bd = Infinity;
     pts.forEach((p, idx) => {
+      if (p.domain === 'overbridge') return; // Snap ground positions to ground nodes
       const d = Math.hypot(p.x - x, p.z - z);
       if (d < bd) {
         bd = d;
@@ -384,7 +555,7 @@ export function computeCampusRoute(sx: number, sz: number, tx: number, tz: numbe
 
   const sIdx = nearest(sx, sz);
   const gIdx = nearest(tx, tz);
-  if (sIdx === gIdx) return [[sx, sz], [tx, tz]];
+  if (sIdx === gIdx) return [[sx, 0.32, sz], [tx, 0.32, tz]];
 
   const adj = new Map<number, number[]>();
   for (const [a, b] of edges) {
@@ -417,14 +588,18 @@ export function computeCampusRoute(sx: number, sz: number, tx: number, tz: numbe
     }
   }
 
-  const chain: [number, number][] = [[tx, tz]];
+  const chain: [number, number, number][] = [[tx, 0.32, tz]];
   let cur = gIdx;
   let guard = 0;
-  while (cur >= 0 && guard++ < 500) {
-    chain.push([pts[cur].x, pts[cur].z]);
+  while (cur >= 0 && guard++ < 600) {
+    chain.push([pts[cur].x, pts[cur].y, pts[cur].z]);
     if (cur === sIdx) break;
     cur = prev[cur];
   }
-  chain.push([sx, sz]);
+  chain.push([sx, 0.32, sz]);
   return chain.reverse();
+}
+
+export function computeCampusRoute(sx: number, sz: number, tx: number, tz: number): [number, number][] {
+  return computeCampusRoute3D(sx, sz, tx, tz).map(([x, , z]) => [x, z]);
 }

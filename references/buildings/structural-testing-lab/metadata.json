@@ -36,6 +36,11 @@
       9.5
     ]
   ],
+  "frontingRoadId": "sw-main-south-rd",
+  "entranceLocal": [
+    0.0,
+    9.5
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": 10665,

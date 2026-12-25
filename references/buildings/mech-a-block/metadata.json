@@ -15,7 +15,7 @@
   "floorLabel": "G + 3 (18,212 sq. ft.)",
   "height": 15.0,
   "archPreset": "Academic block",
-  "archType": "academic_verandah",
+  "archType": "mech_block_a",
   "palette": "sandBlue",
   "footprintShape": "RECT",
   "footprint": [
@@ -35,6 +35,11 @@
       -13.5,
       8.0
     ]
+  ],
+  "frontingRoadId": "sw-main-north-rd",
+  "entranceLocal": [
+    0.0,
+    8.0
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

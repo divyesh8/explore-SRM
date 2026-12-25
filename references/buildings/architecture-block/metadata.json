@@ -5,8 +5,8 @@
   "zone": "Annexure I",
   "category": "Academic Buildings",
   "lat": 12.824384,
-  "lon": 80.043862,
-  "x": -36.7,
+  "lon": 80.04373,
+  "x": -51.0,
   "z": -131.0,
   "width": 30.0,
   "depth": 20.0,
@@ -43,6 +43,11 @@
       -15.0,
       10.0
     ]
+  ],
+  "frontingRoadId": "srm-auditorium-road",
+  "entranceLocal": [
+    -8.4,
+    10.0
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

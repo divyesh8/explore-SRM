@@ -1,5 +1,5 @@
 import { worldToGeo } from '../campus/coordinates';
-import { RAIL_NX, RAIL_NZ, RAIL_TX, RAIL_TZ, RAILWAY_ALONG_MAX, RAILWAY_ALONG_MIN, RAILWAY_ROT_Y, railPoint } from './railways';
+import { RAILWAY_ALONG_MAX, RAILWAY_ALONG_MIN, RAILWAY_ROT_Y, railPoint } from './railways';
 
 export interface HighwayCarriageway {
   id: string;
@@ -34,9 +34,13 @@ export interface PedestrianOverbridgeDef {
   rotY: number;
   deckHeight: number;      // 6.2m deck -> >5.8m clear vertical headroom above 6-lane NH32 traffic
   deckWidth: number;       // 4.4m wide walkway
-  spanStartZ: number;      // NW Station-side landing offset from NH32 centerline (-22m)
-  spanEndZ: number;        // SE Gate-4-side landing offset from NH32 centerline (+32m, clearing NH32 + NH Service Road!)
+  spanStartZ: number;      // NW Station-side landing offset from NH32 centerline (-20.5m)
+  spanEndZ: number;        // SE Gate-4-side landing offset from NH32 centerline (+31.0m, clearing NH32 + NH Service Road!)
+  nwDeckWorld: [number, number];
+  seDeckWorld: [number, number];
+  /** Exact ground-level (y = 0) foot of the NW Station-side walkable staircase (local x = -18.2, z = -20.5) */
   nwLandingWorld: [number, number];
+  /** Exact ground-level (y = 0) foot of the SE Gate-4-side walkable staircase (local x = +18.2, z = +31.0) */
   seLandingWorld: [number, number];
   stationAccessPath: [number, number][];
   gate4AccessPath: [number, number][];
@@ -60,7 +64,7 @@ export const GST_HIGHWAY_CENTERLINE: [number, number][] = [
   highwayPoint(RAILWAY_ALONG_MIN),
   highwayPoint(-268), // SW Junction toward Potheri Village & Level Crossing
   highwayPoint(0),    // Opposite Potheri Railway Station (12.82045°N, 80.03730°E)
-  highwayPoint(54),   // NHAI Pedestrian Overbridge (Km 40.420) crossing to SRM Gate No. 4!
+  highwayPoint(46),   // NHAI Pedestrian Overbridge (Km 40.420) crossing to SRM Gate No. 4!
   highwayPoint(340),  // Opposite Western Triangular Lake
   highwayPoint(680),  // Opposite SRM North Gate & SRM University Bus Stop
   highwayPoint(RAILWAY_ALONG_MAX),
@@ -136,11 +140,14 @@ export const GST_GANTRY_SIGNS: HighwayGantrySign[] = [
  * Spans orthogonally across ALL 6 lanes of GST Road (NH32) + raised median + NH Service Road
  * directly linking Potheri Railway Station SE Forecourt to SRM Gate No. 4 / Main Arch Gate!
  */
-const FOB_ALONG_M = 58.0; // Right beside Potheri Station NE exit, landing straight in front of SRM Gate No. 4!
+const FOB_ALONG_M = 46.0; // NW stairs foot lands opposite Potheri Platform 3; SE stairs foot lands directly at SRM Gate No. 4 promenade!
 const [fobCx, fobCz] = highwayPoint(FOB_ALONG_M, 0);
 const fobGeo = worldToGeo(fobCx, fobCz);
-const nwLanding = highwayPoint(FOB_ALONG_M, -20.5);
-const seLanding = highwayPoint(FOB_ALONG_M, 31.0); // Clears BOTH 26.8m NH32 AND 8.0m NH Service Road!
+const nwDeck = highwayPoint(FOB_ALONG_M, -20.5);
+const seDeck = highwayPoint(FOB_ALONG_M, 31.0); // Clears BOTH 26.8m NH32 AND 8.0m NH Service Road!
+// Ground-level foot of each 16m staircase (NW stairs descend along -X to x_local = -18.2; SE stairs descend along +X to x_local = +18.2)
+const nwStairFoot = highwayPoint(FOB_ALONG_M - 18.2, -20.5);
+const seStairFoot = highwayPoint(FOB_ALONG_M + 18.2, 31.0);
 
 export const PEDESTRIAN_OVERBRIDGE: PedestrianOverbridgeDef = {
   id: 'potheri-nh32-overbridge',
@@ -155,19 +162,21 @@ export const PEDESTRIAN_OVERBRIDGE: PedestrianOverbridgeDef = {
   deckWidth: 4.4,
   spanStartZ: -20.5,
   spanEndZ: 31.0,
-  nwLandingWorld: nwLanding,
-  seLandingWorld: seLanding,
-  // Continuous walkable footpath from Potheri Station SE Forecourt to Overbridge NW stair/ramp base
+  nwDeckWorld: nwDeck,
+  seDeckWorld: seDeck,
+  nwLandingWorld: nwStairFoot,
+  seLandingWorld: seStairFoot,
+  // Continuous walkable footpath from Potheri Station Platform 3 Stairs -> Forecourt -> exact NW Stair Foot!
   stationAccessPath: [
-    railPoint(24, 15.5),
-    railPoint(46, 22.0),
-    [Number((nwLanding[0] - RAIL_TX * 12).toFixed(1)), Number((nwLanding[1] - RAIL_TZ * 12).toFixed(1))],
-    nwLanding,
+    railPoint(8, 15.2),
+    railPoint(18, 20.5),
+    nwStairFoot,
   ],
-  // Continuous walkable pedestrian promenade from Overbridge SE stair/ramp landing straight to SRM Gate No. 4!
+  // Continuous walkable pedestrian promenade from exact SE Stair Foot -> through SRM Gate No. 4 South Pedestrian Wicket -> Campus Sidewalk!
   gate4AccessPath: [
-    seLanding,
-    [Number((seLanding[0] + RAIL_NX * 18).toFixed(1)), Number((seLanding[1] + RAIL_NZ * 18).toFixed(1))],
-    [-646, 226],
+    seStairFoot,
+    [-674.0, 266.0],
+    [-642.3, 266.0],
+    [-618.0, 263.8],
   ],
 };

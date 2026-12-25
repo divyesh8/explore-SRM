@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { computeCampusRoute } from '../../data/campusMap';
+import { computeCampusRoute3D } from '../../data/campusMap';
 import { LANDMARKS } from '../../data/landmarks';
 import { playerState } from '../../game/GameManager';
 import { useGameStore } from '../../store/gameStore';
@@ -13,7 +13,7 @@ import { useGameStore } from '../../store/gameStore';
  */
 export function NavigationGuide3D() {
   const navTargetId = useGameStore((s) => s.navTargetId);
-  const [route, setRoute] = useState<[number, number][]>([]);
+  const [route, setRoute] = useState<[number, number, number][]>([]);
   const recomputeTimer = useRef(0);
   const beaconRef = useRef<THREE.Mesh>(null);
 
@@ -25,7 +25,7 @@ export function NavigationGuide3D() {
     recomputeTimer.current += dt;
     if (recomputeTimer.current > 0.6 || route.length === 0) {
       recomputeTimer.current = 0;
-      setRoute(computeCampusRoute(playerState.position.x, playerState.position.z, destPt[0], destPt[1]));
+      setRoute(computeCampusRoute3D(playerState.position.x, playerState.position.z, destPt[0], destPt[1]));
     }
     if (beaconRef.current) {
       beaconRef.current.position.y = 3.5 + Math.sin(clock.getElapsedTime() * 3) * 0.45;
@@ -35,20 +35,20 @@ export function NavigationGuide3D() {
 
   const markers = useMemo(() => {
     if (route.length < 2) return [];
-    const out: { x: number; z: number; yaw: number }[] = [];
+    const out: { x: number; y: number; z: number; yaw: number }[] = [];
     for (let i = 0; i < route.length - 1; i++) {
-      const [x1, z1] = route[i];
-      const [x2, z2] = route[i + 1];
+      const [x1, y1, z1] = route[i];
+      const [x2, y2, z2] = route[i + 1];
       const segLen = Math.hypot(x2 - x1, z2 - z1);
       if (segLen < 2) continue;
       const yaw = Math.atan2(-(x2 - x1), -(z2 - z1));
       const steps = Math.max(1, Math.floor(segLen / 9));
       for (let s = 1; s <= steps; s++) {
         const f = s / (steps + 1);
-        out.push({ x: x1 + (x2 - x1) * f, z: z1 + (z2 - z1) * f, yaw });
+        out.push({ x: x1 + (x2 - x1) * f, y: y1 + (y2 - y1) * f, z: z1 + (z2 - z1) * f, yaw });
       }
     }
-    return out.slice(0, 45);
+    return out.slice(0, 52);
   }, [route]);
 
   if (!navTargetId || !destPt) return null;
@@ -56,7 +56,7 @@ export function NavigationGuide3D() {
   return (
     <group>
       {markers.map((m, idx) => (
-        <mesh key={idx} position={[m.x, 0.32, m.z]} rotation={[-Math.PI / 2, 0, m.yaw]}>
+        <mesh key={idx} position={[m.x, m.y, m.z]} rotation={[-Math.PI / 2, 0, m.yaw]}>
           <coneGeometry args={[0.55, 1.35, 3]} />
           <meshStandardMaterial color="#f5c542" emissive="#f59e0b" emissiveIntensity={0.9} transparent opacity={0.88} />
         </mesh>

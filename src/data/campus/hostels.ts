@@ -39,6 +39,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "hospital-south-road",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -99,6 +104,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         12.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      12.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -142,6 +152,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -17.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -195,6 +210,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -238,6 +258,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -17.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -299,6 +324,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         11.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      11.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -342,6 +372,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -16.0,
         10.0
       ]
+    ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -395,6 +430,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "ub-hostels-ns-avenue",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -447,6 +487,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         10.0
       ]
     ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      10.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -490,6 +535,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -14.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -535,6 +585,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         9.0
       ]
     ],
+    "frontingRoadId": "clock-tower-ns-spine",
+    "entranceLocal": [
+      0.0,
+      9.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -578,6 +633,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -14.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "hostel-inner-lane",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -655,6 +715,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         13.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      13.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -731,6 +796,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         24.0
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      24.0
+    ],
     "enterable": true,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -774,6 +844,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -14.0,
         9.0
       ]
+    ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      9.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
@@ -827,6 +902,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         9.5
       ]
     ],
+    "frontingRoadId": "south-hostel-avenue",
+    "entranceLocal": [
+      0.0,
+      9.5
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -879,6 +959,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -922,6 +1007,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -12.5,
         8.0
       ]
+    ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -967,6 +1057,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -1010,6 +1105,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -13.0,
         8.0
       ]
+    ],
+    "frontingRoadId": "potheri-lake-perimeter-road",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1055,6 +1155,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         8.0
       ]
     ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      8.0
+    ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
     "officialSqFt": null,
@@ -1098,6 +1203,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -13.0,
         8.0
       ]
+    ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      8.0
     ],
     "enterable": false,
     "verificationStatus": "APPROXIMATE",
@@ -1151,6 +1261,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         11.0
       ]
     ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      11.0
+    ],
     "enterable": false,
     "verificationStatus": "VERIFIED",
     "officialSqFt": null,
@@ -1194,6 +1309,11 @@ export const HOSTEL_BLOCKS: CampusStructure[] = [
         -17.0,
         11.0
       ]
+    ],
+    "frontingRoadId": "ne-hostel-road",
+    "entranceLocal": [
+      0.0,
+      11.0
     ],
     "enterable": false,
     "verificationStatus": "VERIFIED",

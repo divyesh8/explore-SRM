@@ -15,7 +15,7 @@
   "floorLabel": "G + 2 (9,948 sq. ft.)",
   "height": 11.4,
   "archPreset": "Academic block",
-  "archType": "industrial_academic",
+  "archType": "mech_block_d",
   "palette": "sandBlue",
   "footprintShape": "RECT",
   "footprint": [
@@ -35,6 +35,11 @@
       -12.0,
       7.0
     ]
+  ],
+  "frontingRoadId": "sw-main-north-rd",
+  "entranceLocal": [
+    0.0,
+    7.0
   ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",

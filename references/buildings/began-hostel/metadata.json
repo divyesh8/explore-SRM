@@ -36,6 +36,11 @@
       9.0
     ]
   ],
+  "frontingRoadId": "hostel-inner-lane",
+  "entranceLocal": [
+    0.0,
+    9.0
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,

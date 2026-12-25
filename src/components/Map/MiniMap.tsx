@@ -191,12 +191,25 @@ export function MiniMap({ onOpenFullMap }: { onOpenFullMap: () => void }) {
         ctx.fill();
       }
 
-      // NHAI Pedestrian Overbridge across 6-lane NH32
+      // NHAI Pedestrian Overbridge across 6-lane NH32 + Station/Gate-4 pedestrian walkways
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 2.4;
+      for (const poly of [
+        [...PEDESTRIAN_OVERBRIDGE.stationAccessPath, PEDESTRIAN_OVERBRIDGE.nwDeckWorld],
+        [PEDESTRIAN_OVERBRIDGE.seDeckWorld, ...PEDESTRIAN_OVERBRIDGE.gate4AccessPath],
+      ]) {
+        ctx.beginPath();
+        poly.forEach(([wx, wz], idx) => {
+          if (idx === 0) ctx.moveTo(toX(wx), toY(wz));
+          else ctx.lineTo(toX(wx), toY(wz));
+        });
+        ctx.stroke();
+      }
       ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 4.0;
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
-      ctx.moveTo(toX(PEDESTRIAN_OVERBRIDGE.nwLandingWorld[0]), toY(PEDESTRIAN_OVERBRIDGE.nwLandingWorld[1]));
-      ctx.lineTo(toX(PEDESTRIAN_OVERBRIDGE.seLandingWorld[0]), toY(PEDESTRIAN_OVERBRIDGE.seLandingWorld[1]));
+      ctx.moveTo(toX(PEDESTRIAN_OVERBRIDGE.nwDeckWorld[0]), toY(PEDESTRIAN_OVERBRIDGE.nwDeckWorld[1]));
+      ctx.lineTo(toX(PEDESTRIAN_OVERBRIDGE.seDeckWorld[0]), toY(PEDESTRIAN_OVERBRIDGE.seDeckWorld[1]));
       ctx.stroke();
 
       // Verified short SRM entrance frontage walls

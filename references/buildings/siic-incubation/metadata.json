@@ -44,6 +44,11 @@
       9.0
     ]
   ],
+  "frontingRoadId": "srm-auditorium-road",
+  "entranceLocal": [
+    0.0,
+    9.0
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,

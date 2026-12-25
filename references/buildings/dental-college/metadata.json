@@ -44,6 +44,11 @@
       13.0
     ]
   ],
+  "frontingRoadId": "global-hospital-side-road",
+  "entranceLocal": [
+    0.0,
+    13.0
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": null,

@@ -10,6 +10,8 @@ export type InspectCameraMode = 'play' | 'ortho' | 'building';
 
 export interface DebugLayers {
   campusBoundary: boolean;
+  pedestrianPaths: boolean;
+  colliders: boolean;
   externalRoads: boolean;
   gstHighway: boolean;
   railwayTracks: boolean;
@@ -24,6 +26,8 @@ export interface DebugLayers {
 
 export const DEFAULT_DEBUG_LAYERS: DebugLayers = {
   campusBoundary: true,
+  pedestrianPaths: true,
+  colliders: false,
   externalRoads: true,
   gstHighway: true,
   railwayTracks: true,

@@ -15,7 +15,7 @@
   "floorLabel": "G + 3 (55,483 sq. ft.)",
   "height": 15.6,
   "archPreset": "Academic block",
-  "archType": "courtyard_academic",
+  "archType": "es_block",
   "palette": "creamBlue",
   "footprintShape": "U",
   "footprint": [
@@ -51,6 +51,11 @@
       -23.0,
       12.5
     ]
+  ],
+  "frontingRoadId": "sw-main-south-rd",
+  "entranceLocal": [
+    0.0,
+    12.5
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

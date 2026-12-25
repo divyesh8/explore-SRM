@@ -15,7 +15,7 @@
   "floorLabel": "G + 9 (81,727 sq. ft. + SCIF)",
   "height": 36.5,
   "archPreset": "Research building",
-  "archType": "research_tower",
+  "archType": "raman_research_park",
   "palette": "blueSilver",
   "footprintShape": "L",
   "footprint": [
@@ -43,6 +43,11 @@
       -37.0,
       17.0
     ]
+  ],
+  "frontingRoadId": "north-research-road",
+  "entranceLocal": [
+    -20.7,
+    17.0
   ],
   "enterable": false,
   "verificationStatus": "VERIFIED",

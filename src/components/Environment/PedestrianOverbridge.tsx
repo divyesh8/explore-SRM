@@ -31,6 +31,17 @@ export function PedestrianOverbridge({ includePhysics = true }: { includePhysics
   const stairSteps = 22;
   const stairSlope = Math.atan2(deckY, stairRun);
   const stairHypot = Math.hypot(stairRun, deckY);
+  // Zero-lip analytical ramp collider parameters: top surface meets top landing (y = deckY + 0.02) at x = ±2.2
+  // and meets paved ground apron (y = 0.04) at x = ±18.6 with 0.000m vertical step!
+  const rampRun = 16.4;
+  const rampRise = deckY - 0.02;
+  const rampSlope = Math.atan2(rampRise, rampRun);
+  const rampHypot = Math.hypot(rampRun, rampRise);
+  const rampThickHalf = 0.16;
+  const rampMidTopX = 2.2 + rampRun * 0.5;
+  const rampMidTopY = 0.04 + rampRise * 0.5;
+  const rampColAbsX = rampMidTopX - rampThickHalf * Math.sin(rampSlope);
+  const rampColY = rampMidTopY - rampThickHalf * Math.cos(rampSlope);
 
   const concreteMat = useMemo(() => stdMat('#c6c1b8', 0.86), []);
   const deckFloorMat = useMemo(() => texMat('concrete', [2, 16], '#9ea1a6', 0.88), []);
@@ -197,6 +208,10 @@ export function PedestrianOverbridge({ includePhysics = true }: { includePhysics
           <mesh position={[-2.2 - stairRun * 0.5, deckY * 0.25, 0]} material={concreteMat}>
             <cylinderGeometry args={[0.26, 0.3, deckY * 0.5, 10]} />
           </mesh>
+          {/* Paved ground apron pad directly under NW stair foot (zero grass seam!) */}
+          <mesh position={[-2.2 - stairRun - 1.2, 0.054, 0]} rotation={[-Math.PI / 2, 0, 0]} material={paverMat} receiveShadow={shadowsOn}>
+            <planeGeometry args={[5.4, 5.2]} />
+          </mesh>
         </group>
 
         {/* SE STAIRCASE & RAMP LANDING (SRM Gate No. 4 Side — descends along +X straight toward Gate No. 4!) */}
@@ -234,77 +249,82 @@ export function PedestrianOverbridge({ includePhysics = true }: { includePhysics
           <mesh position={[2.2 + stairRun * 0.5, deckY * 0.25, 0]} material={concreteMat}>
             <cylinderGeometry args={[0.26, 0.3, deckY * 0.5, 10]} />
           </mesh>
+          {/* Paved ground apron pad directly under SE stair foot connecting flush into Gate No. 4 promenade! */}
+          <mesh position={[2.2 + stairRun + 1.2, 0.054, 0]} rotation={[-Math.PI / 2, 0, 0]} material={paverMat} receiveShadow={shadowsOn}>
+            <planeGeometry args={[5.4, 5.4]} />
+          </mesh>
         </group>
 
         {/* Analytical Rapier Walkable Colliders (Deck, Guardrails, Piers & Buttery-Smooth Walkable Ramps on Both Stairs!) */}
         {includePhysics && (
           <RigidBody type="fixed" colliders={false}>
             {/* Main elevated skywalk deck floor */}
-            <CuboidCollider args={[deckW * 0.5, 0.16, deckLen * 0.5 + 1.4]} position={[0, deckY - 0.14, deckMidZ]} collisionGroups={WORLD_COLLISION} />
-            {/* Side safety guardrails along main span */}
-            <CuboidCollider args={[0.12, 0.72, deckLen * 0.5 - 1.8]} position={[-deckW * 0.5, deckY + 0.72, deckMidZ]} collisionGroups={WORLD_COLLISION} />
-            <CuboidCollider args={[0.12, 0.72, deckLen * 0.5 - 1.8]} position={[deckW * 0.5, deckY + 0.72, deckMidZ]} collisionGroups={WORLD_COLLISION} />
+            <CuboidCollider args={[deckW * 0.5, 0.16, deckLen * 0.5 + 2.2]} position={[0, deckY - 0.14, deckMidZ]} collisionGroups={WORLD_COLLISION} />
+            {/* Side safety guardrails along main span (wide 5.0m side portals open at both NW & SE stair landings!) */}
+            <CuboidCollider args={[0.12, 0.72, deckLen * 0.5 - 2.5]} position={[-deckW * 0.5, deckY + 0.72, deckMidZ]} collisionGroups={WORLD_COLLISION} />
+            <CuboidCollider args={[0.12, 0.72, deckLen * 0.5 - 2.5]} position={[deckW * 0.5, deckY + 0.72, deckMidZ]} collisionGroups={WORLD_COLLISION} />
             {/* End backstops so players turn cleanly onto the stairs */}
-            <CuboidCollider args={[deckW * 0.5, 0.72, 0.12]} position={[0, deckY + 0.72, fob.spanStartZ - 2.1]} collisionGroups={WORLD_COLLISION} />
-            <CuboidCollider args={[deckW * 0.5, 0.72, 0.12]} position={[0, deckY + 0.72, fob.spanEndZ + 2.1]} collisionGroups={WORLD_COLLISION} />
+            <CuboidCollider args={[deckW * 0.5, 0.72, 0.12]} position={[0, deckY + 0.72, fob.spanStartZ - 2.25]} collisionGroups={WORLD_COLLISION} />
+            <CuboidCollider args={[deckW * 0.5, 0.72, 0.12]} position={[0, deckY + 0.72, fob.spanEndZ + 2.25]} collisionGroups={WORLD_COLLISION} />
 
-            {/* NW Landing & Smooth Walkable Inclined Ramp Collider (21.2° slope) */}
-            <CuboidCollider args={[1.6, 0.16, 2.2]} position={[-1.4, deckY - 0.14, fob.spanStartZ]} collisionGroups={WORLD_COLLISION} />
+            {/* NW Landing (x = -2.2 .. 0.0, meeting ramp top x = -2.2 at y = 6.22m with 0.000m step!) & Flush Ramp */}
+            <CuboidCollider args={[1.1, 0.16, 2.2]} position={[-1.1, deckY - 0.14, fob.spanStartZ]} collisionGroups={WORLD_COLLISION} />
             <CuboidCollider
-              args={[stairHypot * 0.5 + 0.35, 0.16, 1.85]}
-              position={[-2.2 - stairRun * 0.5, deckY * 0.5 - 0.08, fob.spanStartZ]}
-              rotation={[0, 0, stairSlope]}
+              args={[rampHypot * 0.5, rampThickHalf, 1.9]}
+              position={[-rampColAbsX, rampColY, fob.spanStartZ]}
+              rotation={[0, 0, rampSlope]}
               collisionGroups={WORLD_COLLISION}
             />
             {/* NW Stair side railings */}
             <CuboidCollider
               args={[stairHypot * 0.5, 0.65, 0.12]}
-              position={[-2.2 - stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanStartZ - 1.85]}
+              position={[-2.2 - stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanStartZ - 1.95]}
               rotation={[0, 0, stairSlope]}
               collisionGroups={WORLD_COLLISION}
             />
             <CuboidCollider
               args={[stairHypot * 0.5, 0.65, 0.12]}
-              position={[-2.2 - stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanStartZ + 1.85]}
+              position={[-2.2 - stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanStartZ + 1.95]}
               rotation={[0, 0, stairSlope]}
               collisionGroups={WORLD_COLLISION}
             />
 
-            {/* SE Landing & Smooth Walkable Inclined Ramp Collider (21.2° slope) */}
-            <CuboidCollider args={[1.6, 0.16, 2.2]} position={[1.4, deckY - 0.14, fob.spanEndZ]} collisionGroups={WORLD_COLLISION} />
+            {/* SE Landing (x = 0.0 .. +2.2, meeting ramp top x = +2.2 at y = 6.22m with 0.000m step!) & Flush Ramp */}
+            <CuboidCollider args={[1.1, 0.16, 2.2]} position={[1.1, deckY - 0.14, fob.spanEndZ]} collisionGroups={WORLD_COLLISION} />
             <CuboidCollider
-              args={[stairHypot * 0.5 + 0.35, 0.16, 1.85]}
-              position={[2.2 + stairRun * 0.5, deckY * 0.5 - 0.08, fob.spanEndZ]}
+              args={[rampHypot * 0.5, rampThickHalf, 1.9]}
+              position={[rampColAbsX, rampColY, fob.spanEndZ]}
+              rotation={[0, 0, -rampSlope]}
+              collisionGroups={WORLD_COLLISION}
+            />
+            <CuboidCollider
+              args={[stairHypot * 0.5, 0.65, 0.12]}
+              position={[2.2 + stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanEndZ - 1.95]}
               rotation={[0, 0, -stairSlope]}
               collisionGroups={WORLD_COLLISION}
             />
             <CuboidCollider
               args={[stairHypot * 0.5, 0.65, 0.12]}
-              position={[2.2 + stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanEndZ - 1.85]}
-              rotation={[0, 0, -stairSlope]}
-              collisionGroups={WORLD_COLLISION}
-            />
-            <CuboidCollider
-              args={[stairHypot * 0.5, 0.65, 0.12]}
-              position={[2.2 + stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanEndZ + 1.85]}
+              position={[2.2 + stairRun * 0.5, deckY * 0.5 + 0.65, fob.spanEndZ + 1.95]}
               rotation={[0, 0, -stairSlope]}
               collisionGroups={WORLD_COLLISION}
             />
 
-            {/* Pier column colliders */}
-            {pierZs.map((pz, pi) => (
-              <CuboidCollider key={`pc-${pi}`} args={[0.45, deckY * 0.5, 0.45]} position={[-deckW * 0.42, deckY * 0.5, pz]} collisionGroups={WORLD_COLLISION} />
-            ))}
+            {/* Pier column colliders on both sides */}
+            {pierZs.flatMap((pz, pi) => [
+              <CuboidCollider key={`pc-l-${pi}`} args={[0.45, deckY * 0.5, 0.45]} position={[-deckW * 0.42, deckY * 0.5, pz]} collisionGroups={WORLD_COLLISION} />,
+              <CuboidCollider key={`pc-r-${pi}`} args={[0.45, deckY * 0.5, 0.45]} position={[deckW * 0.42, deckY * 0.5, pz]} collisionGroups={WORLD_COLLISION} />,
+            ])}
           </RigidBody>
         )}
       </group>
 
-      {/* Interactive Wayfinding Board at NW Overbridge Entry on Potheri Station Side */}
+      {/* Interactive Wayfinding Board right beside NW Overbridge Stair Foot (clear of stair steps!) */}
       {includePhysics && (
         <InteractiveSign
           id="sign-nh32-overbridge"
-          position={[fob.nwLandingWorld[0] - 11.5, 0.06, fob.nwLandingWorld[1] + 10.5]}
-          rotationY={fob.rotY}
+          position={[fob.nwLandingWorld[0] - 2.6, 0.06, fob.nwLandingWorld[1] + 2.8]}
+          rotationY={fob.rotY - Math.PI * 0.5}
           width={2.2}
           height={1.0}
           bg="#0c3b6e"

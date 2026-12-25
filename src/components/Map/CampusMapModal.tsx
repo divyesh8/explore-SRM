@@ -97,11 +97,15 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
     return computeCampusRoute(px, pz, pt[0], pt[1]);
   }, [selectedId, navTargetId, px, pz]);
 
+  const resumeToWorld = () => {
+    setInspectMode('play');
+    setPaused(false);
+    window.setTimeout(() => requestLock(), 50);
+  };
+
   const handleSetGuide = (id: string) => {
     setNavTarget(id);
-    setPaused(false);
-    onClose();
-    requestLock();
+    resumeToWorld();
   };
 
   const handleTeleport = (pt: [number, number], targetCenter?: { x: number; z: number }) => {
@@ -114,10 +118,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
       }
     }
     playerState.teleport = { position: new THREE.Vector3(pt[0], 0.35, pt[1]), facing };
-    setInspectMode('play');
-    setPaused(false);
-    onClose();
-    requestLock();
+    resumeToWorld();
   };
 
   const handleInspect3D = (id: string) => {
@@ -125,7 +126,6 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
     if (!b) return;
     setInspectMode('building', b.id);
     setPaused(false);
-    onClose();
   };
 
   return (
@@ -166,7 +166,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
         <div className={`relative min-h-0 flex-1 overflow-hidden ${compareOsm ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex'}`}>
           <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden">
             <div className="pointer-events-none absolute top-2.5 right-3 left-3 z-10 truncate rounded-xl border border-white/10 bg-slate-950/85 px-3 py-1.5 text-[10px] text-slate-300 backdrop-blur">
-              <span className="font-bold text-amber-300">1:1 WGS84: 12.8232°N, 80.0442°E (N ↑)</span> • 96 Structures • 23 Roads • 3 Lakes
+              <span className="font-bold text-amber-300">1:1 WGS84: 12.8232°N, 80.0442°E (N ↑)</span> • 96 Structures • 25 Roads • 3 Lakes
             </div>
 
           <div className="absolute right-3 bottom-3 z-10 flex flex-col gap-1.5">
@@ -373,24 +373,34 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             {/* NHAI Elevated Pedestrian Overbridge (FOB) across 6-Lane NH32 + Footpaths */}
             <g>
               <polyline
-                points={PEDESTRIAN_OVERBRIDGE.stationAccessPath.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                points={[
+                  ...PEDESTRIAN_OVERBRIDGE.stationAccessPath,
+                  PEDESTRIAN_OVERBRIDGE.nwDeckWorld,
+                ]
+                  .map(([rx, rz]) => `${rx},${rz}`)
+                  .join(' ')}
                 fill="none"
                 stroke="#22d3ee"
                 strokeWidth={4.2}
                 strokeLinecap="round"
               />
               <polyline
-                points={PEDESTRIAN_OVERBRIDGE.gate4AccessPath.map(([rx, rz]) => `${rx},${rz}`).join(' ')}
+                points={[
+                  PEDESTRIAN_OVERBRIDGE.seDeckWorld,
+                  ...PEDESTRIAN_OVERBRIDGE.gate4AccessPath,
+                ]
+                  .map(([rx, rz]) => `${rx},${rz}`)
+                  .join(' ')}
                 fill="none"
                 stroke="#22d3ee"
                 strokeWidth={4.2}
                 strokeLinecap="round"
               />
               <line
-                x1={PEDESTRIAN_OVERBRIDGE.nwLandingWorld[0]}
-                y1={PEDESTRIAN_OVERBRIDGE.nwLandingWorld[1]}
-                x2={PEDESTRIAN_OVERBRIDGE.seLandingWorld[0]}
-                y2={PEDESTRIAN_OVERBRIDGE.seLandingWorld[1]}
+                x1={PEDESTRIAN_OVERBRIDGE.nwDeckWorld[0]}
+                y1={PEDESTRIAN_OVERBRIDGE.nwDeckWorld[1]}
+                x2={PEDESTRIAN_OVERBRIDGE.seDeckWorld[0]}
+                y2={PEDESTRIAN_OVERBRIDGE.seDeckWorld[1]}
                 stroke="#fde047"
                 strokeWidth={6.5}
                 strokeLinecap="round"
@@ -498,8 +508,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
               <iframe
                 title="OpenStreetMap SRM KTR Reference"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=80.0320%2C12.8165%2C80.0535%2C12.8295&layer=mapnik"
-                className="min-h-0 w-full flex-1 border-0 bg-slate-800"
-                loading="lazy"
+                className="block h-full min-h-0 w-full flex-1 border-0 bg-[#f2efe9]"
               />
             </div>
           )}
@@ -611,9 +620,7 @@ export function CampusMapModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={() => {
               playerState.teleport = { position: SPAWN_POSITION.clone(), facing: SPAWN_YAW };
-              setPaused(false);
-              onClose();
-              requestLock();
+              resumeToWorld();
             }}
             className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
           >

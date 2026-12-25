@@ -36,6 +36,11 @@
       9.0
     ]
   ],
+  "frontingRoadId": "sw-main-north-rd",
+  "entranceLocal": [
+    0.0,
+    9.0
+  ],
   "enterable": false,
   "verificationStatus": "APPROXIMATE",
   "officialSqFt": 7866,
